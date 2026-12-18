@@ -53,3 +53,35 @@ initMotion();
 document.addEventListener('visibilitychange', updateFloatingMotion);
 document.addEventListener('livewire:navigated', initMotion);
 reducedMotion.addEventListener('change', initMotion);
+
+// Load the 3D scene only on desktop homepages. The SVG remains the fallback.
+const desktopHero = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+let disposeHero = () => {};
+let heroLoadVersion = 0;
+
+function stopHeroScene() {
+    heroLoadVersion++;
+    disposeHero();
+    disposeHero = () => {};
+}
+
+async function initHeroScene() {
+    stopHeroScene();
+    const hero = document.querySelector('[data-hero-canvas]')?.closest('[data-float-scene]');
+    if (!hero || !desktopHero.matches || reducedMotion.matches) return;
+
+    const version = heroLoadVersion;
+    try {
+        const { mountHeroScene } = await import('./hero-scene.js');
+        if (version !== heroLoadVersion || !hero.isConnected) return;
+        disposeHero = mountHeroScene(hero);
+    } catch {
+        // Keep the SVG scene visible if the module or WebGL cannot start.
+    }
+}
+
+initHeroScene();
+desktopHero.addEventListener('change', initHeroScene);
+reducedMotion.addEventListener('change', initHeroScene);
+document.addEventListener('livewire:navigating', stopHeroScene);
+document.addEventListener('livewire:navigated', initHeroScene);

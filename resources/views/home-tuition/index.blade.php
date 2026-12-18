@@ -149,7 +149,7 @@
                 </div>
                 <h3 class="text-lg font-bold text-[#1B1836] mb-2">Home Tutors Onboarding Soon</h3>
                 <p class="text-sm text-[#5F5B7A] max-w-md mx-auto mb-6">
-                    We are onboarding and verifying tutors across Navi Mumbai. Send your home tuition request and our team will respond during Mon–Sat, 9 AM – 8 PM.
+                    We are onboarding and verifying tutors across Navi Mumbai. Send your home tuition request and our team will follow up.
                 </p>
                 <div class="flex flex-wrap justify-center gap-3">
                     <a href="{{ route('request.create', ['type' => 'home_tuition']) }}" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-2.5 rounded-xl text-sm">Request a Home Tutor</a>

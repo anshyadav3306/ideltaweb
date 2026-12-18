@@ -44,6 +44,55 @@
 .home-hero-copy > :nth-child(4) { animation-delay: .24s; }
 .home-hero-copy > :nth-child(5) { animation-delay: .32s; }
 
+.home-hero-mesh, .home-hero-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.home-hero-mesh {
+  background: radial-gradient(ellipse at 22% 55%, rgb(127 70 234 / 14%), transparent 55%),
+    radial-gradient(ellipse at 78% 30%, rgb(100 37 217 / 12%), transparent 55%),
+    radial-gradient(ellipse at 60% 85%, rgb(217 201 255 / 55%), transparent 50%);
+}
+.home-hero-particles { overflow: hidden; }
+.home-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+.has-3d-hero .home-hero-canvas { opacity: 1; }
+.has-3d-hero .home-hero-particles { visibility: hidden; }
+.home-hero-copy h1 span {
+  background: linear-gradient(135deg, #6425D9, #A97BFF);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.home-particle-lines { fill: none; stroke: #A97BFF; stroke-width: .7; opacity: .2; }
+.home-particle-dots { fill: #7F46EA; opacity: .48; }
+.home-wire-shape { fill: none; stroke: #6425D9; stroke-width: 1.1; transform-box: fill-box; transform-origin: center; }
+.home-float {
+  display: grid;
+  grid-template-columns: auto max-content;
+  column-gap: .625rem;
+  align-items: center;
+  width: max-content;
+  padding: .625rem .75rem;
+}
+.home-float > div:first-child { grid-row: span 2; margin-bottom: 0; }
+.home-float > p { white-space: nowrap; }
+.home-float > p:nth-child(2) { align-self: end; font-size: .8125rem; }
+.home-float > p:nth-child(3) { align-self: start; }
+.js [data-float-scene] .home-hero-mesh { animation: home-mesh 9s ease-out infinite alternate; animation-play-state: paused; }
+.js [data-float-scene] .home-particle-dots { animation: home-drift 8s ease-out infinite alternate; animation-play-state: paused; }
+.js [data-float-scene] .home-wire-shape { animation: home-wire 8s ease-out infinite alternate; animation-play-state: paused; }
+.js [data-float-scene] .home-wire-shape-late { animation-delay: -3s; }
+.js [data-float-scene].motion-active :is(.home-hero-mesh, .home-particle-dots, .home-wire-shape) { animation-play-state: running; }
+
 .home-orbits { position: absolute; inset: 0; pointer-events: none; }
 .home-orbits span {
   position: absolute;
@@ -67,12 +116,21 @@
   border-radius: 50%;
   background: #6425D9;
 }
+.js [data-float-scene] .home-orbits span {
+  animation: home-orbit 9s ease-out infinite;
+  animation-play-state: paused;
+}
+.js [data-float-scene] .home-orbits span:nth-child(2) { animation-direction: reverse; }
+.js [data-float-scene].motion-active .home-orbits span { animation-play-state: running; }
 .js [data-float-scene] .home-orb, .js [data-float-scene] .home-float {
   animation: home-float 8s ease-out infinite;
   animation-play-state: paused;
 }
 .js [data-float-scene].motion-active .home-orb,
 .js [data-float-scene].motion-active .home-float { animation-play-state: running; }
+.js [data-float-scene] .home-float {
+  animation-name: home-card-float;
+}
 .home-float-delay { animation-delay: -1.5s; }
 .home-float-slow { animation-delay: -3s; }
 .home-float-last { animation-delay: -4s; }
@@ -118,10 +176,31 @@ dialog.motion-dialog[open] { opacity: 1; transform: translateY(0); }
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
 }
+@keyframes home-card-float {
+  0%, 100% { transform: translateY(0) rotateX(2deg) rotateY(-2deg); }
+  50% { transform: translateY(-10px) rotateX(-2deg) rotateY(2deg); }
+}
+@keyframes home-orbit {
+  from { transform: translate(-50%, -50%) rotate(0); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes home-mesh {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+@keyframes home-drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(5px, -4px); }
+}
+@keyframes home-wire {
+  from { transform: rotate(-8deg) translateY(0); }
+  to { transform: rotate(12deg) translateY(-5px); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .js .home-hero-copy > *, .js [data-motion-hero],
   .js [data-float-scene] .home-orb, .js [data-float-scene] .home-float { animation: none; }
+  .js [data-float-scene] :is(.home-hero-mesh, .home-particle-dots, .home-wire-shape, .home-orbits span) { animation: none; }
   [data-motion-reveal], .js [data-motion-reveal].motion-pending:not(:focus-within) {
     opacity: 1;
     transform: none;

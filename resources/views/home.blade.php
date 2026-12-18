@@ -8,7 +8,27 @@
 {{-- ============================================================
      HERO SECTION
      ============================================================ --}}
-<section class="gradient-hero home-hero relative overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-28">
+<section data-float-scene class="gradient-hero home-hero relative overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-28">
+    {{-- Decorative background stays visible without JavaScript. --}}
+    <div class="home-hero-mesh" aria-hidden="true"></div>
+    <canvas data-hero-canvas class="home-hero-canvas" aria-hidden="true"></canvas>
+    <svg class="home-hero-particles" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
+        <g class="home-particle-lines">
+            <path d="M0 175L440 300 820 30 1200 185 M120 0L610 390 1050 0 M0 360L420 420 910 100 1200 280 M250 0L780 100 1120 450 M70 500L540 240 1000 360 1200 310 M480 0L980 410"/>
+        </g>
+        <g class="home-particle-dots">
+            @for($i = 0; $i < 90; $i++)
+                <rect x="{{ ($i * 173 + 19) % 1200 }}" y="{{ ($i * 89 + 7) % 500 }}"
+                    width="{{ $i % 5 === 0 ? 5 : 2.5 }}" height="{{ $i % 5 === 0 ? 5 : 2.5 }}"/>
+            @endfor
+        </g>
+        <g transform="translate(555 165)">
+            <path class="home-wire-shape" d="M0 0l28 -8 -8 27z M0 0l20 19 M28 -8L9 8 0 0 M9 8l11 11"/>
+        </g>
+        <g transform="translate(590 325)">
+            <path class="home-wire-shape home-wire-shape-late" d="M0 4l14 -6 12 9 -4 16 -15 3 -9 -12z M0 4l12 8 14 -5 M12 12l10 11 M12 12L7 26 M14 -2l-2 14 -14 2"/>
+        </g>
+    </svg>
     {{-- Background decorative blobs --}}
     <div class="absolute top-0 right-0 w-96 h-96 bg-brand-200 rounded-full opacity-20 blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
     <div class="absolute bottom-0 left-0 w-72 h-72 bg-brand-100 rounded-full opacity-30 blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
@@ -58,22 +78,22 @@
             </div>
 
             {{-- Right: Floating Cards --}}
-            <div data-float-scene class="relative h-[480px] hidden lg:block">
+            <div class="relative h-[480px] hidden lg:block">
                 <div class="home-orbits" aria-hidden="true">
                     <span></span><span></span><span></span>
                 </div>
                 {{-- Center Image Placeholder --}}
                 <div class="absolute inset-0 flex items-center justify-center">
-                    <div class="home-orb w-64 h-64 bg-gradient-to-br from-brand-100 to-brand-200 rounded-full flex items-center justify-center shadow-2xl shadow-brand-200">
-                        <svg class="w-32 h-32 text-brand-500" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                    <div class="home-orb flex h-36 w-36 items-center justify-center rounded-3xl bg-gradient-to-br from-[#7F46EA] to-[#5018B5] shadow-2xl shadow-brand-600/35">
+                        <svg class="h-16 w-16 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
                         </svg>
                     </div>
                 </div>
 
                 {{-- Floating card: Home Tuition --}}
-                <div class="home-float absolute top-8 left-0 bg-white rounded-2xl shadow-xl shadow-brand-100/60 p-4 w-48 card-hover border border-brand-50">
-                    <div class="w-10 h-10 bg-brand-100 rounded-xl flex items-center justify-center mb-2">
+                <div class="home-float absolute top-8 left-0 bg-white rounded-2xl shadow-xl shadow-brand-100/60 card-hover border border-brand-50">
+                    <div class="w-9 h-9 bg-brand-100 rounded-xl flex items-center justify-center">
                         <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                         </svg>
@@ -83,8 +103,8 @@
                 </div>
 
                 {{-- Floating card: Doubt Help --}}
-                <div class="home-float home-float-delay absolute top-16 right-0 bg-white rounded-2xl shadow-xl shadow-brand-100/60 p-4 w-52 card-hover border border-brand-50">
-                    <div class="w-10 h-10 bg-brand-100 rounded-xl flex items-center justify-center mb-2">
+                <div class="home-float home-float-delay absolute top-16 right-0 bg-white rounded-2xl shadow-xl shadow-brand-100/60 card-hover border border-brand-50">
+                    <div class="w-9 h-9 bg-brand-100 rounded-xl flex items-center justify-center">
                         <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                         </svg>
@@ -94,8 +114,8 @@
                 </div>
 
                 {{-- Floating card: All Classes --}}
-                <div class="home-float home-float-slow absolute bottom-24 left-4 bg-white rounded-2xl shadow-xl shadow-brand-100/60 p-4 w-44 card-hover border border-brand-50">
-                    <div class="w-10 h-10 bg-brand-100 rounded-xl flex items-center justify-center mb-2">
+                <div class="home-float home-float-slow absolute bottom-24 left-4 bg-white rounded-2xl shadow-xl shadow-brand-100/60 card-hover border border-brand-50">
+                    <div class="w-9 h-9 bg-brand-100 rounded-xl flex items-center justify-center">
                         <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                         </svg>
@@ -105,8 +125,8 @@
                 </div>
 
                 {{-- Floating card: Clear Fees --}}
-                <div class="home-float home-float-last absolute bottom-16 right-4 bg-white rounded-2xl shadow-xl shadow-brand-100/60 p-4 w-48 card-hover border border-brand-50">
-                    <div class="w-10 h-10 bg-brand-100 rounded-xl flex items-center justify-center mb-2">
+                <div class="home-float home-float-last absolute bottom-16 right-4 bg-white rounded-2xl shadow-xl shadow-brand-100/60 card-hover border border-brand-50">
+                    <div class="w-9 h-9 bg-brand-100 rounded-xl flex items-center justify-center">
                         <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                         </svg>
@@ -247,7 +267,7 @@
         <div data-motion-reveal class="grid md:grid-cols-3 gap-8">
             @foreach([
                 ['icon'=>'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', 'title'=>'Tutor Checks', 'desc'=>'Tutor profiles are checked for identity and qualifications before they are listed.', 'points'=>['ID and qualifications checked','Area-based matching in Navi Mumbai','Clear fee before requesting']],
-                ['icon'=>'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z', 'title'=>'Doubt Help', 'desc'=>'Send a doubt request. An approved tutor can respond with a session link during support hours: Mon–Sat, 9 AM – 8 PM.', 'points'=>['Share text or question photo','Receive a session link if a tutor accepts','See the fee before confirming']],
+                ['icon'=>'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z', 'title'=>'Doubt Help', 'desc'=>'Send a doubt request. An approved tutor can respond with a session link.', 'points'=>['Share text or question photo','Receive a session link if a tutor accepts','See the fee before confirming']],
                 ['icon'=>'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253', 'title'=>'Home &amp; Online Requests', 'desc'=>'Choose home tuition or online requests for school and college subjects in Navi Mumbai.', 'points'=>['CBSE, ICSE &amp; State Board','Class 1–12 &amp; College','Home or online request mode']],
             ] as $why)
             <div class="p-8 rounded-2xl border border-[#E6E1F2] hover:border-brand-100 hover:shadow-xl hover:shadow-brand-50/80 transition-all duration-200 card-hover">

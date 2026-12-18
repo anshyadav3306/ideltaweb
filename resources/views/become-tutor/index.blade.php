@@ -121,7 +121,7 @@
     <div class="max-w-2xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-10">
             <h2 data-motion-reveal class="text-3xl font-extrabold text-[#1B1836]">Apply as a Tutor</h2>
-            <p class="text-[#5F5B7A] mt-2">Fill out the form and our team will reach out during support hours (Mon–Sat, 9 AM – 8 PM).</p>
+            <p class="text-[#5F5B7A] mt-2">Fill out the form and our team will follow up.</p>
         </div>
 
         <form class="bg-white rounded-2xl border border-[#E6E1F2] p-8 shadow-sm space-y-5">

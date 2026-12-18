@@ -5,8 +5,8 @@ return [
     ],
     // Timestamps are created and displayed in the application timezone.
     'display_timezone' => 'Asia/Kolkata',
-    'phone' => env('IDELTA_PHONE', '+91 86687 07874'),
-    'hours' => env('IDELTA_HOURS', 'Mon - Sat: 9:00 AM - 8:00 PM'),
+    'phone' => env('IDELTA_PHONE', '+91 99878 17555'),
+    'email' => env('IDELTA_EMAIL', 'ideltatutorial@gmail.com'),
     'city' => env('IDELTA_CITY', 'Navi Mumbai'),
     'social' => [
         'instagram' => env('IDELTA_INSTAGRAM'),

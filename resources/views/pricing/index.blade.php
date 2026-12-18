@@ -47,7 +47,6 @@
                     <ul class="space-y-3 mb-7 text-sm">
                 <li class="flex items-center gap-2"><svg class="w-4 h-4 text-white shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> No payment is collected on iDelta</li>
                         <li class="flex items-center gap-2"><svg class="w-4 h-4 text-white shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> No surprise fees</li>
-                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-white shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Support Mon–Sat, 9 AM – 8 PM</li>
                     </ul>
                     <a href="{{ route('live-doubts') }}" class="block w-full text-center bg-white text-brand-700 hover:bg-brand-50 font-bold py-3 rounded-xl transition-all">Ask a Doubt</a>
                 </div>
@@ -73,8 +72,7 @@
             @foreach([
                 ['label'=>'Verified Tutors', 'sub'=>'ID & qualifications checked'],
                 ['label'=>'Clear Fees', 'sub'=>'See fee before requesting'],
-                ['label'=>'Support Hours', 'sub'=>'Mon–Sat, 9 AM – 8 PM'],
-                ['label'=>'Local Focus', 'sub'=>'Across Navi Mumbai'],
+                                ['label'=>'Local Focus', 'sub'=>'Across Navi Mumbai'],
             ] as $trust)
             <div class="p-4">
                 <div class="font-bold text-sm text-[#1B1836]">{{ $trust['label'] }}</div>
@@ -94,7 +92,7 @@
                 ['q'=>'How do I see the fee before booking?', 'a'=>'When a tutor profile or response includes a fee, review it before confirming your request.'],
                 ['q'=>'How do doubt-help sessions work?', 'a'=>'Send your doubt with your subject and class. If an approved tutor accepts, they can share the fee and an online session link.'],
                 ['q'=>'Is there a fee to browse or apply as a tutor?', 'a'=>'No. Browsing and applying to join as a tutor are free.'],
-                ['q'=>'When is support available?', 'a'=>'Support is available Monday to Saturday, 9:00 AM to 8:00 PM.'],
+                ['q'=>'How do I contact support?', 'a'=>'Use the Contact page to send a message to our team.'],
             ] as $faq)
             <div class="border border-[#E6E1F2] rounded-2xl overflow-hidden" x-data="{ open: false }">
                 <button type="button" @click="open = !open" class="w-full text-left px-5 py-4 flex items-center justify-between gap-3 hover:bg-brand-50 transition-colors">
