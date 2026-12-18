@@ -3,6 +3,9 @@
         <p class="text-sm font-semibold text-brand-700">Student · Mentor · Admin</p>
         <h1 class="mt-2 text-3xl font-extrabold text-ink">Welcome back</h1>
         <p class="mt-2 text-sm leading-6 text-muted">Log in to continue to your iDelta dashboard.</p>
+        @if(str_contains((string) session('url.intended'), '/email/verify/'))
+            <p role="status" aria-live="polite" class="mt-5 rounded-xl bg-brand-50 p-3 text-sm font-medium text-brand-800">Sign in with the account you registered to finish verifying your email. You’ll see a confirmation after verification.</p>
+        @endif
         @if($errors->any())<div role="alert" class="mt-5 rounded-xl border border-brand-200 bg-brand-50 p-3 text-sm font-medium text-brand-800">{{ $errors->first() }}</div>@endif
         @if(session('status'))<p role="status" class="mt-5 rounded-xl bg-brand-50 p-3 text-sm font-medium text-brand-800">{{ session('status') }}</p>@endif
         <form method="POST" action="{{ route('login') }}" class="mt-6 space-y-4">@csrf

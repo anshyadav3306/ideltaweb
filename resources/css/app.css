@@ -134,6 +134,9 @@
 .home-float-delay { animation-delay: -1.5s; }
 .home-float-slow { animation-delay: -3s; }
 .home-float-last { animation-delay: -4s; }
+.js [data-float-scene] .home-mobile-card { animation: home-float 8s ease-out infinite; animation-play-state: paused; }
+.js [data-float-scene] .home-mobile-card-delay { animation-delay: -2s; }
+.js [data-float-scene].motion-active .home-mobile-card { animation-play-state: running; }
 
 [data-motion-reveal] { transition: opacity .5s ease-out, transform .5s ease-out; }
 .js [data-motion-reveal].motion-pending:not(:focus-within) { opacity: 0; transform: translateY(20px); }
@@ -199,7 +202,7 @@ dialog.motion-dialog[open] { opacity: 1; transform: translateY(0); }
 
 @media (prefers-reduced-motion: reduce) {
   .js .home-hero-copy > *, .js [data-motion-hero],
-  .js [data-float-scene] .home-orb, .js [data-float-scene] .home-float { animation: none; }
+  .js [data-float-scene] .home-orb, .js [data-float-scene] .home-float, .js [data-float-scene] .home-mobile-card { animation: none; }
   .js [data-float-scene] :is(.home-hero-mesh, .home-particle-dots, .home-wire-shape, .home-orbits span) { animation: none; }
   [data-motion-reveal], .js [data-motion-reveal].motion-pending:not(:focus-within) {
     opacity: 1;

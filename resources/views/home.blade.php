@@ -8,7 +8,7 @@
 {{-- ============================================================
      HERO SECTION
      ============================================================ --}}
-<section data-float-scene class="gradient-hero home-hero relative overflow-hidden pt-16 pb-20 lg:pt-24 lg:pb-28">
+<section data-float-scene class="gradient-hero home-hero relative overflow-hidden pt-10 pb-12 sm:pt-16 sm:pb-20 lg:pt-24 lg:pb-28">
     {{-- Decorative background stays visible without JavaScript. --}}
     <div class="home-hero-mesh" aria-hidden="true"></div>
     <canvas data-hero-canvas class="home-hero-canvas" aria-hidden="true"></canvas>
@@ -34,37 +34,37 @@
     <div class="absolute bottom-0 left-0 w-72 h-72 bg-brand-100 rounded-full opacity-30 blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 relative">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
 
             {{-- Left: Text --}}
             <div class="home-hero-copy">
-                <div class="inline-flex items-center gap-2 bg-brand-100 text-brand-700 text-sm font-semibold px-4 py-2 rounded-full mb-6">
+                <div class="inline-flex items-center gap-2 bg-brand-100 text-brand-700 text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 rounded-full mb-5 sm:mb-6">
                     <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
                     </svg>
                     Your Complete Learning Partner
                 </div>
 
-                <h1 class="text-4xl sm:text-5xl lg:text-[3.3rem] font-extrabold leading-tight text-[#1B1836] mb-6">
-                    Find the Right Tutor,<br>
-                    Get Home Tuition,<br>
+                <h1 class="text-3xl sm:text-5xl lg:text-[3.3rem] font-extrabold leading-tight text-[#1B1836] mb-5 sm:mb-6">
+                    Find the Right Tutor,<br class="hidden sm:block">
+                    Get Home Tuition,<br class="hidden sm:block">
                     &amp; Solve <span class="text-brand-600">Your Doubts.</span>
                 </h1>
 
-                <p class="text-lg text-[#5F5B7A] mb-8 leading-relaxed max-w-lg">
+                <p class="text-base sm:text-lg text-[#5F5B7A] mb-6 sm:mb-8 leading-relaxed max-w-lg">
                     Request home tuition or online doubt help in Navi Mumbai. Tutor onboarding and profile checks are underway.
                 </p>
 
-                <div class="flex flex-wrap gap-4 mb-5">
+                <div class="flex flex-col min-[440px]:flex-row gap-3 sm:gap-4 mb-5">
                     <a href="{{ route('tutors') }}"
-                       class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3.5 rounded-xl transition-all shadow-lg shadow-brand-200 hover:shadow-brand-300">
+                       class="inline-flex w-full min-[440px]:w-auto justify-center items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3.5 rounded-xl transition-all shadow-lg shadow-brand-200 hover:shadow-brand-300">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
                         Find a Tutor
                     </a>
                     <a href="{{ route('request.create', ['type' => 'doubt']) }}"
-                       class="inline-flex items-center gap-2 border-2 border-brand-600 text-brand-600 hover:bg-brand-50 font-semibold px-6 py-3.5 rounded-xl transition-all">
+                       class="inline-flex w-full min-[440px]:w-auto justify-center items-center gap-2 border-2 border-brand-600 text-brand-600 hover:bg-brand-50 font-semibold px-6 py-3.5 rounded-xl transition-all">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                         </svg>
@@ -75,6 +75,22 @@
                 <p class="text-sm font-medium text-[#5F5B7A]">
                     Tutor onboarding is underway in Navi Mumbai
                 </p>
+
+                {{-- Compact service cards keep the hero visually balanced on phones. --}}
+                <div class="home-mobile-cards mt-7 grid grid-cols-2 gap-3 lg:hidden" aria-label="iDelta services">
+                    <div class="home-mobile-card flex min-h-20 items-center gap-3 rounded-2xl border border-[#E6E1F2] bg-white/90 p-3 shadow-sm">
+                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-600">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6"/></svg>
+                        </span>
+                        <span class="text-sm font-bold leading-tight text-[#1B1836]">Home Tuition</span>
+                    </div>
+                    <div class="home-mobile-card home-mobile-card-delay flex min-h-20 items-center gap-3 rounded-2xl border border-[#E6E1F2] bg-white/90 p-3 shadow-sm">
+                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-100 text-brand-600">
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                        </span>
+                        <span class="text-sm font-bold leading-tight text-[#1B1836]">Doubt Help</span>
+                    </div>
+                </div>
             </div>
 
             {{-- Right: Floating Cards --}}
