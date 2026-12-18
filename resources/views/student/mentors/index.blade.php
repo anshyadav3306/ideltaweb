@@ -1,0 +1,18 @@
+<x-layouts.student title="My Mentors">
+    <div class="mb-6"><h2 class="text-2xl font-extrabold text-ink">My Mentors</h2><p class="mt-1 text-sm text-muted">Mentors from your accepted or completed sessions.</p></div>
+    @if($mentors->isEmpty())
+        <x-empty-state title="No mentors yet" description="Mentors from accepted or completed sessions will appear here." action="Find a mentor" :href="route('tutors')" />
+    @else
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            @foreach($mentors as $mentor)
+                <article class="rounded-2xl border border-line bg-white p-5">
+                    <div class="flex items-center gap-3"><x-avatar :name="$mentor->user->name" :photo="$mentor->user->avatar_path" /><div><h3 class="font-bold text-ink">{{ $mentor->user->name }}</h3><p class="text-sm text-muted">{{ $mentor->headline }}</p></div></div>
+                    @if($mentor->subjects->isNotEmpty())<p class="mt-4 text-sm text-muted">{{ $mentor->subjects->pluck('name')->unique()->join(', ') }}</p>@endif
+                    <p class="mt-3 text-sm font-semibold text-ink">@if($mentor->rates->isNotEmpty())From ₹{{ number_format($mentor->rates->min('fee_inr')) }}@elseif($mentor->fee_home_monthly)₹{{ number_format($mentor->fee_home_monthly) }} / month @else Fee set by mentor @endif</p>
+                    @if($mentor->verification_status === 'approved')<a href="{{ route('request.create', ['type' => 'general', 'tutor' => $mentor->slug]) }}" class="mt-4 inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Book again</a>@endif
+                </article>
+            @endforeach
+        </div>
+        <div class="mt-5">{{ $mentors->links() }}</div>
+    @endif
+</x-layouts.student>

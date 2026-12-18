@@ -1,0 +1,60 @@
+<x-layouts.student title="My Sessions">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div><h2 class="text-2xl font-extrabold text-ink">My Sessions</h2><p class="mt-1 text-sm text-muted">Requests and sessions connected to your account.</p></div>
+        <a href="{{ route('request.create') }}" class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">New request</a>
+    </div>
+    <nav aria-label="Session views" class="mb-5 flex flex-wrap gap-2 border-b border-line pb-3">
+        @foreach(['requests' => 'Requests', 'upcoming' => 'Upcoming', 'past' => 'Past'] as $key => $label)
+            <a href="{{ route('student.sessions.index', ['tab' => $key]) }}" @class(['min-h-11 rounded-xl px-4 text-sm font-semibold', $tab === $key ? 'bg-brand-600 text-white' : 'text-muted hover:bg-brand-50 hover:text-brand-700']) @if($tab === $key) aria-current="page" @endif>{{ $label }}</a>
+        @endforeach
+    </nav>
+
+    @if($tab === 'requests')
+        <form method="GET" class="mb-5 grid gap-3 rounded-2xl border border-line bg-white p-4 sm:grid-cols-[1fr_10rem_10rem_auto] sm:items-end">
+            <input type="hidden" name="tab" value="requests">
+            <div><label for="request-search" class="mb-1 block text-sm font-semibold text-ink">Search mentor or subject</label><input id="request-search" name="q" value="{{ request('q') }}" type="search" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100"></div>
+            <div><label for="request-status" class="mb-1 block text-sm font-semibold text-ink">Status</label><select id="request-status" name="status" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm"><option value="">All statuses</option>@foreach($statuses as $status)<option value="{{ $status }}" @selected(request('status') === $status)>{{ str($status)->replace('_', ' ')->title() }}</option>@endforeach</select></div>
+            <div><label for="request-type" class="mb-1 block text-sm font-semibold text-ink">Type</label><select id="request-type" name="type" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm"><option value="">All types</option>@foreach($types as $type)<option value="{{ $type }}" @selected(request('type') === $type)>{{ str($type)->replace('_', ' ')->title() }}</option>@endforeach</select></div>
+            <button class="min-h-11 rounded-xl border border-brand-600 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50">Filter</button>
+        </form>
+        @if($requests->isEmpty())
+            <x-empty-state title="No requests yet" description="Send a request and its status will appear here." action="Send a request" :href="route('request.create')" />
+        @else
+            <div class="space-y-3">
+                @foreach($requests as $enquiry)
+                    <a href="{{ route('student.requests.show', $enquiry) }}" class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white p-4 hover:border-brand-200">
+                        <div><h3 class="font-bold text-ink">{{ $enquiry->subject?->name ?? 'Request' }} · {{ str($enquiry->type)->replace('_', ' ')->title() }}</h3><p class="mt-1 text-sm text-muted">{{ $enquiry->tutor?->user?->name ?? 'Any available mentor' }} · {{ $enquiry->created_at->format('j M Y') }}</p></div>
+                        <x-status-pill :status="$enquiry->status" />
+                    </a>
+                @endforeach
+            </div>
+            <div class="mt-5">{{ $requests->links() }}</div>
+        @endif
+    @elseif($tab === 'upcoming')
+        @if($upcoming->isEmpty())
+            <x-empty-state title="No upcoming sessions" description="Accepted session details will appear here." action="Request help" :href="route('request.create', ['type' => 'doubt'])" />
+        @else
+            <div class="space-y-3">@foreach($upcoming as $booking)
+                @php($accepted = in_array($booking->enquiry?->status, ['accepted', 'scheduled'], true))
+                @php($link = $accepted && parse_url((string) $booking->meeting_link, PHP_URL_SCHEME) === 'https' ? $booking->meeting_link : null)
+                <article class="rounded-2xl border border-line bg-white p-4 sm:p-5">
+                    <div class="flex flex-wrap justify-between gap-3"><div><h3 class="font-bold text-ink">{{ $booking->tutor?->user?->name ?? 'Mentor' }}</h3><p class="mt-1 text-sm text-muted">{{ $booking->starts_at->format('D, j M Y · g:i A') }} · {{ $booking->mode->value === 'home' ? 'Home' : 'Online' }}</p></div><x-status-pill :status="$booking->status" /></div>
+                    @if($link)<a href="{{ $link }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Open session link</a>@elseif(!$accepted)<p class="mt-3 text-sm text-muted">The mentor’s confirmation is pending.</p>@endif
+                </article>
+            @endforeach</div>
+            <div class="mt-5">{{ $upcoming->links() }}</div>
+        @endif
+    @else
+        @if($past->isEmpty())
+            <x-empty-state title="No past sessions" description="Completed or cancelled sessions will appear here." />
+        @else
+            <div class="space-y-3">@foreach($past as $booking)
+                <article class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white p-4 sm:p-5">
+                    <div><h3 class="font-bold text-ink">{{ $booking->tutor?->user?->name ?? 'Mentor' }}</h3><p class="mt-1 text-sm text-muted">{{ $booking->starts_at?->format('D, j M Y · g:i A') ?? $booking->updated_at->format('j M Y') }} · {{ $booking->mode->value === 'home' ? 'Home' : 'Online' }}</p></div>
+                    <div class="flex items-center gap-3"><x-status-pill :status="$booking->status" />@if($booking->status === 'completed' && ! $booking->review)<a href="{{ route('student.reviews.create', $booking) }}" class="min-h-11 rounded-xl border border-brand-600 px-3 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50">Leave a review</a>@endif</div>
+                </article>
+            @endforeach</div>
+            <div class="mt-5">{{ $past->links() }}</div>
+        @endif
+    @endif
+</x-layouts.student>

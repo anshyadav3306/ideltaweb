@@ -1,5 +1,5 @@
 @extends('layouts.public')
-@section('title', 'About iDelta – Navi Mumbai\'s Trusted Learning Platform')
+@section('title', 'About iDelta – Tutor Requests in Navi Mumbai')
 
 @section('content')
 
@@ -10,31 +10,31 @@
     </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center relative">
         <div class="inline-flex items-center gap-2 bg-white/20 text-sm font-semibold px-4 py-2 rounded-full mb-6">
-            🎓 About iDelta
+            About iDelta
         </div>
-        <h1 class="text-4xl sm:text-5xl font-extrabold mb-5 leading-tight">
-            Empowering Every Learner<br>in Navi Mumbai
+        <h1 data-motion-hero class="text-4xl sm:text-5xl font-extrabold mb-5 leading-tight">
+            Empowering Learners<br>in Navi Mumbai
         </h1>
         <p class="text-brand-100 text-xl max-w-2xl mx-auto leading-relaxed">
-            iDelta was born from a simple belief — every student deserves access to great teachers, personalised guidance, and instant help when they need it most.
+            iDelta is preparing home tuition and doubt-help requests for students in Navi Mumbai while tutor onboarding and profile checks are underway.
         </p>
     </div>
 </section>
 
-{{-- Mission --}}
+{{-- Mission & Why iDelta Strip --}}
 <section class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div data-motion-reveal class="grid lg:grid-cols-2 gap-12 items-center">
             <div>
                 <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Our Mission</span>
-                <h2 class="text-3xl font-extrabold text-[#1B1836] mt-2 mb-5">
-                    Making Quality Education Accessible to Every Student
+                <h2 data-motion-reveal class="text-3xl font-extrabold text-[#1B1836] mt-2 mb-5">
+                    Making Reliable Tutoring Accessible to Every Student
                 </h2>
                 <p class="text-[#5F5B7A] leading-relaxed mb-5">
-                    Founded in Navi Mumbai, iDelta connects students with verified, experienced tutors for personalised home tuition, online classes, and instant doubt-solving — all at affordable prices.
+                    Tutor profiles are published only after our team checks identity and academic qualifications. Onboarding is underway before public profiles are listed.
                 </p>
                 <p class="text-[#5F5B7A] leading-relaxed mb-7">
-                    We believe that the right tutor at the right time can transform a student's academic journey. Our platform makes it easy to find that perfect match in your neighbourhood, whether you're in Kharghar, Vashi, Belapur, or anywhere across Navi Mumbai.
+                    Whether you are looking for home tuition in Kharghar, Vashi, Belapur, or Nerul, or sending a doubt request, fees are shown clearly before you send a request.
                 </p>
                 <div class="flex flex-wrap gap-3">
                     <a href="{{ route('tutors') }}" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3 rounded-xl transition-colors">
@@ -45,17 +45,19 @@
                     </a>
                 </div>
             </div>
-            <div class="grid grid-cols-2 gap-5">
+            <div data-motion-reveal class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 @foreach([
-                    ['num'=>'10,000+', 'label'=>'Students Served', 'icon'=>'👨‍🎓', 'color'=>'brand'],
-                    ['num'=>'500+', 'label'=>'Verified Tutors', 'icon'=>'👨‍🏫', 'color'=>'green'],
-                    ['num'=>'25,000+', 'label'=>'Sessions Completed', 'icon'=>'📚', 'color'=>'blue'],
-                    ['num'=>'50+', 'label'=>'Subjects Covered', 'icon'=>'🔬', 'color'=>'orange'],
-                ] as $stat)
-                <div class="bg-[#FAF8FF] rounded-2xl border border-[#E6E1F2] p-6 text-center card-hover hover:border-brand-200 transition-all">
-                    <div class="text-3xl mb-3">{{ $stat['icon'] }}</div>
-                    <div class="text-3xl font-extrabold text-[#1B1836] mb-1">{{ $stat['num'] }}</div>
-                    <div class="text-sm text-[#5F5B7A] font-medium">{{ $stat['label'] }}</div>
+                    ['icon'=>'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', 'label'=>'Verified Tutors', 'desc'=>'ID and qualifications are checked before profiles are listed'],
+                    ['icon'=>'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z', 'label'=>'Home Tuition Near You', 'desc'=>'Find tutors in your area of Navi Mumbai'],
+                    ['icon'=>'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z', 'label'=>'Doubt Help', 'desc'=>'Send your doubt and an approved tutor can reply with a session link'],
+                    ['icon'=>'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z', 'label'=>'Clear Fees', 'desc'=>'See the fee before you send a request'],
+                ] as $item)
+                <div class="bg-[#FAF8FF] rounded-2xl border border-[#E6E1F2] p-6 card-hover hover:border-brand-200 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center mb-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="{{ $item['icon'] }}"/></svg>
+                    </div>
+                    <div class="font-bold text-[#1B1836] mb-1">{{ $item['label'] }}</div>
+                    <div class="text-xs text-[#5F5B7A]">{{ $item['desc'] }}</div>
                 </div>
                 @endforeach
             </div>
@@ -68,82 +70,25 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-14">
             <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">What We Stand For</span>
-            <h2 class="text-3xl font-extrabold text-[#1B1836] mt-2">Our Core Values</h2>
+            <h2 data-motion-reveal class="text-3xl font-extrabold text-[#1B1836] mt-2">Our Core Values</h2>
         </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div data-motion-reveal class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             @foreach([
-                ['icon'=>'🎯', 'title'=>'Quality First', 'desc'=>'We rigorously vet every tutor on our platform. Only the best, most qualified, and most passionate educators make the cut.'],
-                ['icon'=>'🤝', 'title'=>'Trust & Safety', 'desc'=>'Background checks, identity verification, and regular performance reviews ensure a safe learning environment for all students.'],
-                ['icon'=>'🌍', 'title'=>'Local Impact', 'desc'=>'We\'re proudly rooted in Navi Mumbai. By connecting local tutors with local students, we strengthen our community.'],
-                ['icon'=>'💡', 'title'=>'Innovation', 'desc'=>'We continuously improve our platform with new features like live doubt sessions, session recordings, and personalised study plans.'],
-                ['icon'=>'💙', 'title'=>'Student-Centric', 'desc'=>'Every decision we make starts with asking: "How does this help the student?" Learning outcomes are our north star.'],
-                ['icon'=>'🌱', 'title'=>'Growth for All', 'desc'=>'We empower tutors to build sustainable teaching businesses while helping students grow academically and personally.'],
+                ['title'=>'Verification First', 'desc'=>'Tutors submit ID and academic documents for manual review by our team before listing.'],
+                ['title'=>'Trust & Safety', 'desc'=>'Clear verification steps and transparent communication with students and parents.'],
+                ['title'=>'Local Impact', 'desc'=>'Rooted in Navi Mumbai, connecting neighbourhood students and qualified educators.'],
+                ['title'=>'Structured Doubt Help', 'desc'=>'Submit your doubt and receive a scheduled session link from an approved tutor.'],
+                ['title'=>'Student-Centric', 'desc'=>'Focused on helping students build clear conceptual understanding at their own pace.'],
+                ['title'=>'Clear Fees', 'desc'=>'Fees are displayed upfront before you submit a tuition or doubt request.'],
             ] as $val)
             <div class="bg-white rounded-2xl border border-[#E6E1F2] p-6 hover:border-brand-200 hover:shadow-lg hover:shadow-brand-50 transition-all card-hover">
-                <div class="text-3xl mb-4">{{ $val['icon'] }}</div>
+                <div class="w-11 h-11 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
                 <h3 class="font-bold text-[#1B1836] mb-2">{{ $val['title'] }}</h3>
                 <p class="text-sm text-[#5F5B7A] leading-relaxed">{{ $val['desc'] }}</p>
             </div>
             @endforeach
-        </div>
-    </div>
-</section>
-
-{{-- Team --}}
-<section class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="text-center mb-14">
-            <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">The Team</span>
-            <h2 class="text-3xl font-extrabold text-[#1B1836] mt-2">Meet the iDelta Team</h2>
-            <p class="text-[#5F5B7A] mt-3 max-w-xl mx-auto">Passionate educators and technologists working together to transform learning in Navi Mumbai.</p>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            @foreach([
-                ['name'=>'Rahul Sharma','role'=>'Founder & CEO','bio'=>'Former IIT alumni with 10+ years in EdTech. Passionate about making quality education affordable.','color'=>'from-brand-400 to-brand-600'],
-                ['name'=>'Priya Kulkarni','role'=>'Head of Academics','bio'=>'Ex-CBSE examiner with 15+ years of teaching experience. Leads our tutor quality program.','color'=>'from-green-400 to-green-600'],
-                ['name'=>'Amit Desai','role'=>'CTO','bio'=>'Full-stack engineer who built the iDelta platform from scratch. Loves clean code and fast apps.','color'=>'from-blue-400 to-blue-600'],
-                ['name'=>'Sneha Joshi','role'=>'Head of Operations','bio'=>'Operations expert ensuring smooth experiences for both students and tutors across Navi Mumbai.','color'=>'from-orange-400 to-orange-600'],
-            ] as $member)
-            <div class="text-center group">
-                <div class="w-20 h-20 bg-gradient-to-br {{ $member['color'] }} rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg group-hover:scale-110 transition-transform duration-200 text-white font-bold text-2xl">
-                    {{ substr($member['name'], 0, 1) }}
-                </div>
-                <h3 class="font-bold text-[#1B1836]">{{ $member['name'] }}</h3>
-                <p class="text-sm text-brand-600 font-medium mb-2">{{ $member['role'] }}</p>
-                <p class="text-xs text-[#5F5B7A] leading-relaxed">{{ $member['bio'] }}</p>
-            </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-{{-- Story Timeline --}}
-<section class="py-20 bg-[#FAF8FF]">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl font-extrabold text-[#1B1836]">Our Journey</h2>
-        </div>
-        <div class="relative">
-            <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-brand-200"></div>
-            <div class="space-y-8">
-                @foreach([
-                    ['year'=>'2021', 'title'=>'The Beginning', 'desc'=>'iDelta was founded in Kharghar, Navi Mumbai with just 5 tutors and a vision to democratize quality education.'],
-                    ['year'=>'2022', 'title'=>'Growing the Network', 'desc'=>'Expanded to 100+ tutors across Navi Mumbai. Launched the online doubt-solving feature.'],
-                    ['year'=>'2023', 'title'=>'1,000 Students Milestone', 'desc'=>'Crossed 1,000 active students. Introduced the Live Doubt Session feature with real-time expert connectivity.'],
-                    ['year'=>'2024', 'title'=>'10,000+ Students Served', 'desc'=>'Reached the 10,000 student milestone. Launched pricing plans and expanded to cover 50+ subjects.'],
-                    ['year'=>'2025', 'title'=>'The Future', 'desc'=>'Expanding to other cities in Maharashtra while deepening our roots in Navi Mumbai. AI-powered study plans coming soon.'],
-                ] as $event)
-                <div class="flex gap-6 items-start pl-10 relative">
-                    <div class="absolute left-2 top-1 w-5 h-5 bg-brand-600 border-4 border-brand-100 rounded-full -translate-x-1/2"></div>
-                    <div>
-                        <div class="text-xs font-bold text-brand-600 tracking-widest uppercase mb-1">{{ $event['year'] }}</div>
-                        <h3 class="font-bold text-[#1B1836] mb-1">{{ $event['title'] }}</h3>
-                        <p class="text-sm text-[#5F5B7A] leading-relaxed">{{ $event['desc'] }}</p>
-                    </div>
-                </div>
-                @endforeach
-            </div>
         </div>
     </div>
 </section>

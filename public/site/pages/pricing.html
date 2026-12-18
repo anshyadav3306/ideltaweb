@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="page" content="Pricing"><meta name="root" content="../">
-  <title>Pricing – iDelta | Affordable Learning Plans</title>
+  <title>Pricing – iDelta | Clear Fees Before You Request</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config={theme:{extend:{colors:{brand:{50:'#F6F2FF',100:'#EDE5FF',200:'#D9C9FF',400:'#A97BFF',500:'#7F46EA',600:'#6425D9',700:'#5018B5',800:'#3B1287',900:'#2A0F63'},ink:'#1B1836',muted:'#5F5B7A',line:'#E6E1F2'},fontFamily:{sans:["'Plus Jakarta Sans'","ui-sans-serif","sans-serif"]}}}}</script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <script src="../js/shared.js" defer></script>
   <script src="../js/animations.js" defer></script>
-  <style>body{font-family:'Plus Jakarta Sans',sans-serif;color:#1B1836}.card-hover{transition:all .25s ease}.card-hover:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(100,37,217,.12)}</style>
+  <style>body{font-family:'Plus Jakarta Sans',sans-serif;color:#1B1836}[x-cloak]{display:none!important}.card-hover{transition:transform .18s ease,box-shadow .18s ease}.card-hover:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(100,37,217,.12)}</style>
 </head>
 <body class="bg-white antialiased">
 <div id="site-nav"></div>
@@ -18,123 +18,91 @@
 <!-- HERO -->
 <section class="bg-gradient-to-b from-brand-50 to-white py-16">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
-    <div class="inline-flex items-center gap-2 bg-brand-100 text-brand-700 text-sm font-semibold px-4 py-2 rounded-full mb-5">💰 Flexible Pricing</div>
-    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1B1836] mb-4">Choose the <span class="text-brand-600">Right Plan</span> for Your Learning</h1>
-    <p class="text-[#5F5B7A] text-lg max-w-xl mx-auto mb-10">Flexible and affordable plans for doubt solving and personalized learning.</p>
-    <!-- Toggle -->
+    <div class="inline-flex items-center gap-2 bg-[#EDE5FF] text-[#6425D9] text-sm font-semibold px-4 py-2 rounded-full mb-5">Clear Fees</div>
+    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1B1836] mb-4">Transparent Fees, <span class="text-brand-600">Before You Request</span></h1>
+    <p class="text-[#5F5B7A] text-lg max-w-xl mx-auto mb-10">See the fee clearly before you send a home tuition or doubt-help request. No hidden charges.</p>
+
     <div x-data="{audience:'students'}" class="relative">
-      <div class="inline-flex bg-gray-100 p-1 rounded-2xl mb-12">
-        <button @click="audience='students'" :class="audience==='students'?'bg-brand-600 text-white shadow-md':'text-[#5F5B7A] hover:text-[#1B1836]'" class="px-6 py-2.5 rounded-xl font-bold text-sm transition-all">For Students</button>
-        <button @click="audience='tutors'" :class="audience==='tutors'?'bg-brand-600 text-white shadow-md':'text-[#5F5B7A] hover:text-[#1B1836]'" class="px-6 py-2.5 rounded-xl font-bold text-sm transition-all">For Tutors</button>
+      <div class="inline-flex bg-[#F6F2FF] border border-line p-1 rounded-2xl mb-12">
+        <button type="button" @click="audience='students'" :style="audience==='students'?'background:#6425D9;color:#fff;box-shadow:0 4px 12px rgba(100,37,217,.25)':'background:transparent;color:#5F5B7A'" class="px-6 py-2.5 rounded-xl font-bold text-sm transition-all">For Students</button>
+        <button type="button" @click="audience='tutors'" :style="audience==='tutors'?'background:#6425D9;color:#fff;box-shadow:0 4px 12px rgba(100,37,217,.25)':'background:transparent;color:#5F5B7A'" class="px-6 py-2.5 rounded-xl font-bold text-sm transition-all">For Tutors</button>
       </div>
 
-      <!-- STUDENT PLANS -->
+      <!-- FOR STUDENTS -->
       <div x-show="audience==='students'">
-        <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          <!-- Basic -->
-          <div class="bg-white border-2 border-line rounded-3xl p-8 card-hover relative">
-            <div class="w-12 h-12 bg-brand-50 rounded-2xl flex items-center justify-center mb-5 text-2xl">📖</div>
-            <h3 class="text-xl font-extrabold text-[#1B1836] mb-1">Basic</h3>
-            <p class="text-[#5F5B7A] text-sm mb-5">Get started with essential support.</p>
-            <div class="mb-6"><span class="text-4xl font-extrabold text-[#1B1836]">₹199</span><span class="text-[#5F5B7A]"> / month</span></div>
-            <ul class="space-y-3 text-sm mb-8">
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Live doubt sessions (up to 5/month)</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Ask text &amp; image doubts</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Access to study resources</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Basic doubt resolution (chat)</li>
-              <li class="flex items-center gap-2 text-gray-400"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg> 1:1 expert sessions</li>
-              <li class="flex items-center gap-2 text-gray-400"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg> Recorded sessions</li>
+        <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto text-left">
+          <div class="bg-white border border-line rounded-3xl p-8 card-hover">
+            <div class="w-12 h-12 bg-[#EDE5FF] text-[#6425D9] rounded-2xl flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-[#1B1836] mb-2">Home Tuition</h3>
+            <p class="text-[#5F5B7A] text-sm mb-6">Fee varies by class, subject, and locality in Navi Mumbai. Review the fee shown on a tutor profile before sending a request.</p>
+            <ul class="space-y-3 text-sm text-[#1B1836] mb-8">
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[#6425D9] shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Free to browse &amp; enquire</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[#6425D9] shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Clear fee shown before request</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[#6425D9] shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> ID &amp; qualification checked tutors</li>
             </ul>
-            <button class="w-full border-2 border-brand-600 text-brand-600 hover:bg-brand-50 font-bold py-3 rounded-xl transition-colors">Get Basic</button>
+            <a href="home-tuition.html" class="block w-full text-center border-2 border-[#6425D9] text-[#6425D9] hover:bg-[#F6F2FF] font-bold py-3 rounded-xl transition-colors text-sm">Request Home Tuition</a>
           </div>
-          <!-- Pro (highlighted) -->
-          <div class="bg-brand-600 rounded-3xl p-8 card-hover relative shadow-2xl shadow-brand-200 scale-105">
-            <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#F5B301] text-[#1B1836] text-xs font-extrabold px-4 py-1.5 rounded-full flex items-center gap-1">👑 Most Popular</div>
-            <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center mb-5 text-2xl">⚡</div>
-            <h3 class="text-xl font-extrabold text-white mb-1">Pro</h3>
-            <p class="text-brand-100 text-sm mb-5">Learn consistently with more support.</p>
-            <div class="mb-6"><span class="text-4xl font-extrabold text-white">₹399</span><span class="text-brand-100"> / month</span></div>
-            <ul class="space-y-3 text-sm mb-8 text-white">
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Live doubt sessions (up to 15/month)</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Priority doubt resolution</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> 1:1 doubt sessions with experts</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Access to recorded sessions &amp; notes</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Subject-wise practice material</li>
+          <div class="bg-[#6425D9] rounded-3xl p-8 card-hover text-white">
+            <div class="w-12 h-12 bg-white/15 rounded-2xl flex items-center justify-center mb-5">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-white mb-2">Doubt-Help Sessions</h3>
+            <p class="text-purple-100 text-sm mb-6">Submit your doubt and receive the session fee and meeting link from an approved tutor before you confirm.</p>
+            <ul class="space-y-3 text-sm text-white mb-8">
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> No payment is collected on iDelta</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> No surprise charges</li>
+              <li class="flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Support Mon–Sat, 9 AM – 8 PM</li>
             </ul>
-            <button class="w-full bg-white text-brand-700 hover:bg-brand-50 font-bold py-3 rounded-xl transition-colors">Get Pro</button>
-          </div>
-          <!-- Premium -->
-          <div class="bg-white border-2 border-line rounded-3xl p-8 card-hover relative">
-            <div class="w-12 h-12 bg-brand-50 rounded-2xl flex items-center justify-center mb-5 text-2xl">🏆</div>
-            <h3 class="text-xl font-extrabold text-[#1B1836] mb-1">Premium</h3>
-            <p class="text-[#5F5B7A] text-sm mb-5">All-in-one learning for serious learners.</p>
-            <div class="mb-6"><span class="text-4xl font-extrabold text-[#1B1836]">₹799</span><span class="text-[#5F5B7A]"> / month</span></div>
-            <ul class="space-y-3 text-sm mb-8">
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Unlimited live doubt sessions</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> 1:1 mentorship &amp; study guidance</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Personalized study plan</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Access to all study material &amp; tests</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Priority support</li>
-            </ul>
-            <button class="w-full border-2 border-brand-600 text-brand-600 hover:bg-brand-50 font-bold py-3 rounded-xl transition-colors">Get Premium</button>
+            <a href="live-doubts.html" class="block w-full text-center bg-white text-[#6425D9] hover:bg-[#F6F2FF] font-bold py-3 rounded-xl transition-colors text-sm">Ask a Doubt</a>
           </div>
         </div>
       </div>
 
-      <!-- TUTOR PLANS -->
+      <!-- FOR TUTORS -->
       <div x-show="audience==='tutors'" x-cloak>
-        <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          <div class="bg-white border-2 border-line rounded-3xl p-8 card-hover">
-            <div class="text-2xl mb-5">🌱</div>
-            <h3 class="text-xl font-extrabold text-[#1B1836] mb-1">Starter</h3>
-            <p class="text-[#5F5B7A] text-sm mb-5">Begin your teaching journey.</p>
-            <div class="mb-6"><span class="text-4xl font-extrabold text-[#1B1836]">Free</span></div>
-            <ul class="space-y-3 text-sm mb-8">
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Basic profile listing</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Up to 5 student enquiries/month</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Basic analytics</li>
-            </ul>
-            <button class="w-full border-2 border-brand-600 text-brand-600 hover:bg-brand-50 font-bold py-3 rounded-xl transition-colors">Get Started Free</button>
+        <div class="max-w-2xl mx-auto bg-white border border-line rounded-3xl p-8 card-hover text-left">
+          <div class="w-12 h-12 bg-[#EDE5FF] text-[#6425D9] rounded-2xl flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
           </div>
-          <div class="bg-brand-600 rounded-3xl p-8 card-hover shadow-2xl shadow-brand-200 scale-105">
-            <div class="text-2xl mb-5">🚀</div>
-            <h3 class="text-xl font-extrabold text-white mb-1">Growth</h3>
-            <p class="text-brand-100 text-sm mb-5">Scale your teaching business.</p>
-            <div class="mb-6"><span class="text-4xl font-extrabold text-white">₹299</span><span class="text-brand-100"> / month</span></div>
-            <ul class="space-y-3 text-sm mb-8 text-white">
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Featured profile listing</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Unlimited enquiries</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Accept doubt sessions</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Detailed earnings analytics</li>
-            </ul>
-            <button class="w-full bg-white text-brand-700 font-bold py-3 rounded-xl hover:bg-brand-50 transition-colors">Get Growth</button>
-          </div>
-          <div class="bg-white border-2 border-line rounded-3xl p-8 card-hover">
-            <div class="text-2xl mb-5">💎</div>
-            <h3 class="text-xl font-extrabold text-[#1B1836] mb-1">Pro Tutor</h3>
-            <p class="text-[#5F5B7A] text-sm mb-5">Maximum visibility &amp; earnings.</p>
-            <div class="mb-6"><span class="text-4xl font-extrabold text-[#1B1836]">₹599</span><span class="text-[#5F5B7A]"> / month</span></div>
-            <ul class="space-y-3 text-sm mb-8">
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Top placement in search results</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Dedicated account manager</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Instant payouts</li>
-              <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Marketing &amp; profile promotion</li>
-            </ul>
-            <button class="w-full border-2 border-brand-600 text-brand-600 hover:bg-brand-50 font-bold py-3 rounded-xl transition-colors">Get Pro Tutor</button>
-          </div>
+          <h3 class="text-xl font-extrabold text-[#1B1836] mb-2">Tutor Onboarding</h3>
+          <p class="text-[#5F5B7A] text-sm mb-6">Tutor profile applications are open during onboarding. You set your own rates for home tuition and doubt-help sessions.</p>
+          <ul class="space-y-3 text-sm text-[#1B1836] mb-8">
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[#6425D9] shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Free application &amp; verification review</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[#6425D9] shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Choose your subjects and Navi Mumbai localities</li>
+            <li class="flex items-center gap-2"><svg class="w-4 h-4 text-[#6425D9] shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Clear terms shared during onboarding</li>
+          </ul>
+          <a href="become-tutor.html" class="block w-full text-center bg-[#6425D9] hover:bg-[#5018B5] text-white font-bold py-3 rounded-xl transition-colors text-sm">Apply as a Tutor</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TRUST ROW -->
+<!-- BENEFITS STRIP -->
 <section class="py-14 bg-[#FAF8FF]">
-  <div class="max-w-5xl mx-auto px-4 grid grid-cols-2 lg:grid-cols-4 gap-6">
-    <div class="text-center"><div class="text-3xl mb-2">⚡</div><div class="font-bold text-[#1B1836] text-sm">Instant Doubt Support</div><div class="text-xs text-[#5F5B7A] mt-1">Get help in real-time</div></div>
-    <div class="text-center"><div class="text-3xl mb-2">📚</div><div class="font-bold text-[#1B1836] text-sm">Expert Tutors</div><div class="text-xs text-[#5F5B7A] mt-1">Verified &amp; experienced</div></div>
-    <div class="text-center"><div class="text-3xl mb-2">📄</div><div class="font-bold text-[#1B1836] text-sm">Comprehensive Resources</div><div class="text-xs text-[#5F5B7A] mt-1">Notes, tests &amp; practice sets</div></div>
-    <div class="text-center"><div class="text-3xl mb-2">🎧</div><div class="font-bold text-[#1B1836] text-sm">Dedicated Support</div><div class="text-xs text-[#5F5B7A] mt-1">We're here to help always</div></div>
+  <div class="max-w-5xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="text-center">
+      <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-[#EDE5FF] text-[#6425D9] flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+      <div class="font-bold text-[#1B1836] text-sm">Tutor Checks</div>
+      <div class="text-xs text-[#5F5B7A] mt-1">ID and qualifications checked</div>
+    </div>
+    <div class="text-center">
+      <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-[#EDE5FF] text-[#6425D9] flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+      <div class="font-bold text-[#1B1836] text-sm">Clear Fees</div>
+      <div class="text-xs text-[#5F5B7A] mt-1">See the fee before requesting</div>
+    </div>
+    <div class="text-center">
+      <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-[#EDE5FF] text-[#6425D9] flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg></div>
+      <div class="font-bold text-[#1B1836] text-sm">Doubt Help</div>
+      <div class="text-xs text-[#5F5B7A] mt-1">An approved tutor can share an online session link</div>
+    </div>
+    <div class="text-center">
+      <div class="w-11 h-11 mx-auto mb-3 rounded-xl bg-[#EDE5FF] text-[#6425D9] flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+      <div class="font-bold text-[#1B1836] text-sm">Support Hours</div>
+      <div class="text-xs text-[#5F5B7A] mt-1">Mon–Sat, 9 AM – 8 PM</div>
+    </div>
   </div>
 </section>
 
@@ -144,14 +112,13 @@
     <h2 class="text-2xl font-extrabold text-[#1B1836] text-center mb-10">Frequently Asked Questions</h2>
     <div class="space-y-3">
       <template x-for="(faq,i) in [
-        {q:'Can I cancel my subscription anytime?',a:'Yes, you can cancel your subscription at any time. Your plan remains active until the end of your billing period.'},
-        {q:'Is there a free trial?',a:'Yes! We offer a 7-day free trial for the Pro plan. No credit card required to start.'},
-        {q:'How do live doubt sessions work?',a:'Once you book a session, you connect with an expert via video, audio, or chat. Sessions last 15–60 minutes based on your choice.'},
-        {q:'What payment methods do you accept?',a:'We accept UPI, Debit/Credit Cards, Net Banking, and popular wallets like Paytm and PhonePe.'},
-        {q:'Can I switch plans?',a:'Absolutely. You can upgrade or downgrade your plan at any time from your dashboard.'}
+        {q:'How do I see the fee for a tutor or doubt session?',a:'Review any fee shared on a tutor profile or response before confirming.'},
+        {q:'How do doubt-help sessions work?',a:'Send your doubt along with your subject and class. An approved tutor can share the fee and an online session link.'},
+        {q:'Is there any fee to browse or apply?',a:'Browsing and submitting a tutor application are free.'},
+        {q:'What are your support hours?',a:'Our support team is available Monday to Saturday, 9:00 AM to 8:00 PM.'}
       ]" :key="i">
         <div class="border border-line rounded-2xl overflow-hidden">
-          <button @click="open===i?open=null:open=i" class="w-full flex items-center justify-between px-5 py-4 font-semibold text-[#1B1836] hover:bg-brand-50 transition-colors text-left gap-4">
+          <button type="button" @click="open===i?open=null:open=i" class="w-full flex items-center justify-between px-5 py-4 font-semibold text-[#1B1836] hover:bg-brand-50 transition-colors text-left gap-4">
             <span x-text="faq.q"></span>
             <svg class="w-5 h-5 text-brand-600 shrink-0 transition-transform" :class="open===i?'rotate-180':''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>

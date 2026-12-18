@@ -1,0 +1,29 @@
+@props(['title' => 'Mentor dashboard'])
+<!doctype html>
+<html lang="en"><head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ $title }} · iDelta</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head><body class="min-h-screen bg-[#FAF8FF] font-sans text-ink antialiased">
+<div class="min-h-screen lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
+    <aside class="hidden min-h-screen flex-col bg-[#F6F2FF] px-4 py-6 lg:flex">
+        <a href="{{ route('tutor.dashboard') }}" class="mb-8 flex items-center gap-3 px-3 text-xl font-extrabold text-[#2A0F63]">iDelta <span class="rounded-full bg-brand-100 px-2 py-1 text-xs font-semibold text-brand-800">Mentor</span></a>
+        <nav aria-label="Mentor navigation" class="space-y-1">
+            <a href="{{ route('tutor.dashboard') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('tutor.dashboard') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Dashboard</a>
+            <a href="{{ route('tutor.requests.index') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('tutor.requests.*') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Requests</a>
+            <a href="{{ route('tutor.sessions') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('tutor.sessions') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Sessions</a>
+            <a href="{{ route('tutor.profile') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('tutor.profile') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Profile</a>
+            <a href="{{ route('notifications.index') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('notifications.*') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Notifications</a>
+        </nav>
+        <p class="mt-auto px-3 text-xs text-muted">iDelta · Navi Mumbai</p>
+    </aside>
+    <div class="min-w-0"><x-panels.topbar :title="$title" /><main class="mx-auto min-h-[calc(100vh-4rem)] w-full max-w-screen-2xl px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:pb-8">{{ $slot }}</main></div>
+</div>
+<nav aria-label="Mentor navigation" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-line bg-white px-3 py-2 pb-[max(.5rem,env(safe-area-inset-bottom))] lg:hidden">
+    <a href="{{ route('tutor.dashboard') }}" @class(['flex min-h-11 flex-col items-center justify-center rounded-xl text-xs font-semibold', request()->routeIs('tutor.dashboard') ? 'text-brand-700' : 'text-muted'])>Dashboard</a>
+    <a href="{{ route('tutor.requests.index') }}" @class(['flex min-h-11 flex-col items-center justify-center rounded-xl text-xs font-semibold', request()->routeIs('tutor.requests.*') ? 'text-brand-700' : 'text-muted'])>Requests</a>
+    <a href="{{ route('tutor.sessions') }}" @class(['flex min-h-11 flex-col items-center justify-center rounded-xl text-xs font-semibold', request()->routeIs('tutor.sessions') ? 'text-brand-700' : 'text-muted'])>Sessions</a>
+    <a href="{{ route('tutor.profile') }}" @class(['flex min-h-11 flex-col items-center justify-center rounded-xl text-xs font-semibold', request()->routeIs('tutor.profile') ? 'text-brand-700' : 'text-muted'])>Profile</a>
+</nav>
+<x-toast />
+</body></html>

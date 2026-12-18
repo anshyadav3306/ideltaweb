@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="iDelta - Your Complete Learning Partner in Navi Mumbai. Find verified home tutors, solve doubts live, and grow academically.">
+    <meta name="description" content="iDelta helps students in Navi Mumbai request home tuition and doubt help. Tutor onboarding and profile checks are underway.">
     <title>@yield('title', 'iDelta – Learn • Solve • Grow')</title>
 
     {{-- Fonts --}}
@@ -19,8 +19,6 @@
         .nav-link-active { color: #6425D9; border-bottom: 2px solid #6425D9; }
         .gradient-hero { background: linear-gradient(135deg, #FAF8FF 0%, #EDE5FF 50%, #FAF8FF 100%); }
         .gradient-brand { background: linear-gradient(135deg, #6425D9 0%, #5018B5 100%); }
-        .card-hover { transition: all 0.25s ease; }
-        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(100,37,217,0.12); }
         [x-cloak] { display: none !important; }
     </style>
     @stack('head')
@@ -105,7 +103,7 @@
                     $navLinks = [
                         ['label' => 'Home',         'route' => 'home'],
                         ['label' => 'Find Tutors',  'route' => 'tutors'],
-                        ['label' => 'Live Doubts',  'route' => 'live-doubts'],
+                        ['label' => 'Doubt Help',   'route' => 'live-doubts'],
                         ['label' => 'Subjects',     'route' => 'subjects'],
                         ['label' => 'Home Tuition', 'route' => 'home-tuition'],
                         ['label' => 'Pricing',      'route' => 'pricing'],
@@ -123,6 +121,11 @@
 
             {{-- Desktop CTA --}}
             <div class="hidden lg:flex items-center gap-3">
+                @guest
+                <a href="{{ route('login') }}" class="rounded-xl border border-brand-600 px-4 py-2 text-sm font-semibold text-brand-600 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
+                    Login
+                </a>
+                @endguest
                 <a href="{{ route('become-tutor') }}"
                    class="text-sm font-semibold text-brand-600 hover:text-brand-700 transition-colors">
                     Become a Tutor
@@ -148,8 +151,9 @@
         </div>
 
         {{-- Mobile Menu --}}
-        <div x-show="open" x-cloak x-transition:enter="transition ease-out duration-200"
-             x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+        <div x-show="open" x-cloak x-transition:enter="motion-transition"
+             x-transition:enter-start="motion-from" x-transition:enter-end="motion-to"
+             x-transition:leave="motion-transition" x-transition:leave-start="motion-to" x-transition:leave-end="motion-from"
              class="lg:hidden border-t border-[#E6E1F2] py-4 space-y-1">
             @foreach($navLinks as $link)
             <a href="{{ route($link['route']) }}"
@@ -159,6 +163,11 @@
             </a>
             @endforeach
             <div class="pt-3 border-t border-[#E6E1F2] flex flex-col gap-2">
+                @guest
+                <a href="{{ route('login') }}" class="block rounded-xl border border-brand-600 px-3 py-2.5 text-center text-sm font-semibold text-brand-600 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
+                    Login
+                </a>
+                @endguest
                 <a href="{{ route('become-tutor') }}" class="block px-3 py-2.5 text-sm font-semibold text-brand-600 hover:bg-brand-50 rounded-lg transition-colors">
                     Become a Tutor
                 </a>
@@ -173,7 +182,7 @@
 {{-- ============================================================
      PAGE CONTENT
      ============================================================ --}}
-<main>
+<main class="public-site">
     @yield('content')
 </main>
 
@@ -198,7 +207,7 @@
                     </div>
                 </div>
                 <p class="text-sm text-gray-400 leading-relaxed mb-5">
-                    iDelta is Navi Mumbai's trusted educational platform connecting students with verified tutors for home tuition, online classes, and instant doubt solving.
+                    iDelta is preparing home tuition and doubt-help requests for students in Navi Mumbai while tutor onboarding is underway.
                 </p>
                 <div class="flex items-center gap-3">
                     <a href="https://instagram.com" target="_blank" rel="noopener" class="w-8 h-8 bg-white/10 hover:bg-brand-600 rounded-lg flex items-center justify-center transition-colors" aria-label="Instagram">
@@ -219,7 +228,7 @@
                 <ul class="space-y-3 text-sm">
                     @foreach([
                         ['label'=>'Find Tutors',    'route'=>'tutors'],
-                        ['label'=>'Live Doubts',    'route'=>'live-doubts'],
+                        ['label'=>'Doubt Help',     'route'=>'live-doubts'],
                         ['label'=>'Home Tuition',   'route'=>'home-tuition'],
                         ['label'=>'Pricing',        'route'=>'pricing'],
                         ['label'=>'Become a Tutor', 'route'=>'become-tutor'],

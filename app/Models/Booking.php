@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models;
+
+use App\Enums\RequestMode;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
+class Booking extends Model
+{
+    protected $fillable = [
+        'enquiry_id', 'tutor_profile_id', 'student_id', 'mode', 'duration_minutes', 'quoted_fee',
+        'starts_at', 'meeting_link', 'status',
+    ];
+
+    protected function casts(): array { return ['starts_at' => 'datetime', 'mode' => RequestMode::class]; }
+    public function student(): BelongsTo { return $this->belongsTo(User::class, 'student_id'); }
+    public function tutor(): BelongsTo { return $this->belongsTo(TutorProfile::class, 'tutor_profile_id'); }
+    public function enquiry(): BelongsTo { return $this->belongsTo(Enquiry::class); }
+    public function review(): HasOne { return $this->hasOne(Review::class); }
+}

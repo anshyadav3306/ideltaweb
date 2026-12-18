@@ -11,6 +11,11 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(LookupSeeder::class);
 
+        // Sample data is restricted to local development.
+        if (app()->environment('local')) {
+            $this->call(DemoSeeder::class);
+        }
+
         $password = env('ADMIN_PASSWORD');
         if (! $password) {
             $this->command?->warn('ADMIN_PASSWORD is not set in .env, so no admin user was created.');

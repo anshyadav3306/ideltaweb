@@ -34,10 +34,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   color:white;text-decoration:none;opacity:.85;white-space:nowrap;
   flex-shrink:0;
 }
-/* Hide phone & location on tiny screens, keep online status */
+/* Hide phone on tiny screens, keep Navi Mumbai + badge clean */
 .tb-phone{display:inline-flex}
 .tb-loc{display:inline-flex}
-.tb-online{display:inline-flex;align-items:center;gap:0.3rem}
+.tb-verified{display:inline-flex;align-items:center;gap:0.3rem}
 @media(max-width:480px){
   .tb-phone{display:none}
   .tb-loc{display:none}
@@ -98,9 +98,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         Navi Mumbai
       </span>
-      <span class="tb-online" style="color:#bbf7d0;font-weight:700">
-        <span style="width:7px;height:7px;background:#4ade80;border-radius:50%;display:inline-block;animation:blink 1.4s infinite;flex-shrink:0"></span>
-        24 Experts Online
+      <span class="tb-verified" style="color:#EDE5FF;font-weight:600">
+        Tutor onboarding is underway in Navi Mumbai
       </span>
     </div>
     <div class="idelta-topbar-right">
@@ -137,7 +136,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       ${[
         [ROOT+'index.html','Home'],
         [ROOT+'pages/tutors.html','Find Tutors'],
-        [ROOT+'pages/live-doubts.html','Live Doubts'],
+        [ROOT+'pages/live-doubts.html','Doubt Help'],
         [ROOT+'pages/subjects.html','Subjects'],
         [ROOT+'pages/home-tuition.html','Home Tuition'],
         [ROOT+'pages/pricing.html','Pricing'],
@@ -163,7 +162,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div id="mob-menu" class="hidden" style="border-top:1px solid #E6E1F2;background:white;padding:.5rem 1rem .75rem;width:100%">
     <a href="${ROOT}index.html">Home</a>
     <a href="${ROOT}pages/tutors.html">Find Tutors</a>
-    <a href="${ROOT}pages/live-doubts.html">Live Doubts</a>
+    <a href="${ROOT}pages/live-doubts.html">Doubt Help</a>
     <a href="${ROOT}pages/subjects.html">Subjects</a>
     <a href="${ROOT}pages/home-tuition.html">Home Tuition</a>
     <a href="${ROOT}pages/pricing.html">Pricing</a>
@@ -216,7 +215,7 @@ const FOOTER_HTML = `
             <div style="font-size:9px;color:#A97BFF;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Learn • Solve • Grow</div>
           </div>
         </div>
-        <p style="color:#9CA3AF;font-size:.875rem;line-height:1.7;margin-bottom:1.25rem">India's trusted tutoring platform for home tuition, live doubt sessions, and expert mentorship in Navi Mumbai.</p>
+        <p style="color:#9CA3AF;font-size:.875rem;line-height:1.7;margin-bottom:1.25rem">iDelta is preparing home tuition and doubt-help requests for students in Navi Mumbai.</p>
         <div style="display:flex;gap:.6rem">
           <a href="#" class="footer-social"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
           <a href="#" class="footer-social"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
@@ -226,7 +225,7 @@ const FOOTER_HTML = `
       <div>
         <h3 style="font-weight:700;font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:#D1D5DB;margin-bottom:1.25rem">Quick Links</h3>
         <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem;font-size:.875rem">
-          ${['Find Tutors:tutors.html','Live Doubts:live-doubts.html','Home Tuition:home-tuition.html','Pricing:pricing.html','Become a Tutor:become-tutor.html','About Us:about.html','Blog:blog.html','Contact:contact.html'].map(x=>{const[l,h]=x.split(':');return `<li><a href="${ROOT}pages/${h}" class="footer-link">→ ${l}</a></li>`;}).join('')}
+          ${['Find Tutors:tutors.html','Doubt Help:live-doubts.html','Home Tuition:home-tuition.html','Pricing:pricing.html','Become a Tutor:become-tutor.html','About Us:about.html','Blog:blog.html','Contact:contact.html'].map(x=>{const[l,h]=x.split(':');return `<li><a href="${ROOT}pages/${h}" class="footer-link">→ ${l}</a></li>`;}).join('')}
         </ul>
       </div>
       <div>
@@ -240,6 +239,7 @@ const FOOTER_HTML = `
         <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:1rem;font-size:.875rem;color:#9CA3AF">
           <li style="display:flex;align-items:flex-start;gap:.6rem"><svg style="width:15px;height:15px;margin-top:2px;flex-shrink:0" fill="none" stroke="#A97BFF" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg><a href="tel:+918668707874" class="footer-link">+91 86687 07874</a></li>
           <li style="display:flex;align-items:flex-start;gap:.6rem"><svg style="width:15px;height:15px;margin-top:2px;flex-shrink:0" fill="none" stroke="#A97BFF" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span>Navi Mumbai, Maharashtra</span></li>
+          <li style="display:flex;align-items:flex-start;gap:.6rem"><svg style="width:15px;height:15px;margin-top:2px;flex-shrink:0" fill="none" stroke="#A97BFF" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>Mon–Sat, 9 AM – 8 PM</span></li>
           <li style="display:flex;align-items:flex-start;gap:.6rem"><svg style="width:15px;height:15px;margin-top:2px;flex-shrink:0" fill="none" stroke="#A97BFF" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg><span>hello@idelta.in</span></li>
         </ul>
       </div>

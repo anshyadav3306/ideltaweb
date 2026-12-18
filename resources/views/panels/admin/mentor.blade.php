@@ -1,0 +1,79 @@
+<x-layouts.admin title="Mentor details">
+    <div class="mx-auto max-w-4xl">
+        <a href="{{ route('admin.mentors.index') }}" class="text-sm font-semibold text-brand-700 hover:underline">← All mentors</a>
+
+        <section class="mt-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-2xl font-extrabold text-ink">{{ $mentor->user?->name ?? 'Mentor' }}</h2>
+                <x-status-pill :status="$mentor->verification_status" />
+            </div>
+            <p class="mt-2 break-all text-sm text-muted">{{ $mentor->user?->email }}</p>
+            <p class="mt-1 text-sm text-muted">Email {{ $mentor->user?->hasVerifiedEmail() ? 'verified' : 'not verified' }}</p>
+            @if($mentor->headline)
+                <p class="mt-4 font-semibold text-ink">{{ $mentor->headline }}</p>
+            @endif
+            @if($mentor->about)
+                <p class="mt-2 whitespace-pre-line text-sm leading-6 text-muted">{{ $mentor->about }}</p>
+            @endif
+            <h3 class="mt-6 font-bold text-ink">Subjects</h3>
+            <ul class="mt-2 space-y-1 text-sm text-muted">
+                @forelse($mentor->subjects as $subject)
+                    <li>{{ $subject->name }}</li>
+                @empty
+                    <li>No subjects added.</li>
+                @endforelse
+            </ul>
+        </section>
+
+        <section class="mt-6 rounded-2xl border border-line bg-white p-5 sm:p-6">
+            <h3 class="text-lg font-bold text-ink">Documents</h3>
+            <p class="mt-1 text-sm text-muted">Open each submitted document before recording a review.</p>
+            <div class="mt-4 divide-y divide-line">
+                @forelse($mentor->documents as $document)
+                    <div class="flex flex-wrap items-center justify-between gap-3 py-4">
+                        <div>
+                            <p class="font-semibold text-ink">{{ str($document->type)->replace('_', ' ')->title() }}</p>
+                            <a href="{{ route('admin.documents.show', $document) }}" target="_blank" rel="noopener"
+                                class="text-sm font-semibold text-brand-700 underline">Open document</a>
+                        </div>
+                        <x-status-pill :status="$document->status" />
+                        @if($document->status === 'pending')
+                            <form method="POST" action="{{ route('admin.documents.review', $document) }}" class="flex gap-2">
+                                @csrf
+                                <button name="status" value="approved" class="min-h-11 rounded-xl bg-brand-600 px-3 text-sm font-semibold text-white">Approve</button>
+                                <button name="status" value="rejected" class="min-h-11 rounded-xl border border-brand-600 px-3 text-sm font-semibold text-brand-700">Reject</button>
+                            </form>
+                        @endif
+                    </div>
+                @empty
+                    <p class="text-sm text-muted">No documents submitted.</p>
+                @endforelse
+            </div>
+        </section>
+
+        @if(in_array($mentor->verification_status, ['pending', 'changes_requested'], true))
+            <section class="mt-6 rounded-2xl border border-line bg-white p-5 sm:p-6">
+                <h3 class="text-lg font-bold text-ink">Application decision</h3>
+                <p class="mt-1 text-sm text-muted">Approval requires a verified email and approved documents.</p>
+                <form method="POST" action="{{ route('admin.mentors.decide', $mentor) }}" class="mt-4 space-y-4">
+                    @csrf
+                    <div>
+                        <label for="decision" class="block text-sm font-semibold text-ink">Decision</label>
+                        <select id="decision" name="decision" required class="mt-1 min-h-11 w-full rounded-xl border border-line bg-white px-3">
+                            <option value="">Choose a decision</option>
+                            <option value="approved">Approve</option>
+                            <option value="changes_requested">Request changes</option>
+                            <option value="rejected">Reject</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="reason" class="block text-sm font-semibold text-ink">Reason for changes or rejection</label>
+                        <textarea id="reason" name="reason" maxlength="1000" rows="3"
+                            class="mt-1 w-full rounded-xl border border-line p-3">{{ old('reason') }}</textarea>
+                    </div>
+                    <button class="min-h-11 rounded-xl bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700">Save decision</button>
+                </form>
+            </section>
+        @endif
+    </div>
+</x-layouts.admin>
