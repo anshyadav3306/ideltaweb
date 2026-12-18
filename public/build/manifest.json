@@ -1,0 +1,26 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-DMcfkUOH.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-j1OQcO_D.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/hero-scene.js"
+    ]
+  },
+  "resources/js/hero-scene.js": {
+    "file": "assets/hero-scene-C9W6L5cG.js",
+    "name": "hero-scene",
+    "src": "resources/js/hero-scene.js",
+    "isDynamicEntry": true
+  }
+}
