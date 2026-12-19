@@ -1,0 +1,111 @@
+<?php
+
+namespace App\Http\Controllers\Tutor;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Tutor\UpdateMentorProfileRequest;
+use App\Models\Board;
+use App\Models\ClassLevel;
+use App\Models\Locality;
+use App\Models\Subject;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
+
+class ProfileController extends Controller
+{
+    public function edit(Request $request): View
+    {
+        $profile = $request->user()->tutorProfile;
+        abort_unless($profile, 404);
+
+        $profile->load(['subjects', 'rates', 'localities']);
+        $storedAvailability = DB::table('tutor_availability')->where('tutor_profile_id', $profile->id)->get()->keyBy('weekday');
+        $subjectRows = old('subjects', $profile->subjects->map(fn ($subject) => [
+            'subject_id' => $subject->id,
+            'class_level_id' => $subject->pivot->class_level_id,
+            'board_id' => $subject->pivot->board_id,
+        ])->values()->all());
+
+        if (empty($subjectRows)) {
+            $subjectRows = [['subject_id' => '', 'class_level_id' => '', 'board_id' => '']];
+        }
+
+        $rates = old('rates', $profile->rates->mapWithKeys(fn ($rate) => [$rate->duration_minutes => $rate->fee_inr])->all());
+
+        return view('panels.tutor.profile', [
+            'profile' => $profile,
+            'subjectRows' => $subjectRows,
+            'subjects' => Subject::query()->orderBy('name')->get(['id', 'name']),
+            'classLevels' => ClassLevel::query()->orderBy('sort')->get(['id', 'name']),
+            'boards' => Board::query()->orderBy('name')->get(['id', 'name']),
+            'localities' => Locality::query()->where('active', true)->orderBy('name')->get(['id', 'name']),
+            'selectedLocalities' => old('locality_ids', $profile->localities->modelKeys()),
+            'rates' => $rates,
+            'modes' => old('modes', json_decode($profile->modes ?? '[]', true) ?: []),
+            'availability' => old('availability', collect(range(1, 7))->mapWithKeys(fn ($day) => [
+                $day => [
+                    'enabled' => isset($storedAvailability[$day]),
+                    'start_time' => isset($storedAvailability[$day]) ? substr($storedAvailability[$day]->start_time, 0, 5) : '',
+                    'end_time' => isset($storedAvailability[$day]) ? substr($storedAvailability[$day]->end_time, 0, 5) : '',
+                ],
+            ])->all()),
+        ]);
+    }
+
+    public function update(UpdateMentorProfileRequest $request): RedirectResponse
+    {
+        $profile = $request->user()->tutorProfile;
+        abort_unless($profile, 404);
+        $data = $request->validated();
+
+        DB::transaction(function () use ($profile, $data): void {
+            $profile->fill([
+                'headline' => $data['headline'] ?? null,
+                'about' => $data['about'] ?? null,
+                'qualification' => $data['qualification'] ?? null,
+                'experience_years' => $data['experience_years'],
+                'fee_home_monthly' => $data['fee_home_monthly'] ?? null,
+                'modes' => json_encode(array_values(array_unique($data['modes'])), JSON_THROW_ON_ERROR),
+            ])->save();
+
+            DB::table('tutor_subjects')->where('tutor_profile_id', $profile->id)->delete();
+            $subjectRows = collect($data['subjects'] ?? [])
+                ->filter(fn ($row) => filled($row['subject_id'] ?? null) && filled($row['class_level_id'] ?? null))
+                ->map(fn ($row) => [
+                    'tutor_profile_id' => $profile->id,
+                    'subject_id' => $row['subject_id'],
+                    'class_level_id' => $row['class_level_id'],
+                    'board_id' => filled($row['board_id'] ?? null) ? $row['board_id'] : null,
+                ])->values()->all();
+            if ($subjectRows) DB::table('tutor_subjects')->insert($subjectRows);
+
+            $profile->localities()->sync($data['locality_ids'] ?? []);
+
+            DB::table('tutor_rates')->where('tutor_profile_id', $profile->id)->delete();
+            $rateRows = collect($data['rates'] ?? [])
+                ->filter(fn ($fee) => filled($fee))
+                ->map(fn ($fee, $duration) => [
+                    'tutor_profile_id' => $profile->id,
+                    'duration_minutes' => (int) $duration,
+                    'fee_inr' => (int) $fee,
+                ])->values()->all();
+            if ($rateRows) DB::table('tutor_rates')->insert($rateRows);
+
+            DB::table('tutor_availability')->where('tutor_profile_id', $profile->id)->delete();
+            $availabilityRows = collect($data['availability'] ?? [])
+                ->filter(fn ($slot) => is_array($slot) && filter_var($slot['enabled'] ?? false, FILTER_VALIDATE_BOOLEAN))
+                ->map(fn ($slot, $weekday) => [
+                    'tutor_profile_id' => $profile->id,
+                    'weekday' => (int) $weekday,
+                    'start_time' => $slot['start_time'],
+                    'end_time' => $slot['end_time'],
+                    'mode' => 'any',
+                ])->values()->all();
+            if ($availabilityRows) DB::table('tutor_availability')->insert($availabilityRows);
+        });
+
+        return back()->with('status', 'Mentor profile saved. Your approval status has not changed.');
+    }
+}

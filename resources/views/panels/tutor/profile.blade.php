@@ -1,33 +1,151 @@
 <x-layouts.tutor title="Mentor profile">
-    @if($profile)
-        <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <h2 class="text-xl font-bold text-ink">{{ auth()->user()->name }}</h2>
-                <x-status-pill :status="$profile->verification_status" />
+    <section class="mb-5 rounded-2xl border border-line bg-white p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h2 class="text-xl font-bold text-ink">Your mentor profile</h2>
+                <p class="mt-1 text-sm text-muted">Add the details students need to find the right support.</p>
             </div>
-            @if($profile->headline)
-                <p class="mt-3 text-muted">{{ $profile->headline }}</p>
-            @endif
-            @if($profile->about)
-                <p class="mt-3 whitespace-pre-line text-sm leading-6 text-muted">{{ $profile->about }}</p>
-            @endif
-            <h3 class="mt-6 font-bold text-ink">Subjects</h3>
-            @forelse($profile->subjects as $subject)
-                <p class="mt-2 text-sm text-muted">{{ $subject->name }}</p>
-            @empty
-                <p class="mt-2 text-sm text-muted">No subjects added yet.</p>
-            @endforelse
-            <h3 class="mt-6 font-bold text-ink">Session fees</h3>
-            @forelse($profile->rates as $rate)
-                <p class="mt-2 text-sm text-muted">{{ $rate->duration_minutes }} minutes · ₹{{ $rate->fee_inr }}</p>
-            @empty
-                <p class="mt-2 text-sm text-muted">No session fees added yet.</p>
-            @endforelse
-            @if($profile->fee_home_monthly !== null)
-                <p class="mt-2 text-sm text-muted">Home tuition · ₹{{ $profile->fee_home_monthly }} per month</p>
-            @endif
-        </section>
-    @else
-        <x-empty-state title="No mentor profile yet" description="Your profile details will appear here when they are available." />
+            <x-status-pill :status="$profile->verification_status" />
+        </div>
+        @if($profile->rejection_reason)
+            <p class="mt-4 rounded-xl border border-[#E6E1F2] bg-[#F6F2FF] p-3 text-sm text-[#3B1287]">{{ $profile->rejection_reason }}</p>
+        @endif
+    </section>
+
+    @if($errors->any())
+        <div role="alert" class="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+            <p class="font-semibold">Please check these details:</p>
+            <ul class="mt-2 list-inside list-disc space-y-1">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+        </div>
     @endif
+
+    <form method="POST" action="{{ route('tutor.profile.update') }}" class="space-y-5">
+        @csrf
+        @method('PUT')
+
+        <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">
+            <h3 class="text-lg font-bold text-ink">About you</h3>
+            <div class="mt-5 grid gap-4 sm:grid-cols-2">
+                <div>
+                    <label for="headline" class="mb-1.5 block text-sm font-semibold text-ink">Profile headline</label>
+                    <input id="headline" name="headline" value="{{ old('headline', $profile->headline) }}" maxlength="160" placeholder="A short introduction for students" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100">
+                    @error('headline')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label for="qualification" class="mb-1.5 block text-sm font-semibold text-ink">Highest qualification</label>
+                    <input id="qualification" name="qualification" value="{{ old('qualification', $profile->qualification) }}" maxlength="160" placeholder="For example, B.Sc. Mathematics" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100">
+                    @error('qualification')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label for="experience_years" class="mb-1.5 block text-sm font-semibold text-ink">Teaching experience (years)</label>
+                    <input id="experience_years" name="experience_years" type="number" min="0" max="60" required value="{{ old('experience_years', $profile->experience_years) }}" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100">
+                    @error('experience_years')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                </div>
+                <div class="sm:col-span-2">
+                    <label for="about" class="mb-1.5 block text-sm font-semibold text-ink">About your teaching</label>
+                    <textarea id="about" name="about" rows="4" maxlength="2500" class="w-full rounded-xl border border-line px-3 py-2.5 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100">{{ old('about', $profile->about) }}</textarea>
+                    <p class="mt-1 text-xs text-muted">Share your teaching approach and the subjects you enjoy teaching.</p>
+                    @error('about')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                </div>
+            </div>
+        </section>
+
+        <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">
+            <h3 class="text-lg font-bold text-ink">Subjects and classes</h3>
+            <p class="mt-1 text-sm text-muted">Choose only subjects and class levels you teach.</p>
+            <div x-data="{ rows: @js($subjectRows) }" class="mt-4 space-y-3">
+                <template x-for="(row, index) in rows" :key="row.key || index">
+                    <div class="grid gap-3 rounded-xl border border-line p-3 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end">
+                        <div>
+                            <label :for="'subject-' + index" class="mb-1.5 block text-xs font-semibold text-muted">Subject</label>
+                            <select :id="'subject-' + index" :name="'subjects[' + index + '][subject_id]'" x-model="row.subject_id" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">
+                                <option value="">Select subject</option>
+                                @foreach($subjects as $subject)<option value="{{ $subject->id }}">{{ $subject->name }}</option>@endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label :for="'class-' + index" class="mb-1.5 block text-xs font-semibold text-muted">Class level</label>
+                            <select :id="'class-' + index" :name="'subjects[' + index + '][class_level_id]'" x-model="row.class_level_id" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">
+                                <option value="">Select class</option>
+                                @foreach($classLevels as $level)<option value="{{ $level->id }}">{{ $level->name }}</option>@endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label :for="'board-' + index" class="mb-1.5 block text-xs font-semibold text-muted">Board (optional)</label>
+                            <select :id="'board-' + index" :name="'subjects[' + index + '][board_id]'" x-model="row.board_id" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">
+                                <option value="">Any / not specified</option>
+                                @foreach($boards as $board)<option value="{{ $board->id }}">{{ $board->name }}</option>@endforeach
+                            </select>
+                        </div>
+                        <button type="button" @click="rows.splice(index, 1)" :disabled="rows.length === 1" class="min-h-11 rounded-xl px-3 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40">Remove</button>
+                    </div>
+                </template>
+                <button type="button" @click="rows.push({ subject_id: '', class_level_id: '', board_id: '', key: Date.now() })" :disabled="rows.length >= 20" class="min-h-11 rounded-xl border border-brand-600 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50">Add a subject</button>
+            </div>
+        </section>
+
+        <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">
+            <h3 class="text-lg font-bold text-ink">Teaching options and fees</h3>
+            <fieldset class="mt-4">
+                <legend class="text-sm font-semibold text-ink">Ways you teach</legend>
+                <div class="mt-2 flex flex-wrap gap-4">
+                    @foreach(['home' => 'Home tuition', 'online' => 'Online sessions'] as $value => $label)
+                        <label class="flex min-h-11 items-center gap-2 text-sm text-ink"><input type="checkbox" name="modes[]" value="{{ $value }}" @checked(in_array($value, $modes, true)) class="h-4 w-4 rounded border-line text-brand-600 focus:ring-brand-600">{{ $label }}</label>
+                    @endforeach
+                </div>
+                @error('modes')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+            </fieldset>
+
+            <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                @foreach([15, 30, 60] as $duration)
+                    <div>
+                        <label for="rate-{{ $duration }}" class="mb-1.5 block text-sm font-semibold text-ink">Online · {{ $duration }} minutes (₹)</label>
+                        <input id="rate-{{ $duration }}" name="rates[{{ $duration }}]" type="number" min="0" max="1000000" step="1" value="{{ $rates[$duration] ?? '' }}" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm">
+                        @error("rates.$duration")<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                    </div>
+                @endforeach
+                <div>
+                    <label for="fee_home_monthly" class="mb-1.5 block text-sm font-semibold text-ink">Home tuition · monthly fee (₹)</label>
+                    <input id="fee_home_monthly" name="fee_home_monthly" type="number" min="0" max="1000000" step="1" value="{{ old('fee_home_monthly', $profile->fee_home_monthly) }}" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm">
+                    @error('fee_home_monthly')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                </div>
+            </div>
+            <p class="mt-3 text-xs text-muted">Leave a fee blank if you do not offer that option. Fees are saved as entered and are not presented as platform-set prices.</p>
+        </section>
+
+        <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">
+            <h3 class="text-lg font-bold text-ink">Weekly availability</h3>
+            <p class="mt-1 text-sm text-muted">Add one regular time window for each day you are available.</p>
+            @php($weekdays = [1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday', 7 => 'Sunday'])
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                @foreach($weekdays as $day => $label)
+                    <fieldset class="rounded-xl border border-line p-3">
+                        <legend class="px-1 text-sm font-semibold text-ink">{{ $label }}</legend>
+                        <label class="flex min-h-10 items-center gap-2 text-sm text-muted"><input type="checkbox" name="availability[{{ $day }}][enabled]" value="1" @checked(filter_var($availability[$day]['enabled'] ?? false, FILTER_VALIDATE_BOOLEAN)) class="h-4 w-4 rounded border-line text-brand-600 focus:ring-brand-600">Available</label>
+                        <div class="mt-2 grid grid-cols-2 gap-2">
+                            <div><label for="availability-{{ $day }}-start" class="mb-1 block text-xs text-muted">From</label><input id="availability-{{ $day }}-start" type="time" name="availability[{{ $day }}][start_time]" value="{{ $availability[$day]['start_time'] ?? '' }}" class="min-h-10 w-full rounded-lg border border-line px-2 text-sm"></div>
+                            <div><label for="availability-{{ $day }}-end" class="mb-1 block text-xs text-muted">Until</label><input id="availability-{{ $day }}-end" type="time" name="availability[{{ $day }}][end_time]" value="{{ $availability[$day]['end_time'] ?? '' }}" class="min-h-10 w-full rounded-lg border border-line px-2 text-sm"></div>
+                        </div>
+                    </fieldset>
+                @endforeach
+            </div>
+            @error('availability')<p class="mt-2 text-sm text-red-700">{{ $message }}</p>@enderror
+        </section>
+
+        <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">
+            <h3 class="text-lg font-bold text-ink">Areas served</h3>
+            <p class="mt-1 text-sm text-muted">Select the Navi Mumbai areas where you can teach in person.</p>
+            <div class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach($localities as $locality)
+                    <label class="flex min-h-11 items-center gap-2 rounded-xl border border-line px-3 text-sm text-ink"><input type="checkbox" name="locality_ids[]" value="{{ $locality->id }}" @checked(in_array($locality->id, $selectedLocalities)) class="h-4 w-4 rounded border-line text-brand-600 focus:ring-brand-600">{{ $locality->name }}</label>
+                @endforeach
+            </div>
+            @error('locality_ids')<p class="mt-2 text-sm text-red-700">{{ $message }}</p>@enderror
+        </section>
+
+        <div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-xs leading-5 text-muted">Saving these details does not approve your profile. Admin review and required documents are still part of mentor verification.</p>
+            <button type="submit" class="min-h-12 rounded-xl bg-brand-600 px-6 font-bold text-white hover:bg-brand-700">Save profile</button>
+        </div>
+    </form>
 </x-layouts.tutor>

@@ -9,7 +9,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class TutorProfile extends Model
 {
-    protected $fillable = ['user_id', 'slug', 'verification_status'];
+    protected $fillable = [
+        'user_id', 'slug', 'headline', 'about', 'experience_years', 'qualification',
+        'fee_home_monthly', 'modes', 'verification_status',
+    ];
 
     protected function casts(): array
     {
@@ -44,6 +47,11 @@ class TutorProfile extends Model
     public function subjects(): BelongsToMany
     {
         return $this->belongsToMany(Subject::class, 'tutor_subjects')->withPivot(['class_level_id', 'board_id']);
+    }
+
+    public function localities(): BelongsToMany
+    {
+        return $this->belongsToMany(Locality::class, 'tutor_localities');
     }
 
     public function savedBy(): BelongsToMany
