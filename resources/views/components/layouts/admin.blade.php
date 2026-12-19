@@ -11,6 +11,7 @@
         'Moderation' => [
             ['label' => 'Reviews', 'route' => 'admin.reviews', 'active' => 'admin.reviews*', 'icon' => 'reviews'],
             ['label' => 'Contact messages', 'route' => 'admin.messages', 'active' => 'admin.messages*', 'icon' => 'messages'],
+            ['label' => 'Activity log', 'route' => 'admin.activity', 'active' => 'admin.activity*', 'icon' => 'overview'],
             ['label' => 'Notifications', 'route' => 'notifications.index', 'active' => 'notifications.*', 'icon' => 'notifications'],
         ],
         'Configuration' => [

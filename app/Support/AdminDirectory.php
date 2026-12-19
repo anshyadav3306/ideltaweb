@@ -15,11 +15,12 @@ class AdminDirectory
         callable $mapRow,
         array $filters,
         array $statuses = [],
+        array $extraFilters = [],
     ): View {
         $records->through($mapRow)->appends($filters);
 
         return view('panels.admin.directory', compact(
-            'title', 'description', 'route', 'records', 'filters', 'statuses',
+            'title', 'description', 'route', 'records', 'filters', 'statuses', 'extraFilters',
         ));
     }
 }

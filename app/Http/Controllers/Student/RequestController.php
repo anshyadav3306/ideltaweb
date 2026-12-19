@@ -207,11 +207,6 @@ class RequestController extends Controller
         if ($enquiry->tutor_profile_id) {
             $mentor = $enquiry->tutor()->with('user')->first()?->user;
             if ($mentor) $recipients->push($mentor);
-        } else {
-            TutorProfile::query()->where('verification_status', 'approved')
-                ->whereHas('user', fn ($user) => $user->where('status', 'active')->whereNotNull('email_verified_at'))
-                ->whereHas('subjects', fn ($query) => $query->where('subjects.id', $enquiry->subject_id)->where('tutor_subjects.class_level_id', $enquiry->class_level_id))
-                ->with('user')->get()->each(fn ($mentor) => $recipients->push($mentor->user));
         }
 
         User::query()->whereIn('role', [UserRole::Admin->value, UserRole::Staff->value])->get()->each(fn ($admin) => $recipients->push($admin));

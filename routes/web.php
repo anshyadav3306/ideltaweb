@@ -33,18 +33,18 @@ Route::middleware('guest')->group(function (): void {
         ->middleware('throttle:register')->name('register.mentor.store');
 });
 
-Route::middleware(['auth', 'verified'])->group(function (): void {
+Route::middleware(['auth', 'verified', 'active.account'])->group(function (): void {
     Route::get('/requests/{enquiry}/image', [RequestController::class, 'image'])->name('requests.image');
     Route::get('/notifications', [NotificationsController::class, 'index'])->name('notifications.index');
     Route::post('/notifications/read-all', [NotificationsController::class, 'markAllRead'])->name('notifications.read-all');
     Route::post('/notifications/{notification}/read', [NotificationsController::class, 'markRead'])->name('notifications.read');
 });
 
-Route::middleware(['auth', 'verified', 'role:student'])
+Route::middleware(['auth', 'verified', 'active.account', 'role:student'])
     ->prefix('student')->name('student.')->group(base_path('routes/student.php'));
 
-Route::middleware(['auth', 'verified', 'role:tutor'])
+Route::middleware(['auth', 'verified', 'active.account', 'role:tutor'])
     ->prefix('tutor')->name('tutor.')->group(base_path('routes/tutor.php'));
 
-Route::middleware(['auth', 'verified', 'role:admin,staff'])
+Route::middleware(['auth', 'verified', 'active.account', 'role:admin,staff'])
     ->prefix('admin')->name('admin.')->group(base_path('routes/admin.php'));

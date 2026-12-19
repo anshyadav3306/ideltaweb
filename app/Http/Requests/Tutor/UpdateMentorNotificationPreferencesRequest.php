@@ -14,9 +14,10 @@ class UpdateMentorNotificationPreferencesRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email_preferences' => ['nullable', 'array:request_updates,booking_updates,account_updates'],
+            'email_preferences' => ['nullable', 'array:request_updates,booking_updates,review_updates,account_updates'],
             'email_preferences.request_updates' => ['sometimes', 'boolean'],
             'email_preferences.booking_updates' => ['sometimes', 'boolean'],
+            'email_preferences.review_updates' => ['sometimes', 'boolean'],
             'email_preferences.account_updates' => ['sometimes', 'boolean'],
         ];
     }

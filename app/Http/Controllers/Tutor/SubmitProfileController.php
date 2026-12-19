@@ -37,7 +37,7 @@ class SubmitProfileController extends Controller
             if (blank($profile->about)) $errors[] = 'Add a short description of your teaching.';
             if ($profile->subjects->isEmpty()) $errors[] = 'Add at least one subject and class level.';
 
-            $modes = json_decode($profile->modes ?? '[]', true) ?: [];
+            $modes = $profile->modes ?? [];
             if (in_array('home', $modes, true) && ($profile->fee_home_monthly < 1 || $profile->localities->isEmpty())) {
                 $errors[] = 'For home tuition, add a monthly fee and at least one service area.';
             }

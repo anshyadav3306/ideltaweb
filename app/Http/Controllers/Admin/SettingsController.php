@@ -26,6 +26,7 @@ class SettingsController extends Controller
                 'actor_id' => auth()->id(),
                 'action' => 'settings.request_expiry_updated',
                 'meta' => json_encode(['hours' => $hours], JSON_THROW_ON_ERROR),
+                'ip' => request()->ip(),
                 'created_at' => now(),
             ]);
         });

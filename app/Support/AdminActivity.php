@@ -15,6 +15,7 @@ class AdminActivity
             'target_type' => $target->getMorphClass(),
             'target_id' => $target->getKey(),
             'meta' => json_encode($details, JSON_THROW_ON_ERROR),
+            'ip' => request()->ip(),
             'created_at' => now(),
         ]);
     }

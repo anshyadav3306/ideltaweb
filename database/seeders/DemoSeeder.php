@@ -69,7 +69,7 @@ class DemoSeeder extends Seeder
                 'experience_years' => 0,
                 'qualification' => 'Demo data for local testing',
                 'fee_home_monthly' => $fixture['monthly'],
-                'modes' => json_encode(['home', 'online'], JSON_THROW_ON_ERROR),
+                'modes' => ['home', 'online'],
                 'verification_status' => 'approved',
                 'available_today' => $fixture['available'],
                 'available_until' => $fixture['available'] ? now()->endOfDay() : null,

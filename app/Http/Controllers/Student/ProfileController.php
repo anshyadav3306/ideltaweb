@@ -22,6 +22,7 @@ class ProfileController extends Controller
     private const EMAIL_EVENTS = [
         'request_updates' => 'Request updates',
         'booking_updates' => 'Session updates',
+        'review_updates' => 'Review moderation updates',
         'account_updates' => 'Account and security updates',
     ];
 

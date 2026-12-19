@@ -8,8 +8,10 @@ use App\Http\Requests\Admin\ReviewDecisionRequest;
 use App\Models\ContactMessage;
 use App\Models\Review;
 use App\Models\TutorProfile;
+use App\Notifications\PanelNotice;
 use App\Support\AdminActivity;
 use App\Support\AdminDirectory;
+use App\Support\TransactionalNotifier;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -69,6 +71,24 @@ class ModerationController extends Controller
             ]);
             AdminActivity::record('review.moderated', $locked, ['status' => $status]);
         });
+
+        $review->load(['student', 'tutor.user']);
+        if ($review->student) {
+            TransactionalNotifier::send($review->student, new PanelNotice(
+                'Your review was moderated',
+                'Your submitted review has been '.$status.'.',
+                route('student.sessions.index', ['tab' => 'past']),
+                'review_updates',
+            ));
+        }
+        if ($status === 'approved' && $review->tutor?->user) {
+            TransactionalNotifier::send($review->tutor->user, new PanelNotice(
+                'A student review was approved',
+                'An approved review is now visible on your public mentor profile.',
+                route('mentors.show', $review->tutor->slug),
+                'review_updates',
+            ));
+        }
 
         return back()->with('status', 'Review decision saved.');
     }

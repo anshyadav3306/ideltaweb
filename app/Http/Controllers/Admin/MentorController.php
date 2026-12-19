@@ -108,11 +108,12 @@ class MentorController extends Controller
                 ->every(fn ($type) => $mentor->documents()->where('type', $type)->where('status', 'approved')->exists());
             if ($data['decision'] === 'approved' && (
                 ! $mentor->user?->hasVerifiedEmail()
+                || $mentor->user?->status !== 'active'
                 || ! $requiredDocumentsAreApproved
                 || $mentor->documents()->where('status', '!=', 'approved')->exists()
             )) {
                 throw ValidationException::withMessages([
-                    'decision' => 'Approval requires a verified email and approved documents.',
+                    'decision' => 'Approval requires an active account, verified email, and approved documents.',
                 ]);
             }
 

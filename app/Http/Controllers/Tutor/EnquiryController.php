@@ -81,7 +81,7 @@ class EnquiryController extends Controller
                 if (! $locked->preferred_mode) {
                     throw ValidationException::withMessages(['request' => 'This request has no session mode.']);
                 }
-                $locked->booking()->create([
+                $booking = $locked->booking()->create([
                     'tutor_profile_id' => $locked->tutor_profile_id,
                     'student_id' => $locked->student_id,
                     'mode' => $locked->preferred_mode->value,
@@ -89,6 +89,12 @@ class EnquiryController extends Controller
                     'starts_at' => $data['starts_at'],
                     'meeting_link' => $locked->preferred_mode?->value === 'online' ? ($data['meeting_link'] ?? null) : null,
                     'status' => 'scheduled',
+                ]);
+                $booking->statusLogs()->create([
+                    'from_status' => null,
+                    'to_status' => 'scheduled',
+                    'actor_id' => auth()->id(),
+                    'note' => 'Session scheduled when mentor accepted the request.',
                 ]);
             }
             $locked->update(['status' => $status]);

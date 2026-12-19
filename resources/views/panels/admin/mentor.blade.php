@@ -19,10 +19,20 @@
                 <div><dt class="text-muted">Qualification</dt><dd class="font-semibold text-ink">{{ $mentor->qualification ?: 'Not added' }}</dd></div>
                 <div><dt class="text-muted">Teaching experience</dt><dd class="font-semibold text-ink">{{ $mentor->experience_years }} years</dd></div>
                 <div class="sm:col-span-2"><dt class="text-muted">Teaching introduction</dt><dd class="mt-1 whitespace-pre-line text-ink">{{ $mentor->about ?: 'Not added' }}</dd></div>
-                <div><dt class="text-muted">Teaching modes</dt><dd class="font-semibold text-ink">{{ collect(json_decode($mentor->modes ?? '[]', true) ?: [])->map(fn ($mode) => $mode === 'home' ? 'Home tuition' : 'Online')->join(', ') ?: 'Not selected' }}</dd></div>
+                <div><dt class="text-muted">Teaching modes</dt><dd class="font-semibold text-ink">{{ collect($mentor->modes ?? [])->map(fn ($mode) => $mode === 'home' ? 'Home tuition' : 'Online')->join(', ') ?: 'Not selected' }}</dd></div>
                 <div><dt class="text-muted">Home monthly fee</dt><dd class="font-semibold text-ink">{{ $mentor->fee_home_monthly ? '₹'.number_format($mentor->fee_home_monthly) : 'Not added' }}</dd></div>
                 <div class="sm:col-span-2"><dt class="text-muted">Areas served</dt><dd class="font-semibold text-ink">{{ $mentor->localities->pluck('name')->join(', ') ?: 'Not added' }}</dd></div>
             </dl>
+
+            @if($mentor->user && auth()->user()->role?->value === 'admin')
+                <form method="POST" action="{{ route('admin.accounts.status', $mentor->user) }}" onsubmit="return confirm('Change this mentor account status?')" class="mt-6 rounded-xl bg-[#F6F2FF] p-4">
+                    @csrf
+                    <input type="hidden" name="status" value="{{ $mentor->user->status === 'active' ? 'suspended' : 'active' }}">
+                    <p class="text-sm text-muted">Account access: <span class="font-semibold text-ink">{{ str($mentor->user->status)->title() }}</span>. Suspending removes this mentor from student discovery and blocks existing panel sessions.</p>
+                    @if($mentor->user->status === 'active')<label for="mentor-account-reason" class="mt-3 block text-sm font-semibold text-ink">Reason (optional)</label><input id="mentor-account-reason" name="reason" maxlength="500" class="mt-1 min-h-11 w-full rounded-xl border border-line px-3 text-sm" placeholder="Internal account note">@endif
+                    <button class="mt-3 min-h-11 rounded-xl {{ $mentor->user->status === 'active' ? 'bg-[#2A0F63] text-white' : 'border border-brand-600 text-brand-700' }} px-4 text-sm font-semibold hover:opacity-90">{{ $mentor->user->status === 'active' ? 'Suspend mentor account' : 'Reactivate mentor account' }}</button>
+                </form>
+            @endif
 
             <h3 class="mt-6 font-bold text-ink">Subjects and class levels</h3>
             <ul class="mt-2 space-y-1 text-sm text-muted">

@@ -44,7 +44,7 @@ class ProfileController extends Controller
             'localities' => Locality::query()->where('active', true)->orderBy('name')->get(['id', 'name']),
             'selectedLocalities' => old('locality_ids', $profile->localities->modelKeys()),
             'rates' => $rates,
-            'modes' => old('modes', json_decode($profile->modes ?? '[]', true) ?: []),
+            'modes' => old('modes', $profile->modes ?? []),
             'availability' => old('availability', collect(range(1, 7))->mapWithKeys(fn ($day) => [
                 $day => [
                     'enabled' => isset($storedAvailability[$day]),
@@ -74,7 +74,7 @@ class ProfileController extends Controller
                 'qualification' => $data['qualification'] ?? null,
                 'experience_years' => $data['experience_years'],
                 'fee_home_monthly' => $data['fee_home_monthly'] ?? null,
-                'modes' => json_encode(array_values(array_unique($data['modes'])), JSON_THROW_ON_ERROR),
+                'modes' => array_values(array_unique($data['modes'])),
                 'verification_status' => 'draft',
             ])->save();
 

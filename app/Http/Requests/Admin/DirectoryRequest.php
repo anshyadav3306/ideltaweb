@@ -11,6 +11,7 @@ class DirectoryRequest extends FormRequest
         return [
             'q' => ['nullable', 'string', 'max:100'],
             'status' => ['nullable', 'string', 'max:30'],
+            'assignment' => ['nullable', 'in:assigned,unassigned'],
             'page' => ['nullable', 'integer', 'min:1'],
         ];
     }

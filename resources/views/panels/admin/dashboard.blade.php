@@ -20,7 +20,7 @@
         </div>
     </section>
 
-    <div class="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+    <div class="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <section class="min-w-0 rounded-2xl border border-line bg-white p-5 sm:p-6">
             <h3 class="text-lg font-bold text-ink">Recent requests</h3>
             <p class="mt-1 text-sm text-muted">Latest student requests across the platform.</p>
@@ -52,7 +52,7 @@
             <p class="mt-1 text-sm text-muted">Open the relevant queue to review each item.</p>
             <div class="mt-4 space-y-3">
                 @foreach($attention as $item)
-                    <a href="{{ route($item['route'], ['status' => $item['status']]) }}"
+                    <a href="{{ route($item['route'], $item['filters'] ?? ['status' => $item['status']]) }}"
                         class="flex items-center justify-between gap-3 rounded-xl bg-[#F6F2FF] p-4 hover:bg-brand-100">
                         <span class="text-sm font-semibold text-ink">{{ $item['label'] }}</span>
                         <span class="rounded-full bg-white px-3 py-1 text-sm font-bold text-brand-700">{{ $item['count'] }}</span>
@@ -61,4 +61,15 @@
             </div>
         </section>
     </div>
+
+    <section class="mt-6 rounded-2xl border border-line bg-white p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3"><div><h3 class="text-lg font-bold text-ink">Recent admin activity</h3><p class="mt-1 text-sm text-muted">Important changes made in the administration workspace.</p></div><a href="{{ route('admin.activity') }}" class="text-sm font-semibold text-brand-700 hover:underline">Open activity log</a></div>
+        <div class="mt-4 divide-y divide-line">
+            @forelse($recentActivity as $item)
+                <div class="flex flex-wrap items-center justify-between gap-3 py-3"><div><p class="font-semibold text-ink">{{ str($item->action)->replace('.', ' · ')->replace('_', ' ')->title() }}</p><p class="mt-1 text-sm text-muted">{{ $item->actor?->name ?? 'System' }} · {{ $item->created_at?->timezone(config('app.timezone'))->format('j M Y · g:i A') }}</p></div><span class="text-xs text-muted">{{ $item->target_type ? class_basename($item->target_type).($item->target_id ? ' #'.$item->target_id : '') : '' }}</span></div>
+            @empty
+                <p class="py-4 text-sm text-muted">No admin actions recorded yet.</p>
+            @endforelse
+        </div>
+    </section>
 </x-layouts.admin>

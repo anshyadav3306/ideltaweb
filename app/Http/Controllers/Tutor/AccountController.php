@@ -17,6 +17,7 @@ class AccountController extends Controller
     private const EMAIL_EVENTS = [
         'request_updates' => 'Student request updates',
         'booking_updates' => 'Session updates',
+        'review_updates' => 'Review moderation updates',
         'account_updates' => 'Account and security updates',
     ];
 

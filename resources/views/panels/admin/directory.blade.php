@@ -22,6 +22,17 @@
                     </select>
                 </div>
             @endif
+            @if($extraFilters)
+                <div>
+                    <label for="assignment" class="block text-sm font-semibold text-ink">Assignment</label>
+                    <select id="assignment" name="assignment" class="mt-1 min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm focus:outline-brand-600">
+                        <option value="">All assignments</option>
+                        @foreach($extraFilters as $value => $label)
+                            <option value="{{ $value }}" @selected(($filters['assignment'] ?? '') === $value)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            @endif
             <button class="min-h-11 rounded-xl bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700">Apply filters</button>
             <a href="{{ route($route) }}" class="min-h-11 rounded-xl px-3 py-3 text-sm font-semibold text-brand-700 hover:bg-brand-50">Clear</a>
         </form>

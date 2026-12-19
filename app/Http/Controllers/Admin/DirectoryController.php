@@ -16,6 +16,11 @@ class DirectoryController extends Controller
     {
         $filters = $request->validated();
         $query = User::where('role', 'student')->with('studentProfile.classLevel')->latest();
+        $statuses = ['active', 'suspended'];
+
+        if (in_array($filters['status'] ?? null, $statuses, true)) {
+            $query->where('status', $filters['status']);
+        }
 
         if (! empty($filters['q'])) {
             $search = $filters['q'];
@@ -32,7 +37,7 @@ class DirectoryController extends Controller
                 'status' => $student->status,
                 'url' => route('admin.students.show', $student),
             ],
-            $filters,
+            $filters, $statuses,
         );
     }
 
@@ -40,14 +45,10 @@ class DirectoryController extends Controller
     {
         abort_unless($user->role?->value === 'student', 404);
         $user->load('studentProfile.classLevel', 'studentProfile.board', 'studentProfile.locality');
+        $requests = $user->enquiries()->with(['subject', 'tutor.user'])->latest()->limit(8)->get();
+        $sessions = $user->bookings()->with('tutor.user')->orderByDesc('starts_at')->limit(6)->get();
 
-        return $this->detail('Student details', 'admin.students', $user->name, $user->status, [
-            'Email' => $user->email,
-            'Class' => $user->studentProfile?->classLevel?->name,
-            'Board' => $user->studentProfile?->board?->name,
-            'Area' => $user->studentProfile?->locality?->name,
-            'Joined' => $user->created_at?->format('j M Y'),
-        ]);
+        return view('panels.admin.student', compact('user', 'requests', 'sessions'));
     }
 
     public function requests(DirectoryRequest $request): View
@@ -59,6 +60,8 @@ class DirectoryController extends Controller
         if (in_array($filters['status'] ?? null, $statuses, true)) {
             $query->where('status', $filters['status']);
         }
+        if (($filters['assignment'] ?? null) === 'assigned') $query->whereNotNull('tutor_profile_id');
+        if (($filters['assignment'] ?? null) === 'unassigned') $query->whereNull('tutor_profile_id');
         if (! empty($filters['q'])) {
             $search = $filters['q'];
             $query->where(fn ($items) => $items
@@ -75,23 +78,28 @@ class DirectoryController extends Controller
                 'status' => $item->status,
                 'url' => route('admin.requests.show', $item),
             ],
-            $filters, $statuses,
+            $filters, $statuses, ['assigned' => 'Assigned to a mentor', 'unassigned' => 'Awaiting assignment'],
         );
     }
 
     public function showRequest(Enquiry $enquiry): View
     {
-        $enquiry->load(['student', 'tutor.user', 'subject', 'classLevel', 'locality']);
+        $enquiry->load(['student', 'tutor.user', 'subject', 'classLevel', 'locality', 'statusLogs.actor']);
+        $matchingMentors = collect();
+        if (in_array($enquiry->status, ['new', 'awaiting_tutor'], true)
+            && (! $enquiry->expires_at || $enquiry->expires_at->isFuture())
+            && $enquiry->subject_id && $enquiry->class_level_id && $enquiry->preferred_mode) {
+            $matchingMentors = \App\Models\TutorProfile::query()
+                ->where('verification_status', 'approved')
+                ->when($enquiry->tutor_profile_id, fn ($mentors, $currentId) => $mentors->where('id', '!=', $currentId))
+                ->whereHas('user', fn ($user) => $user->where('status', 'active')->whereNotNull('email_verified_at'))
+                ->whereJsonContains('modes', $enquiry->preferred_mode->value)
+                ->whereHas('enquiries', fn ($requests) => $requests->where('student_id', $enquiry->student_id)->whereIn('status', ['new', 'awaiting_tutor']), '<', 3)
+                ->whereHas('subjects', fn ($subjects) => $subjects->where('subjects.id', $enquiry->subject_id)->wherePivot('class_level_id', $enquiry->class_level_id))
+                ->with('user')->orderBy('id')->get();
+        }
 
-        return $this->detail('Request details', 'admin.requests', $enquiry->subject?->name ?? 'Request', $enquiry->status, [
-            'Student' => $enquiry->student?->name,
-            'Mentor' => $enquiry->tutor?->user?->name,
-            'Class' => $enquiry->classLevel?->name,
-            'Mode' => $enquiry->preferred_mode?->value,
-            'Area' => $enquiry->locality?->name,
-            'Message' => $enquiry->message,
-            'Created' => $enquiry->created_at?->format('j M Y · g:i A'),
-        ]);
+        return view('panels.admin.request', compact('enquiry', 'matchingMentors'));
     }
 
     public function sessions(DirectoryRequest $request): View
@@ -125,15 +133,9 @@ class DirectoryController extends Controller
 
     public function session(Booking $booking): View
     {
-        $booking->load(['student', 'tutor.user', 'enquiry.subject']);
+        $booking->load(['student', 'tutor.user', 'enquiry.subject', 'statusLogs.actor', 'review']);
 
-        return $this->detail('Session details', 'admin.sessions', $booking->enquiry?->subject?->name ?? 'Session', $booking->status, [
-            'Student' => $booking->student?->name,
-            'Mentor' => $booking->tutor?->user?->name,
-            'Mode' => $booking->mode?->value,
-            'Start' => $booking->starts_at?->format('j M Y · g:i A'),
-            'Duration' => $booking->duration_minutes ? $booking->duration_minutes.' minutes' : null,
-        ]);
+        return view('panels.admin.session', compact('booking'));
     }
 
     private function detail(string $title, string $backRoute, string $name, string $status, array $fields): View

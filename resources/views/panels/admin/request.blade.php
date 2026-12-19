@@ -1,0 +1,24 @@
+<x-layouts.admin title="Request details">
+    <div class="mx-auto max-w-4xl space-y-6">
+        <a href="{{ route('admin.requests') }}" class="text-sm font-semibold text-brand-700 hover:underline">← All requests</a>
+        <section class="rounded-2xl border border-line bg-white p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-2xl font-extrabold text-ink">{{ $enquiry->subject?->name ?? 'Learning request' }}</h2><p class="mt-1 text-sm text-muted">{{ str($enquiry->type)->replace('_', ' ')->title() }} · received {{ $enquiry->created_at?->timezone(config('app.timezone'))->format('j M Y · g:i A') }}</p></div><x-status-pill :status="$enquiry->status"/></div>
+            <dl class="mt-5 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
+                <div><dt class="text-sm text-muted">Student</dt><dd class="font-semibold text-ink"><a class="text-brand-700 hover:underline" href="{{ route('admin.students.show', $enquiry->student) }}">{{ $enquiry->student?->name ?? 'Student account unavailable' }}</a></dd></div>
+                <div><dt class="text-sm text-muted">Mentor</dt><dd class="font-semibold text-ink">{{ $enquiry->tutor?->user?->name ?? 'Not assigned' }}</dd></div>
+                <div><dt class="text-sm text-muted">Class / level</dt><dd class="font-semibold text-ink">{{ $enquiry->classLevel?->name ?? 'Not specified' }}</dd></div>
+                <div><dt class="text-sm text-muted">Mode</dt><dd class="font-semibold text-ink">{{ $enquiry->preferred_mode?->value ? str($enquiry->preferred_mode->value)->replace('_', ' ')->title() : 'Not specified' }}</dd></div>
+                <div><dt class="text-sm text-muted">Area</dt><dd class="font-semibold text-ink">{{ $enquiry->locality?->name ?? 'Not specified' }}</dd></div>
+                <div><dt class="text-sm text-muted">Expires</dt><dd class="font-semibold text-ink">{{ $enquiry->expires_at?->timezone(config('app.timezone'))->format('j M Y · g:i A') ?? 'Not set' }}</dd></div>
+            </dl>
+            <h3 class="mt-6 font-bold text-ink">Student’s message</h3><p class="mt-2 whitespace-pre-line break-words rounded-xl bg-[#F6F2FF] p-4 text-sm leading-6 text-ink">{{ $enquiry->message }}</p>
+            @if($enquiry->image_path)<a href="{{ route('requests.image', $enquiry) }}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center rounded-xl border border-brand-600 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50">View private doubt image</a>@endif
+            @if(in_array($enquiry->status, ['new', 'awaiting_tutor'], true) && (!$enquiry->expires_at || $enquiry->expires_at->isFuture()))
+                <div class="mt-6 border-t border-line pt-5"><h3 class="font-bold text-ink">{{ $enquiry->tutor_profile_id ? 'Reassign mentor' : 'Assign an approved mentor' }}</h3><p class="mt-1 text-sm text-muted">Only other mentors matching the request’s subject, class, and mode are listed.</p>
+                    @if($matchingMentors->isNotEmpty())<form method="POST" action="{{ route('admin.requests.assign', $enquiry) }}" onsubmit="return confirm('Assign this request to the selected mentor?')" class="mt-3 flex flex-col gap-3 sm:flex-row">@csrf<label for="tutor_profile_id" class="sr-only">Matching mentor</label><select id="tutor_profile_id" name="tutor_profile_id" required class="min-h-11 min-w-0 flex-1 rounded-xl border border-line bg-white px-3 text-sm"><option value="">Choose a mentor</option>@foreach($matchingMentors as $mentor)<option value="{{ $mentor->id }}">{{ $mentor->user->name }}@if($mentor->headline) · {{ $mentor->headline }} @endif</option>@endforeach</select><button class="min-h-11 rounded-xl bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700">{{ $enquiry->tutor_profile_id ? 'Reassign mentor' : 'Assign mentor' }}</button></form>@else<p class="mt-3 rounded-xl bg-[#F6F2FF] p-3 text-sm text-muted">No other active, verified mentors currently match this request.</p>@endif
+                </div>
+            @endif
+        </section>
+        <section class="rounded-2xl border border-line bg-white p-5 sm:p-6"><h3 class="text-lg font-bold text-ink">Request timeline</h3><ol class="mt-4 space-y-4">@forelse($enquiry->statusLogs as $log)<li class="relative border-l-2 border-brand-200 pl-4"><span class="absolute -left-[5px] top-1 h-2 w-2 rounded-full bg-brand-600"></span><p class="font-semibold text-ink">{{ str($log->to_status)->replace('_', ' ')->title() }}</p><p class="mt-1 text-sm text-muted">{{ $log->created_at?->timezone(config('app.timezone'))->format('j M Y · g:i A') }} · {{ $log->actor?->name ?? 'System' }}</p>@if($log->note)<p class="mt-1 whitespace-pre-line text-sm text-muted">{{ $log->note }}</p>@endif</li>@empty<li class="text-sm text-muted">No status history recorded.</li>@endforelse</ol></section>
+    </div>
+</x-layouts.admin>

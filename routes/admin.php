@@ -6,6 +6,9 @@ use App\Http\Controllers\Admin\DirectoryController;
 use App\Http\Controllers\Admin\MentorController;
 use App\Http\Controllers\Admin\ModerationController;
 use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\AccountController;
+use App\Http\Controllers\Admin\ActivityController;
+use App\Http\Controllers\Admin\RequestAssignmentController;
 
 Route::get('/', DashboardController::class)->name('dashboard');
 
@@ -17,8 +20,10 @@ Route::post('/mentor-documents/{document}', [MentorController::class, 'reviewDoc
 
 Route::get('/students', [DirectoryController::class, 'students'])->name('students');
 Route::get('/students/{user}', [DirectoryController::class, 'student'])->name('students.show');
+Route::post('/accounts/{user}/status', [AccountController::class, 'updateStatus'])->name('accounts.status');
 Route::get('/requests', [DirectoryController::class, 'requests'])->name('requests');
 Route::get('/requests/{enquiry}', [DirectoryController::class, 'showRequest'])->name('requests.show');
+Route::post('/requests/{enquiry}/assign', [RequestAssignmentController::class, 'store'])->name('requests.assign');
 Route::get('/sessions', [DirectoryController::class, 'sessions'])->name('sessions');
 Route::get('/sessions/{booking}', [DirectoryController::class, 'session'])->name('sessions.show');
 Route::get('/reviews', [ModerationController::class, 'reviews'])->name('reviews');
@@ -29,3 +34,4 @@ Route::get('/messages/{message}', [ModerationController::class, 'showMessage'])-
 Route::post('/messages/{message}', [ModerationController::class, 'resolve'])->name('messages.resolve');
 Route::get('/settings', [SettingsController::class, 'show'])->name('settings');
 Route::post('/settings', [SettingsController::class, 'update'])->name('settings.update');
+Route::get('/activity', [ActivityController::class, 'index'])->name('activity');
