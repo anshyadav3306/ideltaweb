@@ -5,6 +5,10 @@ use App\Http\Controllers\Tutor\DashboardController;
 use App\Http\Controllers\Tutor\EnquiryController;
 use App\Http\Controllers\Tutor\AvailabilityController;
 use App\Http\Controllers\Tutor\ProfileController;
+use App\Http\Controllers\Tutor\MentorDocumentController;
+use App\Http\Controllers\Tutor\SubmitProfileController;
+use App\Http\Controllers\Tutor\SessionController;
+use App\Http\Controllers\Tutor\AccountController;
 
 Route::get('/dashboard', DashboardController::class)->name('dashboard');
 Route::get('/requests', [EnquiryController::class, 'index'])->name('requests.index');
@@ -12,6 +16,15 @@ Route::get('/requests/{enquiry}', [EnquiryController::class, 'show'])->name('req
 Route::post('/requests/{enquiry}/accept', [EnquiryController::class, 'accept'])->name('requests.accept');
 Route::post('/requests/{enquiry}/decline', [EnquiryController::class, 'decline'])->name('requests.decline');
 Route::post('/availability', AvailabilityController::class)->name('availability');
+Route::get('/account', [AccountController::class, 'show'])->name('account');
+Route::patch('/account', [AccountController::class, 'update'])->name('account.update');
+Route::patch('/account/password', [AccountController::class, 'updatePassword'])->name('account.password');
+Route::patch('/account/notifications', [AccountController::class, 'updateNotifications'])->name('account.notifications');
 Route::get('/sessions', [DashboardController::class, 'sessions'])->name('sessions');
+Route::post('/sessions/{booking}/complete', [SessionController::class, 'complete'])->name('sessions.complete');
+Route::post('/sessions/{booking}/cancel', [SessionController::class, 'cancel'])->name('sessions.cancel');
+Route::post('/sessions/{booking}/reschedule', [SessionController::class, 'reschedule'])->name('sessions.reschedule');
 Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');
 Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+Route::post('/profile/documents', [MentorDocumentController::class, 'store'])->middleware('throttle:10,60')->name('profile.documents.store');
+Route::post('/profile/submit', SubmitProfileController::class)->name('profile.submit');

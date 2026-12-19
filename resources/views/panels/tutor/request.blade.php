@@ -55,6 +55,15 @@
                         <dd class="font-semibold text-ink">{{ $enquiry->duration_minutes }} minutes</dd>
                     </div>
                 @endif
+                @if(in_array($enquiry->status, ['accepted', 'scheduled'], true) && $enquiry->student)
+                    <div>
+                        <dt class="text-muted">Student email</dt>
+                        <dd class="break-all font-semibold text-ink"><a href="mailto:{{ $enquiry->student->email }}" class="text-brand-700 underline">{{ $enquiry->student->email }}</a></dd>
+                    </div>
+                    @if($enquiry->student->phone)
+                        <div><dt class="text-muted">Student phone</dt><dd class="font-semibold text-ink"><a href="tel:{{ $enquiry->student->phone }}" class="text-brand-700 underline">{{ $enquiry->student->phone }}</a></dd></div>
+                    @endif
+                @endif
             </dl>
 
             @if($enquiry->message)

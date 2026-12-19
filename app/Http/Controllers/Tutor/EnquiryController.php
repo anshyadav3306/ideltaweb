@@ -17,9 +17,23 @@ class EnquiryController extends Controller
     public function index(Request $request): View
     {
         $profile = $request->user()->tutorProfile;
-        $requests = $profile?->enquiries()->with(['student', 'subject', 'classLevel'])->latest()->paginate(15);
+        $statuses = ['new', 'awaiting_tutor', 'accepted', 'declined', 'expired', 'cancelled', 'completed'];
+        $types = ['home_tuition', 'doubt', 'general'];
+        $status = $request->query('status');
+        $type = $request->query('type');
+        $search = mb_substr(trim((string) $request->query('q', '')), 0, 80);
+        $query = $profile?->enquiries()->with(['student', 'subject', 'classLevel'])->latest();
+        if ($query && in_array($status, $statuses, true)) $query->where('status', $status);
+        if ($query && in_array($type, $types, true)) $query->where('type', $type);
+        if ($query && $search !== '') {
+            $query->where(function ($requests) use ($search): void {
+                $requests->whereHas('student', fn ($student) => $student->where('name', 'like', "%{$search}%"))
+                    ->orWhereHas('subject', fn ($subject) => $subject->where('name', 'like', "%{$search}%"));
+            });
+        }
+        $requests = $query?->paginate(15)->withQueryString();
 
-        return view('panels.tutor.requests', compact('requests'));
+        return view('panels.tutor.requests', compact('requests', 'statuses', 'types'));
     }
 
     public function show(Enquiry $enquiry): View
@@ -27,6 +41,7 @@ class EnquiryController extends Controller
         $this->authorize('view', $enquiry);
         $enquiry->load(['student', 'subject', 'classLevel', 'locality', 'booking']);
         $canRespond = in_array($enquiry->status, ['new', 'awaiting_tutor'], true)
+            && $enquiry->tutor?->verification_status === 'approved'
             && (! $enquiry->expires_at || $enquiry->expires_at->isFuture());
 
         return view('panels.tutor.request', compact('enquiry', 'canRespond'));
@@ -51,6 +66,7 @@ class EnquiryController extends Controller
 
     private function respond(Enquiry $enquiry, string $status, array $data = []): void
     {
+        abort_unless(auth()->user()?->tutorProfile?->verification_status === 'approved', 403);
         DB::transaction(function () use ($enquiry, $status, $data): void {
             $locked = Enquiry::query()->whereKey($enquiry->id)->lockForUpdate()->firstOrFail();
             $isOpen = in_array($locked->status, ['new', 'awaiting_tutor'], true);

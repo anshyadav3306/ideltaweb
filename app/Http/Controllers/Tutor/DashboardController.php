@@ -24,11 +24,20 @@ class DashboardController extends Controller
         $profileStatus = $profile
             ? StatusPresentation::for($profile->verification_status)['label']
             : 'No profile yet';
+        $profileGuidance = match ($profile?->verification_status) {
+            'draft' => 'Complete your profile, upload identity and qualification documents, and submit for review.',
+            'pending' => 'Your profile and documents are with the iDelta review team.',
+            'approved' => 'Your profile is approved. Keep your teaching details and availability current.',
+            'changes_requested' => $profile->rejection_reason ?: 'The review team asked for changes. Update your profile and submit it again.',
+            'rejected' => $profile->rejection_reason ?: 'Your application was not approved. Contact support if you need help.',
+            default => 'Complete your profile and submit it for review.',
+        };
 
         return view('panels.tutor.dashboard', [
             'isApproved' => $isApproved,
             'isAvailableToday' => $isAvailableToday,
             'profileStatus' => $profileStatus,
+            'profileGuidance' => $profileGuidance,
             'pendingCount' => $pending ? (clone $pending)->count() : 0,
             'upcomingCount' => $upcoming ? (clone $upcoming)->count() : 0,
             'completedCount' => $profile?->bookings()->where('status', 'completed')->count() ?? 0,
@@ -40,10 +49,22 @@ class DashboardController extends Controller
     public function sessions(Request $request): View
     {
         $profile = $request->user()->tutorProfile;
-        $sessions = $profile?->bookings()->with(['student', 'enquiry.subject'])
-            ->orderByDesc('starts_at')->paginate(15);
+        $view = $request->query('view', 'upcoming');
+        $view = in_array($view, ['upcoming', 'past'], true) ? $view : 'upcoming';
+        $query = $profile?->bookings()->with(['student', 'enquiry.subject'])->orderByDesc('starts_at');
+        if ($query && $view === 'upcoming') {
+            $query->where('status', 'scheduled')->where('starts_at', '>=', now());
+        } elseif ($query) {
+            $query->where(function ($sessions): void {
+                $sessions->whereIn('status', ['completed', 'cancelled'])
+                    ->orWhere(function ($scheduled): void {
+                        $scheduled->where('status', 'scheduled')->where('starts_at', '<', now());
+                    });
+            });
+        }
+        $sessions = $query?->paginate(15)->withQueryString();
 
-        return view('panels.tutor.sessions', compact('sessions'));
+        return view('panels.tutor.sessions', compact('sessions', 'view'));
     }
 
     public function profile(Request $request): View

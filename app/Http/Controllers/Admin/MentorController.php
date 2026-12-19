@@ -50,9 +50,18 @@ class MentorController extends Controller
 
     public function show(TutorProfile $tutorProfile): View
     {
-        $tutorProfile->load(['user', 'subjects', 'rates', 'documents']);
+        $tutorProfile->load(['user', 'subjects', 'rates', 'documents', 'localities']);
+        $assignments = DB::table('tutor_subjects')
+            ->join('subjects', 'subjects.id', '=', 'tutor_subjects.subject_id')
+            ->join('class_levels', 'class_levels.id', '=', 'tutor_subjects.class_level_id')
+            ->leftJoin('boards', 'boards.id', '=', 'tutor_subjects.board_id')
+            ->where('tutor_profile_id', $tutorProfile->id)
+            ->orderBy('class_levels.sort')->orderBy('subjects.name')
+            ->get(['subjects.name as subject', 'class_levels.name as class_level', 'boards.name as board']);
+        $availability = DB::table('tutor_availability')->where('tutor_profile_id', $tutorProfile->id)
+            ->orderBy('weekday')->get();
 
-        return view('panels.admin.mentor', ['mentor' => $tutorProfile]);
+        return view('panels.admin.mentor', compact('tutorProfile', 'assignments', 'availability') + ['mentor' => $tutorProfile]);
     }
 
     public function document(TutorDocument $document)
@@ -74,6 +83,15 @@ class MentorController extends Controller
             AdminActivity::record('mentor_document.reviewed', $locked, ['status' => $status]);
         });
 
+        $document->load('tutor.user');
+        if ($document->tutor?->user) {
+            TransactionalNotifier::send($document->tutor->user, new PanelNotice(
+                'Verification document reviewed',
+                'Your '.str($document->type)->replace('_', ' ')->lower().' was '.$status.'.',
+                route('tutor.profile'),
+            ));
+        }
+
         return back()->with('status', 'Document review saved.');
     }
 
@@ -86,9 +104,11 @@ class MentorController extends Controller
             if (! in_array($mentor->verification_status, ['pending', 'changes_requested'], true)) {
                 throw ValidationException::withMessages(['decision' => 'Only submitted applications can be reviewed.']);
             }
+            $requiredDocumentsAreApproved = collect(['identity_document', 'qualification_document'])
+                ->every(fn ($type) => $mentor->documents()->where('type', $type)->where('status', 'approved')->exists());
             if ($data['decision'] === 'approved' && (
                 ! $mentor->user?->hasVerifiedEmail()
-                || ! $mentor->documents()->exists()
+                || ! $requiredDocumentsAreApproved
                 || $mentor->documents()->where('status', '!=', 'approved')->exists()
             )) {
                 throw ValidationException::withMessages([

@@ -1,6 +1,13 @@
 <x-layouts.tutor title="Mentor sessions">
     <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">
-        <h2 class="mb-4 text-xl font-bold text-ink">Sessions</h2>
+        <h2 class="text-xl font-bold text-ink">Sessions</h2>
+        <p class="mt-1 text-sm text-muted">Review upcoming appointments and update a session after it takes place.</p>
+        <nav aria-label="Session views" class="mt-4 flex flex-wrap gap-2 border-b border-line pb-3">
+            @foreach(['upcoming' => 'Upcoming', 'past' => 'Past'] as $key => $label)
+                <a href="{{ route('tutor.sessions', ['view' => $key]) }}" @class(['min-h-11 rounded-xl px-4 text-sm font-semibold', $view === $key ? 'bg-brand-600 text-white' : 'text-muted hover:bg-brand-50 hover:text-brand-700']) @if($view === $key) aria-current="page" @endif>{{ $label }}</a>
+            @endforeach
+        </nav>
+        @if($errors->any())<div role="alert" class="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{{ $errors->first() }}</div>@endif
         @include('panels.tutor.partials.sessions-list', ['sessions' => $sessions ?? collect()])
         @if($sessions)
             <div class="mt-5">{{ $sessions->links() }}</div>

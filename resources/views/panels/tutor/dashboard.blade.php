@@ -60,7 +60,8 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h2 class="text-lg font-bold text-ink">Mentor profile</h2>
-                <p class="mt-1 text-sm text-muted">Status · {{ $profileStatus }}. Keep your subjects, areas and fees current.</p>
+                <p class="mt-1 text-sm text-muted">Status · {{ $profileStatus }}</p>
+                <p class="mt-1 text-sm text-muted">{{ $profileGuidance }}</p>
             </div>
             <a href="{{ route('tutor.profile') }}" class="min-h-11 rounded-xl border border-brand-600 px-4 py-3 text-sm font-semibold text-brand-700 hover:bg-brand-50">Edit profile</a>
         </div>

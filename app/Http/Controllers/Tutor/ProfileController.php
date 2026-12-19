@@ -11,6 +11,7 @@ use App\Models\Subject;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -20,7 +21,7 @@ class ProfileController extends Controller
         $profile = $request->user()->tutorProfile;
         abort_unless($profile, 404);
 
-        $profile->load(['subjects', 'rates', 'localities']);
+        $profile->load(['subjects', 'rates', 'localities', 'documents']);
         $storedAvailability = DB::table('tutor_availability')->where('tutor_profile_id', $profile->id)->get()->keyBy('weekday');
         $subjectRows = old('subjects', $profile->subjects->map(fn ($subject) => [
             'subject_id' => $subject->id,
@@ -59,45 +60,52 @@ class ProfileController extends Controller
         $profile = $request->user()->tutorProfile;
         abort_unless($profile, 404);
         $data = $request->validated();
+        $wasApproved = $profile->verification_status === 'approved';
 
         DB::transaction(function () use ($profile, $data): void {
-            $profile->fill([
+            $lockedProfile = $profile->newQuery()->whereKey($profile->id)->lockForUpdate()->firstOrFail();
+            if ($lockedProfile->verification_status === 'pending') {
+                throw ValidationException::withMessages(['profile' => 'Your application is under review. You can edit it after the review is complete.']);
+            }
+
+            $lockedProfile->fill([
                 'headline' => $data['headline'] ?? null,
                 'about' => $data['about'] ?? null,
                 'qualification' => $data['qualification'] ?? null,
                 'experience_years' => $data['experience_years'],
                 'fee_home_monthly' => $data['fee_home_monthly'] ?? null,
                 'modes' => json_encode(array_values(array_unique($data['modes'])), JSON_THROW_ON_ERROR),
+                'verification_status' => 'draft',
             ])->save();
 
-            DB::table('tutor_subjects')->where('tutor_profile_id', $profile->id)->delete();
+            DB::table('tutor_subjects')->where('tutor_profile_id', $lockedProfile->id)->delete();
             $subjectRows = collect($data['subjects'] ?? [])
                 ->filter(fn ($row) => filled($row['subject_id'] ?? null) && filled($row['class_level_id'] ?? null))
                 ->map(fn ($row) => [
-                    'tutor_profile_id' => $profile->id,
+                    'tutor_profile_id' => $lockedProfile->id,
                     'subject_id' => $row['subject_id'],
                     'class_level_id' => $row['class_level_id'],
                     'board_id' => filled($row['board_id'] ?? null) ? $row['board_id'] : null,
                 ])->values()->all();
             if ($subjectRows) DB::table('tutor_subjects')->insert($subjectRows);
 
-            $profile->localities()->sync($data['locality_ids'] ?? []);
+            $lockedProfile->localities()->sync($data['locality_ids'] ?? []);
 
-            DB::table('tutor_rates')->where('tutor_profile_id', $profile->id)->delete();
+            DB::table('tutor_rates')->where('tutor_profile_id', $lockedProfile->id)->delete();
             $rateRows = collect($data['rates'] ?? [])
                 ->filter(fn ($fee) => filled($fee))
                 ->map(fn ($fee, $duration) => [
-                    'tutor_profile_id' => $profile->id,
+                    'tutor_profile_id' => $lockedProfile->id,
                     'duration_minutes' => (int) $duration,
                     'fee_inr' => (int) $fee,
                 ])->values()->all();
             if ($rateRows) DB::table('tutor_rates')->insert($rateRows);
 
-            DB::table('tutor_availability')->where('tutor_profile_id', $profile->id)->delete();
+            DB::table('tutor_availability')->where('tutor_profile_id', $lockedProfile->id)->delete();
             $availabilityRows = collect($data['availability'] ?? [])
                 ->filter(fn ($slot) => is_array($slot) && filter_var($slot['enabled'] ?? false, FILTER_VALIDATE_BOOLEAN))
                 ->map(fn ($slot, $weekday) => [
-                    'tutor_profile_id' => $profile->id,
+                    'tutor_profile_id' => $lockedProfile->id,
                     'weekday' => (int) $weekday,
                     'start_time' => $slot['start_time'],
                     'end_time' => $slot['end_time'],
@@ -106,6 +114,8 @@ class ProfileController extends Controller
             if ($availabilityRows) DB::table('tutor_availability')->insert($availabilityRows);
         });
 
-        return back()->with('status', 'Mentor profile saved. Your approval status has not changed.');
+        return back()->with('status', $wasApproved
+            ? 'Profile changes saved. Your profile is hidden from new students until you submit it and it is approved again.'
+            : 'Mentor profile saved as a draft. Submit it for review when your profile and documents are ready.');
     }
 }

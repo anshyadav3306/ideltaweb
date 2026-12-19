@@ -15,13 +15,32 @@
             @if($mentor->about)
                 <p class="mt-2 whitespace-pre-line text-sm leading-6 text-muted">{{ $mentor->about }}</p>
             @endif
-            <h3 class="mt-6 font-bold text-ink">Subjects</h3>
+            <dl class="mt-5 grid gap-4 text-sm sm:grid-cols-2">
+                <div><dt class="text-muted">Qualification</dt><dd class="font-semibold text-ink">{{ $mentor->qualification ?: 'Not added' }}</dd></div>
+                <div><dt class="text-muted">Teaching experience</dt><dd class="font-semibold text-ink">{{ $mentor->experience_years }} years</dd></div>
+                <div class="sm:col-span-2"><dt class="text-muted">Teaching introduction</dt><dd class="mt-1 whitespace-pre-line text-ink">{{ $mentor->about ?: 'Not added' }}</dd></div>
+                <div><dt class="text-muted">Teaching modes</dt><dd class="font-semibold text-ink">{{ collect(json_decode($mentor->modes ?? '[]', true) ?: [])->map(fn ($mode) => $mode === 'home' ? 'Home tuition' : 'Online')->join(', ') ?: 'Not selected' }}</dd></div>
+                <div><dt class="text-muted">Home monthly fee</dt><dd class="font-semibold text-ink">{{ $mentor->fee_home_monthly ? '₹'.number_format($mentor->fee_home_monthly) : 'Not added' }}</dd></div>
+                <div class="sm:col-span-2"><dt class="text-muted">Areas served</dt><dd class="font-semibold text-ink">{{ $mentor->localities->pluck('name')->join(', ') ?: 'Not added' }}</dd></div>
+            </dl>
+
+            <h3 class="mt-6 font-bold text-ink">Subjects and class levels</h3>
             <ul class="mt-2 space-y-1 text-sm text-muted">
-                @forelse($mentor->subjects as $subject)
-                    <li>{{ $subject->name }}</li>
+                @forelse($assignments as $item)
+                    <li>{{ $item->subject }} · {{ $item->class_level }}{{ $item->board ? ' · '.$item->board : '' }}</li>
                 @empty
                     <li>No subjects added.</li>
                 @endforelse
+            </ul>
+            <h3 class="mt-6 font-bold text-ink">Online session fees</h3>
+            <ul class="mt-2 space-y-1 text-sm text-muted">
+                @forelse($mentor->rates as $rate)<li>{{ $rate->duration_minutes }} minutes · ₹{{ number_format($rate->fee_inr) }}</li>@empty<li>No online fees added.</li>@endforelse
+            </ul>
+            <h3 class="mt-6 font-bold text-ink">Weekly availability</h3>
+            <ul class="mt-2 space-y-1 text-sm text-muted">
+                @forelse($availability as $slot)
+                    <li>{{ [1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday', 7 => 'Sunday'][$slot->weekday] ?? 'Day' }} · {{ \Illuminate\Support\Carbon::parse($slot->start_time)->format('g:i A') }}–{{ \Illuminate\Support\Carbon::parse($slot->end_time)->format('g:i A') }}</li>
+                @empty<li>No regular schedule added.</li>@endforelse
             </ul>
         </section>
 
@@ -54,7 +73,7 @@
         @if(in_array($mentor->verification_status, ['pending', 'changes_requested'], true))
             <section class="mt-6 rounded-2xl border border-line bg-white p-5 sm:p-6">
                 <h3 class="text-lg font-bold text-ink">Application decision</h3>
-                <p class="mt-1 text-sm text-muted">Approval requires a verified email and approved documents.</p>
+                <p class="mt-1 text-sm text-muted">Approval requires a verified email and approved identity and qualification documents.</p>
                 <form method="POST" action="{{ route('admin.mentors.decide', $mentor) }}" class="mt-4 space-y-4">
                     @csrf
                     <div>

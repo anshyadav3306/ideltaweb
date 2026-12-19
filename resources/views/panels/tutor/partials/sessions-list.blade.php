@@ -9,6 +9,27 @@
             @if($item->meeting_link && parse_url($item->meeting_link, PHP_URL_SCHEME) === 'https')
                 <a href="{{ $item->meeting_link }}" target="_blank" rel="noopener noreferrer" class="ml-2 text-sm font-semibold text-brand-700 underline">Open session link</a>
             @endif
+            @if($item->status === 'scheduled' && $item->starts_at?->isPast())
+                <form method="POST" action="{{ route('tutor.sessions.complete', $item) }}" class="mt-3">
+                    @csrf
+                    <button class="min-h-11 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Mark session complete</button>
+                </form>
+            @elseif($item->status === 'scheduled' && $item->starts_at?->isFuture())
+                <details class="mt-3 rounded-xl border border-line p-3">
+                    <summary class="cursor-pointer text-sm font-semibold text-brand-700">Change session time or link</summary>
+                    <form method="POST" action="{{ route('tutor.sessions.reschedule', $item) }}" class="mt-3 space-y-3">
+                        @csrf
+                        <div><label for="starts-at-{{ $item->id }}" class="mb-1 block text-xs font-semibold text-muted">New session start (India time)</label><input id="starts-at-{{ $item->id }}" type="datetime-local" name="starts_at" required value="{{ $item->starts_at->format('Y-m-d\TH:i') }}" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm"></div>
+                        @if($item->mode?->value === 'online')<div><label for="meeting-link-{{ $item->id }}" class="mb-1 block text-xs font-semibold text-muted">HTTPS meeting link</label><input id="meeting-link-{{ $item->id }}" type="url" name="meeting_link" required value="{{ $item->meeting_link }}" placeholder="https://" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm"></div>@endif
+                        <button class="min-h-11 rounded-xl border border-brand-600 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50">Save changes</button>
+                    </form>
+                </details>
+                <form method="POST" action="{{ route('tutor.sessions.cancel', $item) }}" class="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end">
+                    @csrf
+                    <div class="min-w-0 flex-1"><label for="cancel-reason-{{ $item->id }}" class="mb-1 block text-xs font-semibold text-muted">Reason if you need to cancel</label><input id="cancel-reason-{{ $item->id }}" name="reason" required minlength="5" maxlength="500" class="min-h-10 w-full rounded-xl border border-line px-3 text-sm"></div>
+                    <button class="min-h-11 rounded-xl border border-brand-600 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50">Cancel session</button>
+                </form>
+            @endif
         </li>
     @empty
         <li class="rounded-xl border border-dashed border-line bg-[#F6F2FF] p-4 text-sm text-muted">No sessions to show yet. Accepted requests will appear here.</li>

@@ -10,6 +10,9 @@
         @if($profile->rejection_reason)
             <p class="mt-4 rounded-xl border border-[#E6E1F2] bg-[#F6F2FF] p-3 text-sm text-[#3B1287]">{{ $profile->rejection_reason }}</p>
         @endif
+        @if($profile->verification_status === 'pending')
+            <p class="mt-4 rounded-xl bg-[#F6F2FF] p-3 text-sm text-[#3B1287]">Your profile is being reviewed. Profile details are locked until the review is complete; you may replace a document if the review team asks.</p>
+        @endif
     </section>
 
     @if($errors->any())
@@ -144,8 +147,47 @@
         </section>
 
         <div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p class="text-xs leading-5 text-muted">Saving these details does not approve your profile. Admin review and required documents are still part of mentor verification.</p>
-            <button type="submit" class="min-h-12 rounded-xl bg-brand-600 px-6 font-bold text-white hover:bg-brand-700">Save profile</button>
+            <p class="text-xs leading-5 text-muted">Save your profile details first. Upload required documents and submit for admin review when ready.</p>
+            @if($profile->verification_status === 'pending')
+                <button type="button" disabled class="min-h-12 cursor-not-allowed rounded-xl bg-[#F6F2FF] px-6 font-bold text-muted">Under review</button>
+            @else
+                <button type="submit" class="min-h-12 rounded-xl bg-brand-600 px-6 font-bold text-white hover:bg-brand-700">Save profile</button>
+            @endif
         </div>
     </form>
+
+    @php($requiredDocuments = ['identity_document' => 'Identity document', 'qualification_document' => 'Qualification document', 'teaching_certificate' => 'Teaching certificate (optional)'])
+    <section class="mt-5 rounded-2xl border border-line bg-white p-5 sm:p-7">
+        <h3 class="text-lg font-bold text-ink">Verification documents</h3>
+        <p class="mt-1 text-sm text-muted">Files are stored privately and shared only with the iDelta review team. PDF, JPG, or PNG up to 5 MB.</p>
+        <div class="mt-4 space-y-3">
+            @foreach($requiredDocuments as $type => $label)
+                @php($document = $profile->documents->firstWhere('type', $type))
+                <div class="rounded-xl border border-line p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div><p class="font-semibold text-ink">{{ $label }}</p><p class="mt-1 text-xs text-muted">{{ $document ? 'Uploaded · awaiting or completed review' : ($type === 'teaching_certificate' ? 'Optional' : 'Required before submission') }}</p></div>
+                        @if($document)<x-status-pill :status="$document->status" />@endif
+                    </div>
+                    <form method="POST" action="{{ route('tutor.profile.documents.store') }}" enctype="multipart/form-data" class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
+                        @csrf
+                        <input type="hidden" name="type" value="{{ $type }}">
+                        <div class="min-w-0 flex-1"><label for="document-{{ $type }}" class="mb-1 block text-xs font-semibold text-muted">{{ $document ? 'Replace file' : 'Choose file' }}</label><input id="document-{{ $type }}" name="document" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required class="block min-h-11 w-full rounded-xl border border-line text-sm file:mr-3 file:min-h-11 file:border-0 file:bg-[#F6F2FF] file:px-3 file:font-semibold file:text-brand-700"></div>
+                        <button type="submit" class="min-h-11 rounded-xl border border-brand-600 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50">{{ $document ? 'Replace document' : 'Upload document' }}</button>
+                    </form>
+                    @error('document')<p class="mt-2 text-sm text-red-700">{{ $message }}</p>@enderror
+                </div>
+            @endforeach
+        </div>
+    </section>
+
+    <section class="mt-5 flex flex-col gap-3 rounded-2xl border border-line bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div><h3 class="font-bold text-ink">Submit for review</h3><p class="mt-1 text-sm text-muted">Submission checks your email, profile details, teaching options, and required documents.</p></div>
+        @if($profile->verification_status === 'pending')
+            <button type="button" disabled class="min-h-11 cursor-not-allowed rounded-xl bg-[#F6F2FF] px-4 text-sm font-semibold text-muted">Under review</button>
+        @elseif($profile->verification_status === 'approved')
+            <button type="button" disabled class="min-h-11 cursor-not-allowed rounded-xl bg-[#F6F2FF] px-4 text-sm font-semibold text-muted">Approved</button>
+        @else
+            <form method="POST" action="{{ route('tutor.profile.submit') }}">@csrf<button type="submit" class="min-h-11 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Submit profile</button></form>
+        @endif
+    </section>
 </x-layouts.tutor>

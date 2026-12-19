@@ -6,6 +6,7 @@ use App\Enums\RequestMode;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class Booking extends Model
 {
@@ -19,4 +20,5 @@ class Booking extends Model
     public function tutor(): BelongsTo { return $this->belongsTo(TutorProfile::class, 'tutor_profile_id'); }
     public function enquiry(): BelongsTo { return $this->belongsTo(Enquiry::class); }
     public function review(): HasOne { return $this->hasOne(Review::class); }
+    public function statusLogs(): MorphMany { return $this->morphMany(StatusLog::class, 'loggable')->orderBy('created_at'); }
 }
