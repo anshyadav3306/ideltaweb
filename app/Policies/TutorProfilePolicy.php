@@ -19,7 +19,10 @@ class TutorProfilePolicy extends BasePolicy
 
     public function save(User $user, TutorProfile $profile): bool
     {
-        return $user->role?->value === 'student' && $profile->verification_status === 'approved';
+        return $user->role?->value === 'student'
+            && $profile->verification_status === 'approved'
+            && $profile->user?->status === 'active'
+            && $profile->user?->hasVerifiedEmail();
     }
 
     public function unsave(User $user, TutorProfile $profile): bool

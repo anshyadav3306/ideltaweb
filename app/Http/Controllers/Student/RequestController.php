@@ -34,10 +34,10 @@ class RequestController extends Controller
 
         if ($request->filled('tutor')) {
             $tutor = TutorProfile::query()->where('slug', $request->query('tutor'))
-                ->where('verification_status', 'approved')->whereHas('user', fn ($user) => $user->whereNotNull('email_verified_at'))->with(['user', 'rates'])->first();
+                ->where('verification_status', 'approved')->whereHas('user', fn ($user) => $user->where('status', 'active')->whereNotNull('email_verified_at'))->with(['user', 'rates'])->first();
         } elseif (! empty($draft['tutor_profile_id'])) {
             $tutor = TutorProfile::query()->whereKey($draft['tutor_profile_id'])
-                ->where('verification_status', 'approved')->whereHas('user', fn ($user) => $user->whereNotNull('email_verified_at'))->with(['user', 'rates'])->first();
+                ->where('verification_status', 'approved')->whereHas('user', fn ($user) => $user->where('status', 'active')->whereNotNull('email_verified_at'))->with(['user', 'rates'])->first();
         }
 
         $subjects = $tutor
@@ -48,7 +48,9 @@ class RequestController extends Controller
         if ($classIds) $classesQuery->whereIn('id', $classIds);
         $classes = $classesQuery->get();
         $localities = Locality::query()->where('active', true)->orderBy('name')->get();
-        $mentors = TutorProfile::query()->where('verification_status', 'approved')->whereHas('user', fn ($user) => $user->whereNotNull('email_verified_at'))->with(['user', 'rates'])->orderBy('id')->get();
+        $requestedMode = $type === 'home_tuition' ? 'home' : 'online';
+        $mentors = TutorProfile::query()->where('verification_status', 'approved')->whereHas('user', fn ($user) => $user->where('status', 'active')->whereNotNull('email_verified_at'))
+            ->whereJsonContains('modes', $requestedMode)->with(['user', 'rates'])->orderBy('id')->get();
         $mentorRates = $mentors->mapWithKeys(fn (TutorProfile $mentor) => [
             $mentor->id => $mentor->rates->map(fn ($rate) => ['duration' => $rate->duration_minutes, 'fee' => $rate->fee_inr])->values(),
         ]);
@@ -115,8 +117,13 @@ class RequestController extends Controller
             }
 
             $tutor = $tutorId ? TutorProfile::query()->whereKey($tutorId)->with('user')->lockForUpdate()->first() : null;
-            if ($tutorId && (! $tutor || $tutor->verification_status !== 'approved' || ! $tutor->user?->hasVerifiedEmail())) {
+            if ($tutorId && (! $tutor || $tutor->verification_status !== 'approved' || $tutor->user?->status !== 'active' || ! $tutor->user?->hasVerifiedEmail())) {
                 throw ValidationException::withMessages(['tutor_profile_id' => 'That mentor is not verified and accepting requests right now.']);
+            }
+
+            $requestedMode = $data['type'] === 'home_tuition' ? 'home' : 'online';
+            if ($tutor && $tutor->modes && ! in_array($requestedMode, $tutor->modes, true)) {
+                throw ValidationException::withMessages(['tutor_profile_id' => 'That mentor does not currently offer the selected request mode.']);
             }
 
             if ($tutor && ! $tutor->subjects()->where('subjects.id', $data['subject_id'])->wherePivot('class_level_id', $data['class_level_id'])->exists()) {
@@ -202,7 +209,7 @@ class RequestController extends Controller
             if ($mentor) $recipients->push($mentor);
         } else {
             TutorProfile::query()->where('verification_status', 'approved')
-                ->whereHas('user', fn ($user) => $user->whereNotNull('email_verified_at'))
+                ->whereHas('user', fn ($user) => $user->where('status', 'active')->whereNotNull('email_verified_at'))
                 ->whereHas('subjects', fn ($query) => $query->where('subjects.id', $enquiry->subject_id)->where('tutor_subjects.class_level_id', $enquiry->class_level_id))
                 ->with('user')->get()->each(fn ($mentor) => $recipients->push($mentor->user));
         }

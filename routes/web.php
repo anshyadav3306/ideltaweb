@@ -5,10 +5,12 @@ use App\Http\Controllers\Auth\RegistrationController;
 use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\Student\RequestController;
 use App\Http\Controllers\ContactMessageController;
+use App\Http\Controllers\TutorDirectoryController;
 
 Route::view('/', 'home')->name('home');
-Route::view('/tutors', 'tutors.index')->name('tutors');
-Route::view('/find-tutors', 'tutors.index');
+Route::get('/tutors', [TutorDirectoryController::class, 'index'])->name('tutors');
+Route::get('/find-tutors', [TutorDirectoryController::class, 'index']);
+Route::get('/mentors/{slug}', [TutorDirectoryController::class, 'show'])->name('mentors.show');
 Route::view('/live-doubts', 'live-doubts.index')->name('live-doubts');
 Route::view('/subjects', 'subjects.index')->name('subjects');
 Route::view('/home-tuition', 'home-tuition.index')->name('home-tuition');

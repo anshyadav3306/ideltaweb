@@ -50,8 +50,14 @@ class StoreStudentEnquiryRequest extends FormRequest
             if (! $tutorId) return;
 
             $tutor = TutorProfile::query()->whereKey($tutorId)->with('user')->first();
-            if (! $tutor || $tutor->verification_status !== 'approved' || ! $tutor->user?->hasVerifiedEmail()) {
+            if (! $tutor || $tutor->verification_status !== 'approved' || $tutor->user?->status !== 'active' || ! $tutor->user?->hasVerifiedEmail()) {
                 $validator->errors()->add('tutor_profile_id', 'That mentor is not verified and accepting requests right now.');
+                return;
+            }
+
+            $requestedMode = $this->input('type') === 'home_tuition' ? 'home' : 'online';
+            if ($tutor->modes && ! in_array($requestedMode, $tutor->modes, true)) {
+                $validator->errors()->add('tutor_profile_id', 'That mentor does not currently offer the selected request mode.');
                 return;
             }
 

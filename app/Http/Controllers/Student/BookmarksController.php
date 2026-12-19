@@ -13,6 +13,7 @@ class BookmarksController extends Controller
     public function index(Request $request): View
     {
         $mentors = $request->user()->savedTutors()->where('verification_status', 'approved')
+            ->whereHas('user', fn ($query) => $query->where('status', 'active')->whereNotNull('email_verified_at'))
             ->with(['user', 'subjects', 'rates'])->orderByPivot('created_at', 'desc')->paginate(12);
 
         return view('student.bookmarks.index', compact('mentors'));

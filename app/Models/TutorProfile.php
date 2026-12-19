@@ -16,7 +16,7 @@ class TutorProfile extends Model
 
     protected function casts(): array
     {
-        return ['available_today' => 'boolean', 'available_until' => 'datetime'];
+        return ['available_today' => 'boolean', 'available_until' => 'datetime', 'modes' => 'array'];
     }
 
     public function user(): BelongsTo
@@ -42,6 +42,11 @@ class TutorProfile extends Model
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class, 'tutor_profile_id');
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class, 'tutor_profile_id');
     }
 
     public function subjects(): BelongsToMany

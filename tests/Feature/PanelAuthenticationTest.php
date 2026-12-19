@@ -84,7 +84,7 @@ class PanelAuthenticationTest extends TestCase
     public function test_public_views_render_without_unapproved_profiles_or_empty_count_strip(): void
     {
         $this->get(route('home'))->assertOk()->assertDontSee('Sessions Completed');
-        $this->get(route('tutors'))->assertOk()->assertSee('Tutor Profiles Are Being Verified');
+        $this->get(route('tutors'))->assertOk()->assertSee('No matching mentor profiles yet');
         $this->get(route('home-tuition'))->assertOk()->assertSee('Home Tutors Onboarding Soon');
         $this->get(route('live-doubts'))->assertOk()->assertSee('Doubt-Help Tutors Are Onboarding');
     }
