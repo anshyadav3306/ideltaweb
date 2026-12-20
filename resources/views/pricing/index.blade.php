@@ -110,7 +110,7 @@
                 ['q'=>'Is there a fee to browse or apply as a tutor?', 'a'=>'No. Browsing and applying to join as a tutor are free.'],
                 ['q'=>'How do I contact support?', 'a'=>'Use the Contact page to send a message to our team.'],
             ] as $faq)
-            <div class="border border-[#E6E1F2] rounded-2xl overflow-hidden" x-data="{ open: false }">
+            <div class="border border-[#E6E1F2] rounded-2xl overflow-hidden" x-data="{ open: false }" @click.outside="open = false" @keydown.escape.window="open = false">
                 <button type="button" @click="open = !open" class="w-full text-left px-5 py-4 flex items-center justify-between gap-3 hover:bg-brand-50 transition-colors">
                     <span class="font-semibold text-sm text-[#1B1836]">{{ $faq['q'] }}</span>
                     <svg class="w-5 h-5 text-brand-600 shrink-0 transition-transform" :class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>

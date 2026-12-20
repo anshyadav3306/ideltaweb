@@ -67,6 +67,7 @@
             <p class="mt-1 text-sm text-muted">Choose the class, board, stream where applicable, and subject you teach.</p>
             <div x-data="{
                     ...subjectCatalogue(@js($subjectOptions), @js($classLevels->where('group', 'school')->pluck('id')->values())),
+                    subjectList: @js($subjects->map(fn ($subject) => ['id' => $subject->id, 'name' => $subject->name])->values()),
                     rows: @js($subjectRows),
                     selectedClasses: @js($selectedClassIds),
                     syncClasses() {
@@ -122,9 +123,11 @@
                         </div>
                         <div>
                             <label :for="'subject-' + index" class="mb-1.5 block text-xs font-semibold text-muted">Subject</label>
-                            <select :id="'subject-' + index" :name="'subjects[' + index + '][subject_id]'" x-model="row.subject_id" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">
+                            <select :id="'subject-' + index" :name="'subjects[' + index + '][subject_id]'" x-model="row.subject_id" :disabled="!row.class_level_id || (school(row.class_level_id) && !row.board_id) || (hasStreams(row.class_level_id, row.board_id) && !row.stream_id)" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm disabled:cursor-not-allowed disabled:bg-[#F6F2FF] disabled:text-muted">
                                 <option value="">Select subject</option>
-                                @foreach($subjects as $subject)<option value="{{ $subject->id }}" :disabled="!subjectAllowed({{ $subject->id }}, row.class_level_id, row.board_id, row.stream_id)">{{ $subject->name }}</option>@endforeach
+                                <template x-for="subject in subjectList.filter(item => subjectAllowed(item.id, row.class_level_id, row.board_id, row.stream_id))" :key="subject.id">
+                                    <option :value="subject.id" x-text="subject.name"></option>
+                                </template>
                             </select>
                         </div>
                         <button type="button" @click="rows.splice(index, 1); refreshClasses()" :disabled="rows.length === 1" class="min-h-11 rounded-xl px-3 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40">Remove</button>

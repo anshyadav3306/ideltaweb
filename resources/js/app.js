@@ -62,6 +62,13 @@ document.addEventListener('visibilitychange', updateFloatingMotion);
 document.addEventListener('livewire:navigated', initMotion);
 reducedMotion.addEventListener('change', initMotion);
 
+// Close native disclosure menus when a user clicks anywhere outside them.
+document.addEventListener('click', (event) => {
+    document.querySelectorAll('details[open]').forEach((details) => {
+        if (!details.contains(event.target)) details.open = false;
+    });
+});
+
 // Load the 3D scene only on desktop homepages. The SVG remains the fallback.
 const desktopHero = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
 let disposeHero = () => {};

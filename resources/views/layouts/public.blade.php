@@ -55,6 +55,8 @@
      ============================================================ --}}
 <nav x-data="{ open: false, scrolled: false }"
      @scroll.window="scrolled = window.scrollY > 20"
+     @click.outside="open = false"
+     @keydown.escape.window="open = false"
      :class="scrolled ? 'shadow-md bg-white/95 backdrop-blur-md' : 'bg-white'"
      class="sticky top-0 z-50 border-b border-[#E6E1F2] transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
