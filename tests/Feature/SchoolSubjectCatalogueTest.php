@@ -84,4 +84,18 @@ class SchoolSubjectCatalogueTest extends TestCase
         $this->put(route('tutor.profile.update'), $payload)->assertSessionHasErrors('subjects.0.subject_id');
         $this->assertDatabaseHas('tutor_subjects', ['tutor_profile_id' => $profile->id, ...$row]);
     }
+
+    public function test_subject_search_works_with_catalogue_filters(): void
+    {
+        $response = $this->get(route('subjects', [
+            'q' => 'Physics',
+            'board' => $this->id('boards', 'CBSE'),
+            'class' => $this->id('class_levels', 'Class 11'),
+            'stream' => $this->id('streams', 'Science'),
+        ]));
+
+        $response->assertOk()->assertSee('Search subjects')->assertSee('Physics');
+        $response->assertViewHas('subjects', fn ($subjects) =>
+            $subjects->total() === 1 && $subjects->first()->subject_name === 'Physics');
+    }
 }

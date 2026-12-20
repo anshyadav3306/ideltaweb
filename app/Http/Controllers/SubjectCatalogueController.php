@@ -14,6 +14,7 @@ class SubjectCatalogueController extends Controller
     public function index(Request $request): View
     {
         $filters = $request->validate([
+            'q' => ['nullable', 'string', 'max:100'],
             'board' => ['nullable', 'integer', 'exists:boards,id'],
             'class' => ['nullable', 'integer', 'exists:class_levels,id'],
             'stream' => ['nullable', 'integer', 'exists:streams,id'],
@@ -25,6 +26,10 @@ class SubjectCatalogueController extends Controller
             ->leftJoin('boards', 'boards.id', '=', 'subject_class.board_id')
             ->leftJoin('streams', 'streams.id', '=', 'subject_class.stream_id')
             ->where(fn ($q) => $q->where('class_levels.group', '!=', 'school')->orWhereNotNull('subject_class.board_id'))
+            ->when(trim($filters['q'] ?? '') !== '', function ($query) use ($filters) {
+                $term = trim($filters['q']);
+                $query->where('subjects.name', 'like', '%'.$term.'%');
+            })
             ->when($filters['board'] ?? null, fn ($q, $id) => $q->where('boards.id', $id))
             ->when($filters['class'] ?? null, fn ($q, $id) => $q->where('class_levels.id', $id))
             ->when($filters['stream'] ?? null, fn ($q, $id) => $q->where(fn ($s) => $s->whereNull('streams.id')->orWhere('streams.id', $id)))

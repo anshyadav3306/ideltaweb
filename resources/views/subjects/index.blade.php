@@ -11,6 +11,12 @@
 
 <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
     <form method="GET" action="{{ route('subjects') }}" class="mb-8 grid gap-3 rounded-2xl border border-line bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="sm:col-span-2 lg:col-span-4">
+            <label for="subject-search" class="mb-1 block text-sm font-semibold text-ink">Search subjects</label>
+            <input id="subject-search" name="q" type="search" maxlength="100" value="{{ $filters['q'] ?? '' }}"
+                   placeholder="Search by subject name"
+                   class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100">
+        </div>
         @foreach(['board' => ['Board', $boards], 'class' => ['Class', $classes], 'stream' => ['Stream', $streams]] as $key => [$label, $items])
             <div>
                 <label for="catalogue-{{ $key }}" class="mb-1 block text-sm font-semibold text-ink">{{ $label }}</label>
