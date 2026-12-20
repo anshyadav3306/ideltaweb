@@ -88,6 +88,20 @@ class AdminWorkspaceTest extends TestCase
         $this->assertDatabaseHas('contact_messages', ['id' => $message->id, 'status' => 'resolved']);
     }
 
+    public function test_new_contact_messages_highlight_admin_pages_until_resolved(): void
+    {
+        $message = ContactMessage::create([
+            'name' => 'Test Visitor', 'phone' => '+919876543210',
+            'email' => null, 'message' => 'Callback requested.', 'status' => 'new',
+        ]);
+
+        $this->actingAs($this->admin())->get(route('admin.dashboard'))
+            ->assertOk()->assertSee('You have items to review')->assertSee('New contact messages');
+        $this->get(route('admin.students'))->assertOk()->assertSee('You have items to review');
+        $this->post(route('admin.messages.resolve', $message))->assertSessionHasNoErrors();
+        $this->get(route('admin.dashboard'))->assertOk()->assertDontSee('You have items to review');
+    }
+
     public function test_request_expiry_setting_can_be_updated(): void
     {
         $this->actingAs($this->admin())->get(route('admin.settings'))->assertOk();

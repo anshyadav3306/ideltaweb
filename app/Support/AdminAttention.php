@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Support;
+
+use App\Models\ContactMessage;
+use App\Models\Enquiry;
+use App\Models\Review;
+use App\Models\TutorProfile;
+
+class AdminAttention
+{
+    public function items(): array
+    {
+        $attributes = request()->attributes;
+        if ($attributes->has('idelta.admin_attention')) return $attributes->get('idelta.admin_attention');
+
+        $items = [
+            ['label' => 'Open enquiries', 'count' => Enquiry::whereIn('status', ['new', 'awaiting_tutor'])->count(), 'route' => 'admin.requests', 'filters' => ['queue' => 'open']],
+            ['label' => 'Mentor applications', 'count' => TutorProfile::where('verification_status', 'pending')->count(), 'route' => 'admin.mentors.index', 'filters' => ['status' => 'pending']],
+            ['label' => 'Reviews awaiting approval', 'count' => Review::where('status', 'pending')->count(), 'route' => 'admin.reviews', 'filters' => ['status' => 'pending']],
+            ['label' => 'New contact messages', 'count' => ContactMessage::where('status', 'new')->count(), 'route' => 'admin.messages', 'filters' => ['status' => 'new']],
+        ];
+        $attributes->set('idelta.admin_attention', $items);
+        return $items;
+    }
+
+    public function pending(): array
+    {
+        return array_values(array_filter($this->items(), fn ($item) => $item['count'] > 0));
+    }
+}

@@ -57,6 +57,10 @@ class DirectoryController extends Controller
         $statuses = ['new', 'awaiting_tutor', 'accepted', 'scheduled', 'completed', 'declined', 'expired', 'cancelled'];
         $query = Enquiry::with(['student', 'subject', 'tutor.user'])->latest();
 
+        if (($filters['queue'] ?? null) === 'open') {
+            $query->whereIn('status', ['new', 'awaiting_tutor']);
+        }
+
         if (in_array($filters['status'] ?? null, $statuses, true)) {
             $query->where('status', $filters['status']);
         }

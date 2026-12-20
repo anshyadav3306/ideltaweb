@@ -1,5 +1,7 @@
 @props(['title' => 'Admin'])
 @php
+    $pendingItems = app(\App\Support\AdminAttention::class)->pending();
+    $attentionByRoute = collect($pendingItems)->keyBy('route');
     $navigation = [
         'Workspace' => [
             ['label' => 'Overview', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard', 'icon' => 'overview'],
@@ -66,7 +68,11 @@
                                         'text-white hover:bg-white/10' => ! request()->routeIs($link['active']),
                                     ])>
                                     <x-admin-icon :name="$link['icon']" />
-                                    {{ $link['label'] }}
+                                    <span class="flex-1">{{ $link['label'] }}</span>
+                                    @if($attentionByRoute->has($link['route']))
+                                        <span class="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-bold text-brand-900"
+                                              aria-label="{{ $attentionByRoute[$link['route']]['count'] }} items needing attention">{{ $attentionByRoute[$link['route']]['count'] }}</span>
+                                    @endif
                                 </a>
                             @endforeach
                         </div>
@@ -85,6 +91,27 @@
         <div class="min-w-0">
             <x-panels.topbar :title="$title" admin />
             <main class="mx-auto min-h-[calc(100vh-4rem)] w-full max-w-screen-2xl px-4 py-6 sm:px-6 lg:px-8">
+                @if($pendingItems)
+                    <section aria-label="Items needing attention" class="mb-5 rounded-2xl border-2 border-brand-200 bg-brand-100 p-4 sm:p-5">
+                        <div class="flex items-start gap-3">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white" aria-hidden="true">
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg>
+                            </span>
+                            <div class="min-w-0">
+                                <h2 class="font-extrabold text-brand-900">You have items to review</h2>
+                                <p class="mt-1 text-sm text-ink">Open a queue below to check the latest activity.</p>
+                                <div class="mt-3 flex flex-wrap gap-2">
+                                    @foreach($pendingItems as $item)
+                                        <a href="{{ route($item['route'], $item['filters']) }}"
+                                           class="inline-flex min-h-9 items-center gap-2 rounded-full border border-brand-200 bg-white px-3 text-sm font-semibold text-brand-800 hover:bg-brand-50">
+                                            {{ $item['label'] }} <span class="rounded-full bg-brand-600 px-2 py-0.5 text-xs text-white">{{ $item['count'] }}</span>
+                                        </a>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                @endif
                 @if(session('status'))
                     <p role="status" class="mb-5 rounded-xl bg-brand-100 p-4 text-sm font-semibold text-brand-800">{{ session('status') }}</p>
                 @endif

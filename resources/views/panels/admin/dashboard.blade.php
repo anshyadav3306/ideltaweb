@@ -27,7 +27,7 @@
             <div class="mt-4">
                 @forelse($recentRequests as $item)
                     <a href="{{ route('admin.requests.show', $item) }}"
-                        class="flex flex-wrap items-center justify-between gap-3 border-t border-line py-4">
+                        class="flex flex-wrap items-center justify-between gap-3 border-t border-line px-3 py-4 {{ in_array($item->status, ['new', 'awaiting_tutor'], true) ? 'rounded-xl bg-brand-50' : '' }}">
                         <span class="min-w-0">
                             <span class="block break-words font-semibold text-ink">{{ $item->subject?->name ?? 'Request' }}</span>
                             <span class="mt-1 block text-sm text-muted">
@@ -52,8 +52,8 @@
             <p class="mt-1 text-sm text-muted">Open the relevant queue to review each item.</p>
             <div class="mt-4 space-y-3">
                 @foreach($attention as $item)
-                    <a href="{{ route($item['route'], $item['filters'] ?? ['status' => $item['status']]) }}"
-                        class="flex items-center justify-between gap-3 rounded-xl bg-[#F6F2FF] p-4 hover:bg-brand-100">
+                    <a href="{{ route($item['route'], $item['filters']) }}"
+                        class="flex items-center justify-between gap-3 rounded-xl p-4 {{ $item['count'] ? 'border border-brand-200 bg-brand-100 hover:bg-brand-200' : 'bg-brand-50 hover:bg-brand-100' }}">
                         <span class="text-sm font-semibold text-ink">{{ $item['label'] }}</span>
                         <span class="rounded-full bg-white px-3 py-1 text-sm font-bold text-brand-700">{{ $item['count'] }}</span>
                     </a>

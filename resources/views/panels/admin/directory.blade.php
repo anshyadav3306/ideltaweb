@@ -2,6 +2,9 @@
     <section class="rounded-2xl border border-line bg-white p-5 sm:p-6">
         <h2 class="text-2xl font-extrabold text-ink">{{ $title }}</h2>
         <p class="mt-1 text-sm text-muted">{{ $description }}</p>
+        @if(($filters['queue'] ?? null) === 'open')
+            <p class="mt-3 inline-flex rounded-full bg-brand-100 px-3 py-1 text-sm font-semibold text-brand-800">Showing open enquiries</p>
+        @endif
 
         <form method="GET" action="{{ route($route) }}" class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end">
             <div class="flex-1">
@@ -40,7 +43,7 @@
         <div class="mt-6">
             @forelse($records as $record)
                 <a href="{{ $record['url'] }}"
-                    class="flex flex-wrap items-center justify-between gap-3 border-t border-line py-4">
+                    class="flex flex-wrap items-center justify-between gap-3 border-t border-line px-3 py-4 {{ in_array($record['status'] ?? '', ['new', 'pending', 'awaiting_tutor'], true) ? 'rounded-xl bg-brand-50' : '' }}">
                     <span class="min-w-0">
                         <span class="block break-words font-semibold text-ink">{{ $record['title'] }}</span>
                         <span class="mt-1 block break-all text-sm text-muted">{{ $record['subtitle'] }}</span>
