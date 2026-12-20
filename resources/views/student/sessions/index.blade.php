@@ -3,9 +3,9 @@
         <div><h2 class="text-2xl font-extrabold text-ink">My Sessions</h2><p class="mt-1 text-sm text-muted">Requests and sessions connected to your account.</p></div>
         <a href="{{ route('request.create') }}" class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">New request</a>
     </div>
-    <nav aria-label="Session views" class="mb-5 grid w-full max-w-xl grid-cols-3 gap-2 border-b border-line pb-3">
+    <nav aria-label="Session views" class="mb-5 flex flex-wrap gap-2 border-b border-line pb-3">
         @foreach(['requests' => 'Requests', 'upcoming' => 'Upcoming', 'past' => 'Past'] as $key => $label)
-            <a href="{{ route('student.sessions.index', ['tab' => $key]) }}" @class(['flex min-h-11 items-center justify-center rounded-xl px-2 text-center text-sm font-semibold sm:px-4', $tab === $key ? 'bg-brand-600 text-white' : 'text-muted hover:bg-brand-50 hover:text-brand-700']) @if($tab === $key) aria-current="page" @endif>{{ $label }}</a>
+            <a href="{{ route('student.sessions.index', ['tab' => $key]) }}" @class(['inline-flex min-h-11 items-center justify-center rounded-xl px-4 text-center text-sm font-semibold', $tab === $key ? 'bg-brand-600 text-white' : 'text-muted hover:bg-brand-50 hover:text-brand-700']) @if($tab === $key) aria-current="page" @endif>{{ $label }}</a>
         @endforeach
     </nav>
 
