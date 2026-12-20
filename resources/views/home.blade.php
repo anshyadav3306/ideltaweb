@@ -55,6 +55,10 @@
                     Request home tuition or online doubt help in Navi Mumbai. Tutor onboarding and profile checks are underway.
                 </p>
 
+                <div class="mb-6 max-w-xl">
+                    <x-mentor-search />
+                </div>
+
                 <div class="flex flex-col min-[440px]:flex-row gap-3 sm:gap-4 mb-5">
                     <a href="{{ route('tutors') }}"
                        class="inline-flex w-full min-[440px]:w-auto justify-center items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3.5 rounded-xl transition-all shadow-lg shadow-brand-200 hover:shadow-brand-300">

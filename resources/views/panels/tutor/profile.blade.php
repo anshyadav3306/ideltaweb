@@ -107,20 +107,26 @@
             </fieldset>
 
             <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach([15, 30, 60] as $duration)
-                    <div>
-                        <label for="rate-{{ $duration }}" class="mb-1.5 block text-sm font-semibold text-ink">Online · {{ $duration }} minutes (₹)</label>
-                        <input id="rate-{{ $duration }}" name="rates[{{ $duration }}]" type="number" min="0" max="1000000" step="1" value="{{ $rates[$duration] ?? '' }}" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm">
-                        @error("rates.$duration")<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
-                    </div>
-                @endforeach
+                <div>
+                    <label for="fee_per_minute" class="mb-1.5 block text-sm font-semibold text-ink">Online fee per minute (₹)</label>
+                    <input id="fee_per_minute" name="fee_per_minute" type="number" min="1" max="16000" step="0.01" value="{{ old('fee_per_minute', $profile->fee_per_minute) }}" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm">
+                    @error('fee_per_minute')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                </div>
                 <div>
                     <label for="fee_home_monthly" class="mb-1.5 block text-sm font-semibold text-ink">Home tuition · monthly fee (₹)</label>
                     <input id="fee_home_monthly" name="fee_home_monthly" type="number" min="0" max="1000000" step="1" value="{{ old('fee_home_monthly', $profile->fee_home_monthly) }}" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm">
                     @error('fee_home_monthly')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
                 </div>
             </div>
-            <p class="mt-3 text-xs text-muted">Leave a fee blank if you do not offer that option. Fees are saved as entered and are not presented as platform-set prices.</p>
+            <p class="mt-3 text-xs text-muted">Online session totals for 15, 30 and 60 minutes are calculated from your minute fee and rounded to the nearest rupee.</p>
+            @if($profile->fee_per_minute === null && $profile->rates->isNotEmpty())
+                <p class="mt-2 text-xs text-muted">Your existing session fees remain until you enter a minute fee.</p>
+            @endif
+            <div class="mt-4">
+                <label for="languages" class="mb-1.5 block text-sm font-semibold text-ink">Teaching languages</label>
+                <input id="languages" name="languages" value="{{ old('languages', implode(', ', $profile->languages ?? [])) }}" maxlength="200" placeholder="Separate languages with commas" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm">
+                @error('languages')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+            </div>
         </section>
 
         <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">

@@ -2,7 +2,7 @@
     <div class="mx-auto max-w-3xl">
         <a href="{{ auth()->check() ? route('student.dashboard') : route('home') }}" class="text-sm font-semibold text-brand-600 hover:text-brand-700">← Back</a>
         <h2 class="mt-3 text-2xl font-extrabold text-ink">
-            {{ $type === 'home_tuition' ? 'Request Home Tuition' : ($type === 'doubt' ? 'Solve a Doubt' : 'Request this Mentor') }}
+            {{ $type === 'home_tuition' ? 'Request Home Tuition' : ($type === 'doubt' ? 'Solve a Doubt' : ($type === 'demo' ? 'Book a Demo' : 'Request this Mentor')) }}
         </h2>
         <p class="mt-2 text-sm leading-6 text-muted">Share what you need. A mentor can review your request and respond with next steps. Mentor contact details appear only after acceptance.</p>
 
@@ -57,7 +57,9 @@
                 @if($type === 'home_tuition')
                     <div><label for="locality_id" class="mb-1.5 block text-sm font-semibold text-ink">Your area in Navi Mumbai</label><select id="locality_id" name="locality_id" required class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm"><option value="">Choose an area</option>@foreach($localities as $locality)<option value="{{ $locality->id }}" @selected((string) old('locality_id', $draft['locality_id'] ?? '') === (string) $locality->id)>{{ $locality->name }}</option>@endforeach</select>@error('locality_id')<p role="alert" class="mt-1 text-sm font-medium text-brand-800">{{ $message }}</p>@enderror</div>
                     <p class="rounded-xl bg-brand-50 p-3 text-sm text-muted">Request type: Home tuition. Fees are listed by the mentor or shared before you confirm.</p>
-                @else
+                @elseif($type === 'demo')
+                    <p class="rounded-xl bg-brand-50 p-3 text-sm text-muted">Request an online demo. Your mentor will confirm the time and meeting link if they accept.</p>
+                @elseif($type === 'doubt')
                     <p class="rounded-xl bg-brand-50 p-3 text-sm text-muted">Request type: Doubt help. A mentor will review your question and follow up with next steps.</p>
                 @endif
 
@@ -65,6 +67,9 @@
                     <div>
                         <label for="duration_minutes" class="mb-1.5 block text-sm font-semibold text-ink">Session length</label>
                         @if($tutor->rates->isNotEmpty())
+                            @if($tutor->fee_per_minute !== null)
+                                <p class="mb-2 text-sm text-muted">Online rate ₹{{ rtrim(rtrim(number_format((float) $tutor->fee_per_minute, 2, '.', ''), '0'), '.') }} / min</p>
+                            @endif
                             <select id="duration_minutes" name="duration_minutes" required class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm"><option value="">Choose a listed session length</option>@foreach($tutor->rates as $rate)<option value="{{ $rate->duration_minutes }}" @selected((string) old('duration_minutes', $draft['duration_minutes'] ?? '') === (string) $rate->duration_minutes)>{{ $rate->duration_minutes }} minutes · ₹{{ number_format($rate->fee_inr) }}</option>@endforeach</select>
                         @else
                             <p class="rounded-xl bg-brand-50 p-3 text-sm text-muted">No session length is listed yet. The fee and session details will be set by the mentor before you confirm.</p>

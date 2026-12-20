@@ -11,12 +11,19 @@ class TutorProfile extends Model
 {
     protected $fillable = [
         'user_id', 'slug', 'headline', 'about', 'experience_years', 'qualification',
-        'fee_home_monthly', 'modes', 'verification_status',
+        'fee_home_monthly', 'fee_per_minute', 'languages', 'modes', 'verification_status',
     ];
 
     protected function casts(): array
     {
-        return ['available_today' => 'boolean', 'available_until' => 'datetime', 'modes' => 'array'];
+        return ['available_today' => 'boolean', 'available_until' => 'datetime', 'modes' => 'array', 'languages' => 'array', 'fee_per_minute' => 'decimal:2'];
+    }
+
+    public function listedMinuteRate(): ?float
+    {
+        if ($this->fee_per_minute !== null) return (float) $this->fee_per_minute;
+        $rates = $this->rates->filter(fn ($rate) => $rate->duration_minutes > 0);
+        return $rates->isEmpty() ? null : round($rates->min(fn ($rate) => $rate->fee_inr / $rate->duration_minutes), 2);
     }
 
     public function user(): BelongsTo

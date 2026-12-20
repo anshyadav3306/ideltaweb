@@ -11,6 +11,7 @@ Route::view('/', 'home')->name('home');
 Route::get('/tutors', [TutorDirectoryController::class, 'index'])->name('tutors');
 Route::get('/find-tutors', [TutorDirectoryController::class, 'index']);
 Route::get('/mentors/{slug}', [TutorDirectoryController::class, 'show'])->name('mentors.show');
+Route::get('/mentors/{slug}/book-demo', [TutorDirectoryController::class, 'bookDemo'])->middleware('auth')->name('mentors.book-demo');
 Route::view('/live-doubts', 'live-doubts.index')->name('live-doubts');
 Route::get('/subjects', [\App\Http\Controllers\SubjectCatalogueController::class, 'index'])->name('subjects');
 Route::get('/subjects/suggestions', [\App\Http\Controllers\SubjectCatalogueController::class, 'suggestions'])->name('subjects.suggestions');

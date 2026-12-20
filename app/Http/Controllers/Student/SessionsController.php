@@ -18,7 +18,7 @@ class SessionsController extends Controller
         if ($request->filled('status') && in_array($request->input('status'), ['new', 'awaiting_tutor', 'accepted', 'scheduled', 'completed', 'declined', 'expired', 'cancelled'], true)) {
             $requests->where('status', $request->input('status'));
         }
-        if ($request->filled('type') && in_array($request->input('type'), ['home_tuition', 'doubt', 'general'], true)) {
+        if ($request->filled('type') && in_array($request->input('type'), ['home_tuition', 'doubt', 'general', 'demo'], true)) {
             $requests->where('type', $request->input('type'));
         }
         if ($request->filled('q')) {
@@ -41,7 +41,7 @@ class SessionsController extends Controller
             'upcoming' => $upcoming,
             'past' => $past,
             'statuses' => ['new', 'awaiting_tutor', 'accepted', 'scheduled', 'completed', 'declined', 'expired', 'cancelled'],
-            'types' => ['home_tuition', 'doubt', 'general'],
+            'types' => ['home_tuition', 'doubt', 'general', 'demo'],
         ]);
     }
 }

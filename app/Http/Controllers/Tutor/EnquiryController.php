@@ -18,7 +18,7 @@ class EnquiryController extends Controller
     {
         $profile = $request->user()->tutorProfile;
         $statuses = ['new', 'awaiting_tutor', 'accepted', 'declined', 'expired', 'cancelled', 'completed'];
-        $types = ['home_tuition', 'doubt', 'general'];
+        $types = ['home_tuition', 'doubt', 'general', 'demo'];
         $status = $request->query('status');
         $type = $request->query('type');
         $search = mb_substr(trim((string) $request->query('q', '')), 0, 80);

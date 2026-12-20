@@ -9,7 +9,10 @@
         <header class="bg-[#F6F2FF] p-5 sm:p-8">
             <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                 <div class="flex items-start gap-4"><x-avatar :name="$tutor->user->name" :photo="$tutor->user->avatar_path" /><div><h1 class="text-2xl font-extrabold text-[#1B1836] sm:text-3xl">{{ $tutor->user->name }}</h1>@if($tutor->headline)<p class="mt-2 text-[#5F5B7A]">{{ $tutor->headline }}</p>@endif<p class="mt-2 inline-flex rounded-full border border-[#E6E1F2] bg-white px-3 py-1 text-xs font-semibold text-[#6425D9]">Identity and qualifications checked</p></div></div>
-                <div class="flex flex-wrap gap-2"><a href="{{ route('request.create', ['type' => 'general', 'tutor' => $tutor->slug]) }}" class="inline-flex min-h-11 items-center rounded-xl bg-[#6425D9] px-5 text-sm font-semibold text-white hover:bg-[#5018B5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6425D9]">Request this mentor</a>
+                <div class="flex flex-wrap gap-2">
+                    @if(in_array('online', $tutor->modes ?? [], true))
+                        <a href="{{ route('mentors.book-demo', $tutor->slug) }}" class="inline-flex min-h-11 items-center rounded-xl bg-[#6425D9] px-5 text-sm font-semibold text-white hover:bg-[#5018B5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6425D9]">Book Demo</a>
+                    @endif
                     @auth @if(auth()->user()->role?->value === 'student')
                         @if($saved)<form method="POST" action="{{ route('student.bookmarks.destroy', $tutor) }}">@csrf @method('DELETE')<button class="min-h-11 rounded-xl border border-[#6425D9] bg-white px-4 text-sm font-semibold text-[#6425D9] hover:bg-[#EDE5FF]">Remove bookmark</button></form>@else<form method="POST" action="{{ route('student.bookmarks.store', $tutor) }}">@csrf<button class="min-h-11 rounded-xl border border-[#6425D9] bg-white px-4 text-sm font-semibold text-[#6425D9] hover:bg-[#EDE5FF]">Save mentor</button></form>@endif
                     @endif @endauth
@@ -36,7 +39,10 @@
                 @if($tutor->qualification)<p class="mt-4 text-sm text-[#5F5B7A]"><span class="font-semibold text-[#1B1836]">Qualification</span><br>{{ $tutor->qualification }}</p>@endif
                 <p class="mt-4 text-sm text-[#5F5B7A]"><span class="font-semibold text-[#1B1836]">Areas</span><br>{{ $tutor->localities->isNotEmpty() ? $tutor->localities->pluck('name')->join(', ') : 'Area details not listed' }}</p>
                 <p class="mt-4 text-sm text-[#5F5B7A]"><span class="font-semibold text-[#1B1836]">Modes</span><br>{{ $tutor->modes ? collect($tutor->modes)->map(fn ($mode) => $mode === 'home' ? 'Home tuition' : 'Online')->join(', ') : 'Not listed' }}</p>
-                <div class="mt-4 border-t border-[#E6E1F2] pt-4"><h3 class="text-sm font-semibold text-[#1B1836]">Fees</h3>@if($tutor->rates->isNotEmpty())<ul class="mt-2 space-y-2">@foreach($tutor->rates as $rate)<li class="flex justify-between gap-2 text-sm text-[#5F5B7A]"><span>{{ $rate->duration_minutes }} minute session</span><span class="font-semibold text-[#1B1836]">₹{{ number_format($rate->fee_inr) }}</span></li>@endforeach</ul>@else<p class="mt-2 text-sm text-[#5F5B7A]">Fee details are shared before you confirm.</p>@endif
+                <div class="mt-4 border-t border-[#E6E1F2] pt-4"><h3 class="text-sm font-semibold text-[#1B1836]">Fees</h3>
+                    @if(($minuteRate = $tutor->listedMinuteRate()) !== null && in_array('online', $tutor->modes ?? [], true))
+                        <p class="mt-2 text-sm text-[#5F5B7A]">{{ $tutor->fee_per_minute === null ? 'From ' : '' }}<span class="font-semibold text-[#1B1836]">₹{{ rtrim(rtrim(number_format($minuteRate, 2, '.', ''), '0'), '.') }}</span> / minute online</p>
+                    @endif
                     @if($tutor->fee_home_monthly)<p class="mt-3 text-sm text-[#5F5B7A]">Home tuition monthly fee: <span class="font-semibold text-[#1B1836]">₹{{ number_format($tutor->fee_home_monthly) }}</span></p>@endif
                 </div>
                 <p class="mt-4 text-xs leading-5 text-[#5F5B7A]">Mentor phone, email, and any online meeting link are shared only after the request is accepted.</p>

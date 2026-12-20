@@ -15,9 +15,9 @@ class StoreStudentEnquiryRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'type' => ['required', Rule::in(['home_tuition', 'doubt', 'general'])],
+            'type' => ['required', Rule::in(['home_tuition', 'doubt', 'general', 'demo'])],
             'submission_token' => ['required', 'uuid'],
-            'tutor_profile_id' => [Rule::requiredIf($this->input('type') === 'general'), 'nullable', 'integer', 'exists:tutor_profiles,id'],
+            'tutor_profile_id' => [Rule::requiredIf(in_array($this->input('type'), ['general', 'demo'], true)), 'nullable', 'integer', 'exists:tutor_profiles,id'],
             'subject_id' => ['required', 'integer', 'exists:subjects,id'],
             'class_level_id' => ['required', 'integer', 'exists:class_levels,id'],
             'board_id' => ['nullable', 'integer', 'exists:boards,id'],
@@ -59,7 +59,7 @@ class StoreStudentEnquiryRequest extends FormRequest
             }
 
             $requestedMode = $this->input('type') === 'home_tuition' ? 'home' : 'online';
-            if ($tutor->modes && ! in_array($requestedMode, $tutor->modes, true)) {
+            if (($tutor->modes || $this->input('type') === 'demo') && ! in_array($requestedMode, $tutor->modes ?? [], true)) {
                 $validator->errors()->add('tutor_profile_id', 'That mentor does not currently offer the selected request mode.');
                 return;
             }

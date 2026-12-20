@@ -30,7 +30,7 @@ class RequestController extends Controller
         $draft = $request->session()->get('student.pending_enquiry', []);
         $submissionToken = old('submission_token', $draft['submission_token'] ?? Str::uuid()->toString());
         $type = $request->query('type', $draft['type'] ?? 'home_tuition');
-        if (! in_array($type, ['home_tuition', 'doubt', 'general'], true)) $type = 'home_tuition';
+        if (! in_array($type, ['home_tuition', 'doubt', 'general', 'demo'], true)) $type = 'home_tuition';
         $tutor = null;
 
         if ($request->filled('tutor')) {
