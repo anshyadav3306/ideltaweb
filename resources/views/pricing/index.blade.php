@@ -13,6 +13,22 @@
             <p class="text-[#5F5B7A] max-w-xl mx-auto">See the fee clearly before sending a home tuition or doubt-solving request.</p>
         </div>
 
+        <section aria-labelledby="platform-fees-heading" class="mx-auto mb-10 max-w-4xl rounded-2xl border border-brand-200 bg-white p-5 shadow-sm sm:p-7">
+            <p class="text-xs font-bold uppercase tracking-wider text-brand-700">iDelta platform fees</p>
+            <h2 id="platform-fees-heading" class="mt-1 text-2xl font-extrabold text-ink sm:text-3xl">Zero platform fees</h2>
+            <p class="mt-2 text-sm leading-6 text-muted">Mentors set their tuition fees. iDelta currently charges no platform fee.</p>
+            <div class="mt-5 grid gap-3 sm:grid-cols-2">
+                <div class="rounded-xl bg-brand-50 p-4">
+                    <h3 class="font-bold text-ink">Direct payment</h3>
+                    <p class="mt-1 text-sm leading-6 text-muted">Students and mentors may arrange payment directly at their own risk. Agree on the fee and terms beforehand.</p>
+                </div>
+                <div class="rounded-xl border border-line p-4">
+                    <h3 class="font-bold text-ink">Payment via iDelta <span class="ml-1 text-xs font-semibold text-brand-700">Planned</span></h3>
+                    <p class="mt-1 text-sm leading-6 text-muted">Platform payment is planned and is not available yet. Check here for updates before paying.</p>
+                </div>
+            </div>
+        </section>
+
         {{-- Toggle --}}
         <div class="flex justify-center mb-12">
             <div class="flex bg-white border border-[#E6E1F2] p-1.5 rounded-2xl shadow-sm">
@@ -46,7 +62,7 @@
                 <p class="text-sm text-brand-200 mb-6">Send a doubt request. If an approved tutor accepts, they will share the session details and fee before you confirm.</p>
                     <ul class="space-y-3 mb-7 text-sm">
                 <li class="flex items-center gap-2"><svg class="w-4 h-4 text-white shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> No payment is collected on iDelta</li>
-                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-white shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> No surprise fees</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-white shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Zero platform fees</li>
                     </ul>
                     <a href="{{ route('live-doubts') }}" class="block w-full text-center bg-white text-brand-700 hover:bg-brand-50 font-bold py-3 rounded-xl transition-all">Ask a Doubt</a>
                 </div>

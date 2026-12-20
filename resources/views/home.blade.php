@@ -79,6 +79,9 @@
                 <p class="text-sm font-medium text-[#5F5B7A]">
                     Tutor onboarding is underway in Navi Mumbai
                 </p>
+                <a href="{{ route('pricing') }}" class="mt-3 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-4 py-2 text-sm font-bold text-brand-700 hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
+                    Zero platform fees <span aria-hidden="true">→</span> <span class="sr-only">View pricing details</span>
+                </a>
 
                 {{-- Compact service cards keep the hero visually balanced on phones. --}}
                 <div class="home-mobile-cards mt-7 grid grid-cols-2 gap-3 lg:hidden" aria-label="iDelta services">
