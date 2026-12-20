@@ -40,6 +40,7 @@ class ProfileController extends Controller
         return view('panels.tutor.profile', [
             'profile' => $profile,
             'subjectRows' => $subjectRows,
+            'selectedClassIds' => collect($subjectRows)->pluck('class_level_id')->filter()->map(fn ($id) => (string) $id)->unique()->values(),
             'subjects' => Subject::query()->orderBy('name')->get(['id', 'name']),
             'classLevels' => ClassLevel::query()->orderBy('sort')->get(['id', 'name', 'group']),
             'boards' => Board::query()->orderBy('name')->get(['id', 'name']),

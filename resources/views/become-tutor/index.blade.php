@@ -121,76 +121,17 @@
     <div class="max-w-2xl mx-auto px-4 sm:px-6">
         <div class="text-center mb-10">
             <h2 data-motion-reveal class="text-3xl font-extrabold text-[#1B1836]">Apply as a Tutor</h2>
-            <p class="text-[#5F5B7A] mt-2">Fill out the form and our team will follow up.</p>
+            <p class="text-[#5F5B7A] mt-2">Create an account, add your subjects and class levels, then submit your profile for review.</p>
         </div>
 
-        <form class="bg-white rounded-2xl border border-[#E6E1F2] p-8 shadow-sm space-y-5">
-            <div data-motion-reveal class="grid sm:grid-cols-2 gap-5">
-                <div>
-                    <label class="text-sm font-semibold text-[#1B1836] block mb-1.5">Full Name *</label>
-                    <input type="text" placeholder="Your full name" class="w-full px-4 py-3 rounded-xl border border-[#E6E1F2] focus:outline-none focus:border-brand-400 text-sm">
-                </div>
-                <div>
-                    <label class="text-sm font-semibold text-[#1B1836] block mb-1.5">Phone Number *</label>
-                    <input type="tel" placeholder="+91 XXXXX XXXXX" class="w-full px-4 py-3 rounded-xl border border-[#E6E1F2] focus:outline-none focus:border-brand-400 text-sm">
-                </div>
-            </div>
-            <div>
-                <label class="text-sm font-semibold text-[#1B1836] block mb-1.5">Email Address *</label>
-                <input type="email" placeholder="your@email.com" class="w-full px-4 py-3 rounded-xl border border-[#E6E1F2] focus:outline-none focus:border-brand-400 text-sm">
-            </div>
-            <div data-motion-reveal class="grid sm:grid-cols-2 gap-5">
-                <div>
-                    <label class="text-sm font-semibold text-[#1B1836] block mb-1.5">Subject(s) You Teach *</label>
-                    <select class="w-full px-4 py-3 rounded-xl border border-[#E6E1F2] focus:outline-none focus:border-brand-400 text-sm text-[#1B1836]">
-                        <option>Select Subject</option>
-                        @foreach(['Mathematics','Physics','Chemistry','Biology','English','Computer Science','Economics','Accountancy','History','Geography'] as $s)
-                        <option>{{ $s }}</option>
-                        @endforeach
-                        <option>Multiple Subjects</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="text-sm font-semibold text-[#1B1836] block mb-1.5">Classes You Can Teach *</label>
-                    <select class="w-full px-4 py-3 rounded-xl border border-[#E6E1F2] focus:outline-none focus:border-brand-400 text-sm text-[#1B1836]">
-                        <option>Select Class Range</option>
-                        <option>Class 1-5 (Primary)</option>
-                        <option>Class 6-8 (Middle)</option>
-                        <option>Class 9-10 (Secondary)</option>
-                        <option>Class 11-12 (Sr. Secondary)</option>
-                        <option>College Level</option>
-                    </select>
-                </div>
-            </div>
-            <div>
-                <label class="text-sm font-semibold text-[#1B1836] block mb-1.5">Your Area in Navi Mumbai *</label>
-                <select class="w-full px-4 py-3 rounded-xl border border-[#E6E1F2] focus:outline-none focus:border-brand-400 text-sm text-[#1B1836]">
-                    <option>Select Your Area</option>
-                    @foreach(['Kharghar','Belapur','Vashi','Nerul','Panvel','Airoli','Ghansoli','Kopar Khairane','Sanpada','Turbhe'] as $loc)
-                    <option>{{ $loc }}</option>
-                    @endforeach
-                </select>
-            </div>
-            <div>
-                <label class="text-sm font-semibold text-[#1B1836] block mb-1.5">Years of Teaching Experience *</label>
-                <select class="w-full px-4 py-3 rounded-xl border border-[#E6E1F2] focus:outline-none focus:border-brand-400 text-sm text-[#1B1836]">
-                    <option>Select Experience</option>
-                    <option>Fresher (Less than 1 year)</option>
-                    <option>1-2 years</option>
-                    <option>3-5 years</option>
-                    <option>5-10 years</option>
-                    <option>10+ years</option>
-                </select>
-            </div>
-            <div>
-                <label class="text-sm font-semibold text-[#1B1836] block mb-1.5">About Yourself</label>
-                <textarea rows="3" placeholder="Tell us about your teaching style, qualifications, and what makes you a great tutor..." class="w-full px-4 py-3 rounded-xl border border-[#E6E1F2] focus:outline-none focus:border-brand-400 text-sm resize-none"></textarea>
-            </div>
-            <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-4 rounded-xl transition-colors text-base">
-                Submit Application →
-            </button>
-            <p class="text-xs text-[#5F5B7A] text-center">By submitting, you agree to our Terms of Service and Privacy Policy.</p>
-        </form>
+        <div class="rounded-2xl border border-[#E6E1F2] bg-white p-6 shadow-sm sm:p-8">
+            <h3 class="text-xl font-extrabold text-[#1B1836]">Start your mentor application</h3>
+            <p class="mt-2 text-sm leading-6 text-[#5F5B7A]">Create your mentor account, then add the subjects and select every class level you can teach in your profile. Your application is sent to our team after you complete the profile and required documents.</p>
+            <a href="{{ auth()->user()?->role?->value === 'tutor' ? route('tutor.profile') : route('register.mentor') }}" class="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-600 px-5 font-bold text-white hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
+                {{ auth()->user()?->role?->value === 'tutor' ? 'Complete your mentor profile' : 'Create mentor account' }}
+            </a>
+            <p class="mt-3 text-center text-sm text-[#5F5B7A]">Already have an account? <a href="{{ route('login') }}" class="font-semibold text-brand-700 underline">Log in</a></p>
+        </div>
     </div>
 </section>
 

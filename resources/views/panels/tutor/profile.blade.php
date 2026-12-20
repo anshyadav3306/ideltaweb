@@ -56,12 +56,43 @@
         <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">
             <h3 class="text-lg font-bold text-ink">Subjects and classes</h3>
             <p class="mt-1 text-sm text-muted">Choose the class, board, stream where applicable, and subject you teach.</p>
-            <div x-data="{ ...subjectCatalogue(@js($subjectOptions), @js($classLevels->where('group', 'school')->pluck('id')->values())), rows: @js($subjectRows) }" class="mt-4 space-y-3">
+            <div x-data="{
+                    ...subjectCatalogue(@js($subjectOptions), @js($classLevels->where('group', 'school')->pluck('id')->values())),
+                    rows: @js($subjectRows),
+                    selectedClasses: @js($selectedClassIds),
+                    syncClasses() {
+                        const selected = new Set(this.selectedClasses.map(String));
+                        this.rows = this.rows.filter((row) => !row.class_level_id || selected.has(String(row.class_level_id)));
+                        this.selectedClasses.forEach((id) => {
+                            if (!this.rows.some((row) => String(row.class_level_id) === String(id))) {
+                                this.rows.push({ subject_id: '', class_level_id: String(id), board_id: '', stream_id: '', key: Date.now() + Number(id) });
+                            }
+                        });
+                    },
+                    refreshClasses() {
+                        this.selectedClasses = [...new Set(this.rows.map((row) => String(row.class_level_id || '')).filter(Boolean))];
+                    }
+                }" class="mt-4 space-y-3">
+                <details class="group relative mb-4">
+                    <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-xl border border-line bg-white px-3 text-sm font-semibold text-ink focus-visible:outline-brand-600">
+                        <span x-text="selectedClasses.length ? selectedClasses.length + ' class level(s) selected' : 'Select class levels you can teach'"></span>
+                        <svg class="h-4 w-4 text-brand-700 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 7.22a.75.75 0 011.06 0L10 10.94l3.72-3.72a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.22 8.28a.75.75 0 010-1.06z" clip-rule="evenodd"/></svg>
+                    </summary>
+                    <div class="absolute left-0 right-0 z-20 mt-2 max-h-64 overflow-y-auto rounded-xl border border-line bg-white p-2 shadow-xl">
+                        @foreach($classLevels as $level)
+                            <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 text-sm text-ink hover:bg-brand-50">
+                                <input type="checkbox" value="{{ $level->id }}" x-model="selectedClasses" @change="syncClasses()" class="h-4 w-4 rounded border-line text-brand-600 focus:ring-brand-600">
+                                {{ $level->name }}
+                            </label>
+                        @endforeach
+                    </div>
+                </details>
+                <p class="text-xs text-muted">Choose one or more classes. Add the subjects, board and stream you teach for each selected class below.</p>
                 <template x-for="(row, index) in rows" :key="row.key || index">
                     <div class="grid gap-3 rounded-xl border border-line p-3 sm:grid-cols-2 lg:grid-cols-3 sm:items-end">
                         <div>
                             <label :for="'class-' + index" class="mb-1.5 block text-xs font-semibold text-muted">Class level</label>
-                            <select :id="'class-' + index" :name="'subjects[' + index + '][class_level_id]'" x-model="row.class_level_id" @change="row.board_id = ''; row.stream_id = ''; row.subject_id = ''" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">
+                            <select :id="'class-' + index" :name="'subjects[' + index + '][class_level_id]'" x-model="row.class_level_id" @change="row.board_id = ''; row.stream_id = ''; row.subject_id = ''; refreshClasses()" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">
                                 <option value="">Select class</option>
                                 @foreach($classLevels as $level)<option value="{{ $level->id }}">{{ $level->name }}</option>@endforeach
                             </select>
@@ -87,10 +118,10 @@
                                 @foreach($subjects as $subject)<option value="{{ $subject->id }}" :disabled="!subjectAllowed({{ $subject->id }}, row.class_level_id, row.board_id, row.stream_id)">{{ $subject->name }}</option>@endforeach
                             </select>
                         </div>
-                        <button type="button" @click="rows.splice(index, 1)" :disabled="rows.length === 1" class="min-h-11 rounded-xl px-3 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40">Remove</button>
+                        <button type="button" @click="rows.splice(index, 1); refreshClasses()" :disabled="rows.length === 1" class="min-h-11 rounded-xl px-3 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40">Remove</button>
                     </div>
                 </template>
-                <button type="button" @click="rows.push({ subject_id: '', class_level_id: '', board_id: '', stream_id: '', key: Date.now() })" :disabled="rows.length >= 20" class="min-h-11 rounded-xl border border-brand-600 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50">Add a subject</button>
+                <button type="button" @click="rows.push({ subject_id: '', class_level_id: selectedClasses[0] || '', board_id: '', stream_id: '', key: Date.now() })" :disabled="rows.length >= 20" class="min-h-11 rounded-xl border border-brand-600 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50">Add a subject</button>
             </div>
         </section>
 

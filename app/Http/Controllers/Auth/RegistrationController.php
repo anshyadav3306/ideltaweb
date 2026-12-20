@@ -71,6 +71,6 @@ class RegistrationController extends Controller
         Auth::login($user);
         $user->sendEmailVerificationNotification();
 
-        return redirect()->route('verification.notice')->with('status', 'Check your email for a verification link.');
+        return redirect()->route('verification.notice')->with('status', 'Mentor account created. Check your email for a verification link.');
     }
 }
