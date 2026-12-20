@@ -2,12 +2,14 @@ import Alpine from 'alpinejs';
 import { subjectCatalogue } from './subject-catalogue.js';
 import { subjectSearch } from './subject-search.js';
 import { supportWidget } from './support-widget.js';
+import { initActionFeedback } from './action-feedback.js';
 
 window.subjectCatalogue = subjectCatalogue;
 window.subjectSearch = subjectSearch;
 window.Alpine = Alpine;
 Alpine.data('supportWidget', supportWidget);
 Alpine.start();
+initActionFeedback();
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let motionObserver;

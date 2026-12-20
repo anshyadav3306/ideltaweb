@@ -7,4 +7,5 @@
 </head><body class="min-h-screen bg-[#FAF8FF] font-sans text-ink antialiased">
     <header class="border-b border-line bg-white"><div class="mx-auto flex min-h-16 max-w-6xl items-center justify-between px-4 sm:px-6"><a href="{{ route('home') }}" class="text-xl font-extrabold text-[#2A0F63]">iDelta</a><a href="{{ route('home') }}" class="text-sm font-semibold text-brand-700 hover:underline">Back to iDelta</a></div></header>
     <main class="mx-auto flex min-h-[calc(100vh-4rem)] max-w-6xl items-start justify-center px-4 py-8 sm:items-center sm:px-6 sm:py-12">{{ $slot }}</main>
+<x-toast />
 </body></html>

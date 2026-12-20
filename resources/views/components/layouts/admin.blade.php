@@ -112,9 +112,6 @@
                         </div>
                     </section>
                 @endif
-                @if(session('status'))
-                    <p role="status" class="mb-5 rounded-xl bg-brand-100 p-4 text-sm font-semibold text-brand-800">{{ session('status') }}</p>
-                @endif
                 @if($errors->any())
                     <div role="alert" class="mb-5 rounded-xl border border-brand-200 bg-white p-4 text-sm text-ink">
                         <ul class="list-disc space-y-1 pl-5">

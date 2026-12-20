@@ -1,9 +1,4 @@
 <x-layouts.tutor title="Mentor dashboard">
-    @if(session('status'))
-        <p role="status" class="mb-4 rounded-xl bg-brand-100 p-3 text-sm font-semibold text-brand-800">
-            {{ session('status') }}
-        </p>
-    @endif
     <section class="rounded-2xl bg-[#2A0F63] p-5 text-white sm:p-7">
         <p class="text-sm font-semibold text-[#EDE5FF]">Mentor workspace</p>
         <h2 class="mt-2 break-words text-2xl font-extrabold sm:text-3xl">Welcome, {{ auth()->user()->name }}</h2>

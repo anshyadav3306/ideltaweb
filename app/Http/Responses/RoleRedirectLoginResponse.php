@@ -25,6 +25,6 @@ class RoleRedirectLoginResponse implements LoginResponse
 
         return $request->expectsJson()
             ? response()->json(['redirect' => $destination])
-            : redirect()->intended($destination);
+            : redirect()->intended($destination)->with('status', 'Signed in successfully.');
     }
 }

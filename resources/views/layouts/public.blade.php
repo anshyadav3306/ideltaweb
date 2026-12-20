@@ -282,6 +282,7 @@
 </footer>
 
 <x-support-widget />
+<x-toast />
 
 @stack('scripts')
 </body>

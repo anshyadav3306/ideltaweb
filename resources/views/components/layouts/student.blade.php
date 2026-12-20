@@ -18,9 +18,6 @@
         <p class="mt-auto px-3 text-xs text-muted">iDelta · Navi Mumbai</p>
     </aside>
     <div class="min-w-0"><x-panels.topbar :title="$title" /><main class="mx-auto min-h-[calc(100vh-4rem)] w-full max-w-screen-2xl px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:pb-8">
-        @if(session('status'))
-            <p role="status" aria-live="polite" class="mb-5 rounded-xl bg-brand-100 p-4 text-sm font-semibold text-brand-800">{{ session('status') }}</p>
-        @endif
         {{ $slot }}
     </main></div>
 </div>
