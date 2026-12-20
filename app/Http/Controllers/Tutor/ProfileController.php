@@ -14,6 +14,7 @@ use App\Support\TeachingLanguages;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -67,12 +68,18 @@ class ProfileController extends Controller
         abort_unless($profile, 404);
         $data = $request->validated();
         $wasApproved = $profile->verification_status === 'approved';
+        $user = $request->user();
+        $oldAvatar = $user->avatar_path;
+        $avatarPath = $request->file('avatar')?->store('avatars/'.$user->id, 'public');
 
-        DB::transaction(function () use ($profile, $data): void {
+        try {
+            DB::transaction(function () use ($profile, $data, $user, $avatarPath): void {
             $lockedProfile = $profile->newQuery()->whereKey($profile->id)->lockForUpdate()->firstOrFail();
             if ($lockedProfile->verification_status === 'pending') {
                 throw ValidationException::withMessages(['profile' => 'Your application is under review. You can edit it after the review is complete.']);
             }
+
+            if ($avatarPath) $user->forceFill(['avatar_path' => $avatarPath])->save();
 
             $lockedProfile->fill([
                 'headline' => $data['headline'] ?? null,
@@ -134,7 +141,13 @@ class ProfileController extends Controller
                     'mode' => 'any',
                 ])->values()->all();
             if ($availabilityRows) DB::table('tutor_availability')->insert($availabilityRows);
-        });
+            });
+        } catch (\Throwable $exception) {
+            if ($avatarPath) Storage::disk('public')->delete($avatarPath);
+            throw $exception;
+        }
+
+        if ($avatarPath && $oldAvatar) Storage::disk('public')->delete($oldAvatar);
 
         return back()->with('status', $wasApproved
             ? 'Profile changes saved. Your profile is hidden from new students until you submit it and it is approved again.'
