@@ -281,6 +281,8 @@
     </div>
 </footer>
 
+<x-support-widget />
+
 @stack('scripts')
 </body>
 </html>

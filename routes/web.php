@@ -21,6 +21,7 @@ Route::view('/become-a-tutor', 'become-tutor.index')->name('become-tutor');
 Route::view('/about', 'about.index')->name('about');
 Route::view('/contact', 'contact.index')->name('contact');
 Route::post('/contact', [ContactMessageController::class, 'store'])->name('contact.store');
+Route::post('/support/callback', [\App\Http\Controllers\CallbackRequestController::class, 'store'])->name('support.callback');
 Route::view('/blog', 'blog.index')->name('blog');
 Route::get('/request', [RequestController::class, 'create'])->name('request.create');
 Route::post('/request', [RequestController::class, 'store'])->middleware('throttle:student-requests')->name('request.store');

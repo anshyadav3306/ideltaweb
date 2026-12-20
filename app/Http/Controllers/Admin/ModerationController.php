@@ -105,7 +105,8 @@ class ModerationController extends Controller
         if (! empty($filters['q'])) {
             $search = $filters['q'];
             $query->where(fn ($items) => $items->where('name', 'like', "%{$search}%")
-                ->orWhere('email', 'like', "%{$search}%"));
+                ->orWhere('email', 'like', "%{$search}%")
+                ->orWhere('phone', 'like', "%{$search}%"));
         }
 
         return AdminDirectory::page(
@@ -113,7 +114,7 @@ class ModerationController extends Controller
             $query->paginate(15),
             fn ($message) => [
                 'title' => $message->name,
-                'subtitle' => $message->email.' · '.$message->created_at?->format('j M Y'),
+                'subtitle' => ($message->email ?: $message->phone).' · '.$message->created_at?->format('j M Y'),
                 'status' => $message->status,
                 'url' => route('admin.messages.show', $message),
             ],
