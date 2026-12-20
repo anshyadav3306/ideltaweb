@@ -11,11 +11,26 @@
 
 <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
     <form method="GET" action="{{ route('subjects') }}" class="mb-8 grid gap-3 rounded-2xl border border-line bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="sm:col-span-2 lg:col-span-4">
+        <div class="relative sm:col-span-2 lg:col-span-4"
+             x-data="subjectSearch(@js(route('subjects.suggestions')), @js($filters['q'] ?? ''))"
+             @click.outside="open = false" @focusout="if (!$el.contains($event.relatedTarget)) open = false">
             <label for="subject-search" class="mb-1 block text-sm font-semibold text-ink">Search subjects</label>
             <input id="subject-search" name="q" type="search" maxlength="100" value="{{ $filters['q'] ?? '' }}"
+                   x-model="query" @input.debounce.200ms="suggest()" @focus="suggest()"
+                   role="combobox" aria-autocomplete="list" aria-controls="subject-suggestions"
+                   :aria-expanded="open" :aria-activedescendant="open && active >= 0 ? 'subject-option-' + active : null"
+                   @keydown.arrow-down.prevent="move(1)" @keydown.arrow-up.prevent="move(-1)"
+                   @keydown.escape="open = false" @keydown.enter="enter($event)"
                    placeholder="Search by subject name"
                    class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100">
+            <ul id="subject-suggestions" role="listbox" x-cloak x-show="open"
+                class="absolute z-10 mt-1 w-full rounded-xl border border-line bg-white p-1 shadow-lg">
+                <template x-for="(name, index) in suggestions" :key="name">
+                    <li role="option" :id="'subject-option-' + index" :aria-selected="active === index"
+                        @mousedown.prevent @click="choose(name)" :class="active === index ? 'bg-brand-50' : ''"
+                        class="cursor-pointer rounded-lg px-3 py-2 text-sm text-ink hover:bg-brand-50" x-text="name"></li>
+                </template>
+            </ul>
         </div>
         @foreach(['board' => ['Board', $boards], 'class' => ['Class', $classes], 'stream' => ['Stream', $streams]] as $key => [$label, $items])
             <div>

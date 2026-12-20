@@ -13,6 +13,7 @@ Route::get('/find-tutors', [TutorDirectoryController::class, 'index']);
 Route::get('/mentors/{slug}', [TutorDirectoryController::class, 'show'])->name('mentors.show');
 Route::view('/live-doubts', 'live-doubts.index')->name('live-doubts');
 Route::get('/subjects', [\App\Http\Controllers\SubjectCatalogueController::class, 'index'])->name('subjects');
+Route::get('/subjects/suggestions', [\App\Http\Controllers\SubjectCatalogueController::class, 'suggestions'])->name('subjects.suggestions');
 Route::view('/home-tuition', 'home-tuition.index')->name('home-tuition');
 Route::view('/pricing', 'pricing.index')->name('pricing');
 Route::view('/become-a-tutor', 'become-tutor.index')->name('become-tutor');

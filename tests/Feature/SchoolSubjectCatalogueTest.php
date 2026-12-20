@@ -98,4 +98,19 @@ class SchoolSubjectCatalogueTest extends TestCase
         $response->assertViewHas('subjects', fn ($subjects) =>
             $subjects->total() === 1 && $subjects->first()->subject_name === 'Physics');
     }
+
+    public function test_search_and_suggestions_match_words_without_punctuation_or_order(): void
+    {
+        $this->get(route('subjects', ['q' => 'design and art']))
+            ->assertOk()->assertSee('Art & Design');
+
+        $this->getJson(route('subjects.suggestions', ['q' => 'art design']))
+            ->assertOk()->assertJsonFragment(['Art & Design']);
+
+        $this->getJson(route('subjects.suggestions', ['q' => 'maths']))
+            ->assertOk()->assertJsonFragment(['Mathematics']);
+
+        $this->getJson(route('subjects.suggestions', ['q' => 'cs']))
+            ->assertOk()->assertJsonFragment(['Computer Science']);
+    }
 }

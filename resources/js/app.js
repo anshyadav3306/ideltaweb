@@ -1,7 +1,9 @@
 import Alpine from 'alpinejs';
 import { subjectCatalogue } from './subject-catalogue.js';
+import { subjectSearch } from './subject-search.js';
 
 window.subjectCatalogue = subjectCatalogue;
+window.subjectSearch = subjectSearch;
 window.Alpine = Alpine;
 Alpine.start();
 
