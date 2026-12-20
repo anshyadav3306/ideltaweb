@@ -39,6 +39,10 @@ class MentorDemoBookingTest extends TestCase
         $url = route('mentors.book-demo', $mentor->slug);
         $this->get(route('tutors', ['language' => 'english', 'max_rate' => 10]))
             ->assertOk()->assertSee('Book Demo')->assertSee('₹10');
+        $this->get(route('tutors', ['natural' => 'Mathematics mentor speaking English']))
+            ->assertOk()->assertViewHas('tutors', fn ($items) => $items->total() === 1);
+        $this->get(route('tutors', ['language' => 'marathi']))
+            ->assertOk()->assertViewHas('tutors', fn ($items) => $items->total() === 0);
         $this->get($url)->assertRedirect(route('login'));
 
         $student = User::factory()->create(['role' => UserRole::Student, 'status' => 'active', 'email_verified_at' => now()]);
@@ -72,11 +76,11 @@ class MentorDemoBookingTest extends TestCase
 
         $this->actingAs($user)->put(route('tutor.profile.update'), [
             'experience_years' => 0, 'modes' => ['online'],
-            'fee_per_minute' => '12.50', 'languages' => 'English, Hindi',
+            'fee_per_minute' => '12.50', 'languages' => ['', 'english', 'hindi', 'marathi'],
         ])->assertSessionHasNoErrors();
 
         $this->assertSame('12.50', $mentor->fresh()->fee_per_minute);
-        $this->assertSame(['english', 'hindi'], $mentor->fresh()->languages);
+        $this->assertSame(['english', 'hindi', 'marathi'], $mentor->fresh()->languages);
         $this->assertDatabaseHas('tutor_rates', ['tutor_profile_id' => $mentor->id, 'duration_minutes' => 15, 'fee_inr' => 188]);
         $this->assertDatabaseHas('tutor_rates', ['tutor_profile_id' => $mentor->id, 'duration_minutes' => 30, 'fee_inr' => 375]);
         $this->assertDatabaseHas('tutor_rates', ['tutor_profile_id' => $mentor->id, 'duration_minutes' => 60, 'fee_inr' => 750]);

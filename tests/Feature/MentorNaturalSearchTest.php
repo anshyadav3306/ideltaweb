@@ -25,7 +25,7 @@ class MentorNaturalSearchTest extends TestCase
             ->assertViewHas('subjects', fn ($items) => $items->contains('name', 'Mathematics'))
             ->assertViewHas('boards', fn ($items) => $items->contains('name', 'CBSE'))
             ->assertViewHas('classes', fn ($items) => $items->contains('name', 'Class 10'))
-            ->assertSee('No languages listed yet');
+            ->assertViewHas('languages', fn ($items) => $items->contains('hindi') && $items->contains('english') && $items->contains('marathi'));
     }
 
     public function test_natural_search_matches_subject_board_class_and_session_budget(): void

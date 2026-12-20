@@ -73,6 +73,13 @@ class MentorSearchInterpreter
             break;
         }
 
+        foreach (TeachingLanguages::OPTIONS as $language => $label) {
+            if (! preg_match('/\b(?:speaks?|speaking|in|language)\s+'.preg_quote($language, '/').'\b/iu', $text)) continue;
+            $filters['language'] = $language;
+            $details[] = $label;
+            break;
+        }
+
         $home = preg_match('/\b(?:home tuition|home tutor|at home|home visit)\b/iu', $text);
         $online = preg_match('/\bonline\b/iu', $text);
         if ($home || $online) {

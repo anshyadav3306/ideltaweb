@@ -9,6 +9,7 @@ use App\Models\Locality;
 use App\Models\Subject;
 use App\Models\TutorProfile;
 use App\Support\MentorSearchInterpreter;
+use App\Support\TeachingLanguages;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -153,9 +154,10 @@ class TutorDirectoryController extends Controller
         $localities = Locality::query()->where('active', true)->orderBy('name')->get(['id', 'name']);
         $boards = Board::query()->orderBy('name')->get(['id', 'name']);
         $streams = Stream::query()->orderBy('name')->get(['id', 'name']);
-        $languages = (clone $base)->whereNotNull('languages')->pluck('languages')
+        $listedLanguages = (clone $base)->whereNotNull('languages')->pluck('languages')
             ->flatMap(fn ($value) => is_array($value) ? $value : (json_decode($value, true) ?? []))
-            ->filter()->unique()->sort()->values();
+            ->filter()->unique()->values()->all();
+        $languages = collect(array_keys(TeachingLanguages::withExisting($listedLanguages)));
         $savedTutorIds = $request->user()?->savedTutors()->pluck('tutor_profiles.id')->all() ?? [];
 
         return view('tutors.index', compact('tutors', 'subjects', 'classes', 'boards', 'streams', 'localities', 'languages', 'filters', 'savedTutorIds', 'interpretation', 'budget'));

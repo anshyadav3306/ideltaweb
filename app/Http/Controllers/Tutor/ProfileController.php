@@ -10,6 +10,7 @@ use App\Models\Locality;
 use App\Models\Subject;
 use App\Models\Stream;
 use App\Support\SchoolSubjectCatalogue;
+use App\Support\TeachingLanguages;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -47,6 +48,8 @@ class ProfileController extends Controller
             'localities' => Locality::query()->where('active', true)->orderBy('name')->get(['id', 'name']),
             'selectedLocalities' => old('locality_ids', $profile->localities->modelKeys()),
             'modes' => old('modes', $profile->modes ?? []),
+            'languageOptions' => TeachingLanguages::withExisting($profile->languages ?? []),
+            'selectedLanguages' => old('languages', $profile->languages ?? []),
             'availability' => old('availability', collect(range(1, 7))->mapWithKeys(fn ($day) => [
                 $day => [
                     'enabled' => isset($storedAvailability[$day]),
@@ -80,7 +83,7 @@ class ProfileController extends Controller
                     : (array_key_exists('fee_per_minute', $data) ? $data['fee_per_minute']
                         : (array_key_exists('rates', $data) ? null : $lockedProfile->fee_per_minute)),
                 'languages' => array_key_exists('languages', $data)
-                    ? collect(explode(',', $data['languages'] ?? ''))->map(fn ($language) => mb_strtolower(trim($language)))->filter()->unique()->values()->all()
+                    ? collect($data['languages'] ?? [])->filter()->map(fn ($language) => mb_strtolower(trim($language)))->filter()->unique()->values()->all()
                     : $lockedProfile->languages,
                 'modes' => array_values(array_unique($data['modes'])),
                 'verification_status' => 'draft',

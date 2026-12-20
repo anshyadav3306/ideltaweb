@@ -122,11 +122,21 @@
             @if($profile->fee_per_minute === null && $profile->rates->isNotEmpty())
                 <p class="mt-2 text-xs text-muted">Your existing session fees remain until you enter a minute fee.</p>
             @endif
-            <div class="mt-4">
-                <label for="languages" class="mb-1.5 block text-sm font-semibold text-ink">Teaching languages</label>
-                <input id="languages" name="languages" value="{{ old('languages', implode(', ', $profile->languages ?? [])) }}" maxlength="200" placeholder="Separate languages with commas" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm">
-                @error('languages')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
-            </div>
+                <fieldset class="mt-4">
+                    <legend class="mb-1.5 text-sm font-semibold text-ink">Teaching languages</legend>
+                    <p class="mb-2 text-xs text-muted">Select the languages you teach in.</p>
+                    <input type="hidden" name="languages[]" value="">
+                    <div class="flex flex-wrap gap-3">
+                        @foreach($languageOptions as $value => $label)
+                            <label class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-3 text-sm text-ink">
+                                <input type="checkbox" name="languages[]" value="{{ $value }}" @checked(in_array($value, array_map('strtolower', (array) $selectedLanguages), true)) class="accent-brand-600">
+                                {{ $label }}
+                            </label>
+                        @endforeach
+                    </div>
+                    @error('languages')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                    @error('languages.*')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                </fieldset>
         </section>
 
         <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">

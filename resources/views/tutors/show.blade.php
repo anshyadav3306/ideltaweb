@@ -37,6 +37,7 @@
             <aside class="h-fit rounded-2xl border border-[#E6E1F2] p-5">
                 <h2 class="text-lg font-bold text-[#1B1836]">Teaching details</h2>
                 @if($tutor->qualification)<p class="mt-4 text-sm text-[#5F5B7A]"><span class="font-semibold text-[#1B1836]">Qualification</span><br>{{ $tutor->qualification }}</p>@endif
+                <p class="mt-4 text-sm text-[#5F5B7A]"><span class="font-semibold text-[#1B1836]">Teaching languages</span><br>{{ $tutor->languages ? collect($tutor->languages)->map(fn ($language) => str($language)->title())->join(', ') : 'Not listed' }}</p>
                 <p class="mt-4 text-sm text-[#5F5B7A]"><span class="font-semibold text-[#1B1836]">Areas</span><br>{{ $tutor->localities->isNotEmpty() ? $tutor->localities->pluck('name')->join(', ') : 'Area details not listed' }}</p>
                 <p class="mt-4 text-sm text-[#5F5B7A]"><span class="font-semibold text-[#1B1836]">Modes</span><br>{{ $tutor->modes ? collect($tutor->modes)->map(fn ($mode) => $mode === 'home' ? 'Home tuition' : 'Online')->join(', ') : 'Not listed' }}</p>
                 <div class="mt-4 border-t border-[#E6E1F2] pt-4"><h3 class="text-sm font-semibold text-[#1B1836]">Fees</h3>

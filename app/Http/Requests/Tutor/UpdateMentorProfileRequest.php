@@ -13,6 +13,13 @@ class UpdateMentorProfileRequest extends FormRequest
         return $this->user()?->role?->value === 'tutor';
     }
 
+    protected function prepareForValidation(): void
+    {
+        if (is_string($this->input('languages'))) {
+            $this->merge(['languages' => array_map('trim', explode(',', $this->input('languages')))]);
+        }
+    }
+
     public function rules(): array
     {
         return [
@@ -24,7 +31,8 @@ class UpdateMentorProfileRequest extends FormRequest
             'modes.*' => ['required', 'in:home,online'],
             'fee_home_monthly' => ['nullable', 'integer', 'between:0,1000000'],
             'fee_per_minute' => ['nullable', 'numeric', 'decimal:0,2', 'between:1,16000'],
-            'languages' => ['nullable', 'string', 'max:200', 'regex:/^[\p{L}\p{M}\s,]+$/u'],
+            'languages' => ['nullable', 'array', 'max:20'],
+            'languages.*' => ['nullable', 'string', 'max:50', 'regex:/^[\p{L}\p{M}\s]+$/u'],
             'rates' => ['nullable', 'array:15,30,60'],
             'rates.15' => ['nullable', 'integer', 'between:0,1000000'],
             'rates.30' => ['nullable', 'integer', 'between:0,1000000'],
