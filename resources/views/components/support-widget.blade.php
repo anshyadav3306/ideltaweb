@@ -12,10 +12,11 @@
 @endphp
 
 <div x-data="supportWidget(@js($guideTopics), @js($initialPanel))" @keydown.escape="panel = ''"
-     class="fixed bottom-4 right-4 z-40 flex max-w-[calc(100vw-2rem)] flex-col items-end gap-2 sm:bottom-6 sm:right-6">
+     class="fixed right-4 z-40 flex flex-col items-end gap-2 sm:right-6"
+     style="bottom: calc(1rem + env(safe-area-inset-bottom, 0px))">
     <section x-show="panel === 'support'" x-cloak x-transition.opacity id="support-panel" aria-label="Contact support"
-             class="w-80 max-w-full overflow-y-auto rounded-2xl border border-line bg-white p-5 shadow-xl"
-             style="max-height: calc(100dvh - 8rem)">
+             class="absolute bottom-full right-0 mb-3 w-[min(20rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-line bg-white p-5 shadow-xl"
+             style="max-height: calc(100dvh - 14rem - env(safe-area-inset-bottom, 0px))">
         <div class="flex items-center justify-between gap-3">
             <h2 class="text-lg font-extrabold text-ink">Need help?</h2>
             <button type="button" @click="panel = ''" aria-label="Close support" class="rounded-lg px-2 py-1 text-lg text-muted">×</button>
@@ -46,23 +47,28 @@
         </form>
     </section>
 
-    <section x-show="panel === 'guide'" x-cloak x-transition.opacity id="guide-panel" aria-label="iDelta Guide"
-             class="flex w-96 max-w-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-xl"
-             style="max-height: calc(100dvh - 8rem)">
-        <header class="flex items-center justify-between border-b border-line bg-brand-50 p-4">
-            <div>
-                <h2 class="font-extrabold text-brand-700">iDelta Guide</h2>
-                <p class="text-xs text-muted">Quick answers about iDelta</p>
+    <section x-show="panel === 'guide'" x-cloak x-transition.opacity id="guide-panel" aria-label="Delta Dost"
+             class="absolute bottom-full right-0 mb-3 flex w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-xl"
+             style="height: min(26rem, calc(100dvh - 14rem - env(safe-area-inset-bottom, 0px)))">
+        <header class="flex shrink-0 items-center justify-between border-b border-line bg-brand-50 p-4">
+            <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-100"><x-delta-dost-icon class="h-8 w-8" /></span>
+                <div>
+                    <h2 class="font-extrabold text-brand-700">Delta Dost</h2>
+                    <p class="text-xs text-muted">Quick answers about iDelta</p>
+                </div>
             </div>
-            <button type="button" @click="panel = ''" aria-label="Close iDelta Guide" class="rounded-lg px-2 py-1 text-lg text-muted">×</button>
+            <button type="button" @click="panel = ''" aria-label="Close Delta Dost" class="rounded-lg px-2 py-1 text-lg text-muted">×</button>
         </header>
-        <div x-ref="conversation" class="min-h-0 overflow-y-auto p-4" aria-live="polite">
-            <p class="font-bold text-ink">Hi, I’m iDelta Guide.</p>
-            <p class="mt-1 text-sm text-muted">Choose a question or type your own.</p>
+        <div x-ref="conversation" class="min-h-0 flex-1 overflow-y-auto p-4" aria-live="polite">
+            <div x-show="messages.length === 0">
+                <p class="font-bold text-ink">Hi, I’m Delta Dost!</p>
+                <p class="mt-1 text-sm text-muted">Choose a question or type your own.</p>
             <div class="mt-3 flex flex-wrap gap-2">
                 <template x-for="suggestion in ['How do I find a mentor?', 'What subjects are available?', 'How much does it cost?', 'How do I book a demo?', 'How do I become a mentor?', 'How do I contact support?']" :key="suggestion">
                     <button type="button" @click="ask(suggestion)" class="rounded-full border border-line px-3 py-2 text-left text-xs font-semibold text-brand-700 hover:bg-brand-50" x-text="suggestion"></button>
                 </template>
+            </div>
             </div>
             <template x-for="(message, index) in messages" :key="index">
                 <div class="mt-4 space-y-2 text-sm">
@@ -74,9 +80,9 @@
                 </div>
             </template>
         </div>
-        <form @submit.prevent="ask(question)" class="flex gap-2 border-t border-line p-3">
-            <label for="guide-question" class="sr-only">Ask iDelta Guide</label>
-            <input id="guide-question" x-model="question" maxlength="300" placeholder="Ask iDelta Guide…" class="min-h-11 min-w-0 flex-1 rounded-xl border border-line px-3 text-sm">
+        <form @submit.prevent="ask(question)" class="flex shrink-0 gap-2 border-t border-line bg-white p-3">
+            <label for="guide-question" class="sr-only">Ask Delta Dost</label>
+            <input id="guide-question" x-model="question" maxlength="300" placeholder="Ask Delta Dost…" class="min-h-11 min-w-0 flex-1 rounded-xl border border-line px-3 text-sm">
             <button type="submit" class="rounded-xl bg-brand-600 px-4 text-sm font-bold text-white hover:bg-brand-700">Send</button>
         </form>
     </section>
@@ -88,7 +94,7 @@
     </button>
     <button type="button" @click="toggle('guide')" :aria-expanded="panel === 'guide'" aria-controls="guide-panel"
             class="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-600 px-4 text-sm font-bold text-white shadow-lg hover:bg-brand-700">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 17H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v9a2 2 0 01-2 2h-6l-4 4z"/></svg>
-        iDelta Guide
+        <span class="flex h-7 w-7 items-center justify-center rounded-full bg-brand-100"><x-delta-dost-icon class="h-6 w-6" /></span>
+        Delta Dost
     </button>
 </div>

@@ -13,7 +13,7 @@ class SupportWidgetTest extends TestCase
     {
         $this->get(route('home'))->assertOk()
             ->assertSee('Having trouble?')
-            ->assertSee('iDelta Guide')
+            ->assertSee('Delta Dost')
             ->assertSee(route('support.callback'));
     }
 
