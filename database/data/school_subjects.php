@@ -4,7 +4,7 @@
 // that every school offers every subject. A null stream applies across streams.
 $subjects = fn (string $names) => explode('|', $names);
 
-return [
+$catalogue = [
     'CBSE' => [
         [1, 2, null, $subjects('English|Hindi|Regional Language|Mathematics|Art Education|Health & Physical Education|General Knowledge|Value Education')],
         [3, 5, null, $subjects('English|Hindi|Second Language|Mathematics|Environmental Studies (EVS)|Art Education|Physical Education|Computer Science|General Knowledge')],
@@ -47,3 +47,14 @@ return [
         [11, 12, null, $subjects('Mathematics|Further Mathematics|Physics|Chemistry|Biology|Computer Science|Information Technology|Economics|Business|Accounting|Psychology|Sociology|Law|Geography|History|English Literature|Art & Design|Media Studies|Marine Science|Environmental Management|Thinking Skills|Global Perspectives & Research|Languages|Design & Technology|Travel & Tourism')],
     ],
 ];
+
+// Shared optional subject choices used by mentor profiles and student requests.
+// These catalogue options do not imply that every school offers each subject.
+foreach ($catalogue as $board => &$bands) {
+    $bands[] = [1, 12, null, $subjects('Hindi|Marathi')];
+    $bands[] = [6, 10, null, $subjects('Sanskrit|French|Financial Literacy|SST')];
+    $bands[] = [11, 12, null, $subjects('Sanskrit|French|Financial Literacy')];
+}
+unset($bands);
+
+return $catalogue;
