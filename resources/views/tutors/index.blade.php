@@ -23,7 +23,7 @@
 </section>
 
 <section class="mx-auto max-w-5xl px-4 py-8 sm:px-6" aria-labelledby="directory-heading">
-    <form method="GET" action="{{ route('tutors') }}" class="mb-6 rounded-2xl border border-line bg-white p-4 shadow-sm">
+    <form method="GET" action="{{ route('tutors') }}" x-data="{}" @change="if ($event.target.tagName === 'SELECT') $event.target.form.requestSubmit()" class="mb-6 rounded-2xl border border-line bg-white p-4 shadow-sm">
         <h2 class="mb-3 text-sm font-bold text-ink">Filter mentors</h2>
         <div class="flex flex-wrap gap-2">
             @foreach([
@@ -43,7 +43,7 @@
             @endforeach
             <label class="sr-only" for="filter-language">Language</label>
             <select id="filter-language" name="language" class="min-h-10 rounded-full border border-line bg-white px-3 text-sm font-semibold text-ink">
-                <option value="">Language</option>
+                <option value="">{{ $languages->isEmpty() ? 'No languages listed yet' : 'Language' }}</option>
                 @foreach($languages as $language)<option value="{{ $language }}" @selected(($filters['language'] ?? '') === $language)>{{ str($language)->title() }}</option>@endforeach
             </select>
             <label class="sr-only" for="filter-mode">Teaching mode</label>

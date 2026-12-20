@@ -19,6 +19,15 @@ class MentorNaturalSearchTest extends TestCase
         $this->get(route('tutors'))->assertOk()->assertSee('Describe the mentor you need');
     }
 
+    public function test_directory_filters_use_the_catalogue_before_mentors_join(): void
+    {
+        $this->get(route('tutors'))->assertOk()
+            ->assertViewHas('subjects', fn ($items) => $items->contains('name', 'Mathematics'))
+            ->assertViewHas('boards', fn ($items) => $items->contains('name', 'CBSE'))
+            ->assertViewHas('classes', fn ($items) => $items->contains('name', 'Class 10'))
+            ->assertSee('No languages listed yet');
+    }
+
     public function test_natural_search_matches_subject_board_class_and_session_budget(): void
     {
         $subject = DB::table('subjects')->where('name', 'Mathematics')->value('id');

@@ -147,16 +147,12 @@ class TutorDirectoryController extends Controller
             ->paginate(12)
             ->withQueryString();
 
-        $approvedIds = (clone $base)->select('id');
-        $subjectIds = DB::table('tutor_subjects')->whereIn('tutor_profile_id', $approvedIds)->distinct()->pluck('subject_id');
-        $classIds = DB::table('tutor_subjects')->whereIn('tutor_profile_id', $approvedIds)->distinct()->pluck('class_level_id');
-        $localityIds = DB::table('tutor_localities')->whereIn('tutor_profile_id', $approvedIds)->distinct()->pluck('locality_id');
-
-        $subjects = Subject::query()->whereIn('id', $subjectIds)->orderBy('name')->get();
-        $classes = ClassLevel::query()->whereIn('id', $classIds)->orderBy('sort')->get();
-        $localities = Locality::query()->where('active', true)->whereIn('id', $localityIds)->orderBy('name')->get();
-        $boards = Board::query()->whereIn('id', DB::table('tutor_subjects')->whereIn('tutor_profile_id', $approvedIds)->whereNotNull('board_id')->pluck('board_id'))->orderBy('name')->get();
-        $streams = Stream::query()->whereIn('id', DB::table('tutor_subjects')->whereIn('tutor_profile_id', $approvedIds)->whereNotNull('stream_id')->pluck('stream_id'))->orderBy('name')->get();
+        // Keep filter choices available even before mentors have joined.
+        $subjects = Subject::query()->orderBy('name')->get(['id', 'name']);
+        $classes = ClassLevel::query()->orderBy('sort')->get(['id', 'name']);
+        $localities = Locality::query()->where('active', true)->orderBy('name')->get(['id', 'name']);
+        $boards = Board::query()->orderBy('name')->get(['id', 'name']);
+        $streams = Stream::query()->orderBy('name')->get(['id', 'name']);
         $languages = (clone $base)->whereNotNull('languages')->pluck('languages')
             ->flatMap(fn ($value) => is_array($value) ? $value : (json_decode($value, true) ?? []))
             ->filter()->unique()->sort()->values();
