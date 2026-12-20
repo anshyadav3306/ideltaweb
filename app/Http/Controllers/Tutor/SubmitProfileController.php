@@ -7,6 +7,7 @@ use App\Models\TutorProfile;
 use App\Models\User;
 use App\Notifications\PanelNotice;
 use App\Support\TransactionalNotifier;
+use App\Support\SchoolSubjectCatalogue;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -36,6 +37,13 @@ class SubmitProfileController extends Controller
             if (blank($profile->qualification)) $errors[] = 'Add your qualification.';
             if (blank($profile->about)) $errors[] = 'Add a short description of your teaching.';
             if ($profile->subjects->isEmpty()) $errors[] = 'Add at least one subject and class level.';
+            foreach ($profile->subjects as $subject) {
+                $assignment = $subject->pivot;
+                if (! SchoolSubjectCatalogue::offers($subject->id, $assignment->class_level_id, $assignment->board_id, $assignment->stream_id)) {
+                    $errors[] = 'Update your subject choices with the correct board and stream before submitting.';
+                    break;
+                }
+            }
 
             $modes = $profile->modes ?? [];
             if (in_array('home', $modes, true) && ($profile->fee_home_monthly < 1 || $profile->localities->isEmpty())) {

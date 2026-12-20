@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Notifications\PanelNotice;
 use App\Support\AdminActivity;
 use App\Support\TransactionalNotifier;
+use App\Support\SchoolSubjectCatalogue;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -37,8 +38,9 @@ class RequestAssignmentController extends Controller
             if ($mentor->verification_status !== 'approved' || $mentor->user?->status !== 'active' || ! $mentor->user?->hasVerifiedEmail()) {
                 throw ValidationException::withMessages(['tutor_profile_id' => 'Choose an approved mentor with an active account and verified email.']);
             }
-            if (! $mentor->subjects()->where('subjects.id', $locked->subject_id)->wherePivot('class_level_id', $locked->class_level_id)->exists()) {
-                throw ValidationException::withMessages(['tutor_profile_id' => 'That mentor does not teach this subject and class.']);
+            if (! SchoolSubjectCatalogue::offers($locked->subject_id, $locked->class_level_id, $locked->board_id, $locked->stream_id)
+                || ! SchoolSubjectCatalogue::mentorTeaches($mentor->id, $locked->subject_id, $locked->class_level_id, $locked->board_id, $locked->stream_id)) {
+                throw ValidationException::withMessages(['tutor_profile_id' => 'That mentor does not teach this subject, class, board and stream.']);
             }
             if (! in_array($locked->preferred_mode->value, $mentor->modes ?? [], true)) {
                 throw ValidationException::withMessages(['tutor_profile_id' => 'That mentor does not offer the request’s teaching mode.']);

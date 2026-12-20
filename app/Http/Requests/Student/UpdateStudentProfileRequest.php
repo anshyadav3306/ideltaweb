@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Student;
 
+use App\Support\SchoolSubjectCatalogue;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
@@ -30,6 +31,7 @@ class UpdateStudentProfileRequest extends FormRequest
         if ($tab === 'study') $rules += [
             'class_level_id' => ['nullable', 'integer', 'exists:class_levels,id'],
             'board_id' => ['nullable', 'integer', 'exists:boards,id'],
+            'stream_id' => ['nullable', 'integer', 'exists:streams,id'],
             'locality_id' => ['nullable', 'integer', 'exists:localities,id'],
         ];
         if ($tab === 'parents') $rules += [
@@ -56,6 +58,16 @@ class UpdateStudentProfileRequest extends FormRequest
     public function after(): array
     {
         return [function (Validator $validator): void {
+            if ($validator->errors()->isNotEmpty()) return;
+            if ($this->query('tab') === 'study') {
+                $class = $this->input('class_level_id');
+                $board = $this->input('board_id');
+                $stream = $this->input('stream_id');
+                if (($class && ! SchoolSubjectCatalogue::validContext($class, $board, $stream)) || (! $class && ($board || $stream))) {
+                    $validator->errors()->add('board_id', 'Choose the board and, where applicable, stream for your class.');
+                }
+                return;
+            }
             if ($validator->errors()->isNotEmpty() || $this->query('tab', 'personal') !== 'personal' || ! $this->filled('date_of_birth')) return;
 
             $minor = now()->parse($this->input('date_of_birth'))->gt(now()->subYears(18));

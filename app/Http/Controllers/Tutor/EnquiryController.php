@@ -39,7 +39,7 @@ class EnquiryController extends Controller
     public function show(Enquiry $enquiry): View
     {
         $this->authorize('view', $enquiry);
-        $enquiry->load(['student', 'subject', 'classLevel', 'locality', 'booking']);
+        $enquiry->load(['student', 'subject', 'classLevel', 'board', 'stream', 'locality', 'booking']);
         $canRespond = in_array($enquiry->status, ['new', 'awaiting_tutor'], true)
             && $enquiry->tutor?->verification_status === 'approved'
             && (! $enquiry->expires_at || $enquiry->expires_at->isFuture());

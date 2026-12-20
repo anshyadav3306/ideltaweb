@@ -84,7 +84,7 @@ class DirectoryController extends Controller
 
     public function showRequest(Enquiry $enquiry): View
     {
-        $enquiry->load(['student', 'tutor.user', 'subject', 'classLevel', 'locality', 'statusLogs.actor']);
+        $enquiry->load(['student', 'tutor.user', 'subject', 'classLevel', 'board', 'stream', 'locality', 'statusLogs.actor']);
         $matchingMentors = collect();
         if (in_array($enquiry->status, ['new', 'awaiting_tutor'], true)
             && (! $enquiry->expires_at || $enquiry->expires_at->isFuture())
@@ -95,7 +95,11 @@ class DirectoryController extends Controller
                 ->whereHas('user', fn ($user) => $user->where('status', 'active')->whereNotNull('email_verified_at'))
                 ->whereJsonContains('modes', $enquiry->preferred_mode->value)
                 ->whereHas('enquiries', fn ($requests) => $requests->where('student_id', $enquiry->student_id)->whereIn('status', ['new', 'awaiting_tutor']), '<', 3)
-                ->whereHas('subjects', fn ($subjects) => $subjects->where('subjects.id', $enquiry->subject_id)->wherePivot('class_level_id', $enquiry->class_level_id))
+                ->whereHas('subjects', fn ($subjects) => $subjects->where('subjects.id', $enquiry->subject_id)
+                    ->where('tutor_subjects.class_level_id', $enquiry->class_level_id)
+                    ->where('tutor_subjects.board_id', $enquiry->board_id)
+                    ->where(fn ($q) => $q->whereNull('tutor_subjects.stream_id')
+                        ->when($enquiry->stream_id, fn ($q, $id) => $q->orWhere('tutor_subjects.stream_id', $id))))
                 ->with('user')->orderBy('id')->get();
         }
 

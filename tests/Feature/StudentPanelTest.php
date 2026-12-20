@@ -23,6 +23,7 @@ class StudentPanelTest extends TestCase
     private TutorProfile $mentor;
     private int $subjectId;
     private int $classId;
+    private int $boardId;
 
     protected function setUp(): void
     {
@@ -39,12 +40,13 @@ class StudentPanelTest extends TestCase
         $this->subjectId = (int) \DB::table('subjects')->insertGetId([
             'name' => 'Subject Test', 'slug' => 'subject-test', 'group' => 'school', 'sort' => 1,
         ]);
-        \DB::table('subject_class')->insert(['subject_id' => $this->subjectId, 'class_level_id' => $this->classId]);
+        $this->boardId = (int) \DB::table('boards')->where('name', 'CBSE')->value('id');
+        \DB::table('subject_class')->insert(['subject_id' => $this->subjectId, 'class_level_id' => $this->classId, 'board_id' => $this->boardId]);
         $mentorUser = User::factory()->create([
             'role' => UserRole::Tutor, 'status' => 'active', 'email_verified_at' => now(), 'email' => 'mentor-panel@example.test',
         ]);
         $this->mentor = TutorProfile::create(['user_id' => $mentorUser->id, 'slug' => 'mentor-panel', 'verification_status' => 'approved']);
-        $this->mentor->subjects()->attach($this->subjectId, ['class_level_id' => $this->classId]);
+        $this->mentor->subjects()->attach($this->subjectId, ['class_level_id' => $this->classId, 'board_id' => $this->boardId]);
     }
 
     protected function tearDown(): void
@@ -350,7 +352,7 @@ class StudentPanelTest extends TestCase
     {
         return [
             'type' => 'general', 'tutor_profile_id' => $this->mentor->id, 'subject_id' => $this->subjectId,
-            'class_level_id' => $this->classId, 'preferred_day' => now()->addDay()->toDateString(),
+            'class_level_id' => $this->classId, 'board_id' => $this->boardId, 'preferred_day' => now()->addDay()->toDateString(),
             'preferred_time' => '15:00', 'message' => 'Please help me with this subject.', 'submission_token' => \Illuminate\Support\Str::uuid()->toString(),
         ];
     }

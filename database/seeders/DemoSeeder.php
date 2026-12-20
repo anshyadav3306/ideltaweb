@@ -38,15 +38,15 @@ class DemoSeeder extends Seeder
         $mentors = [
             ['email' => 'mentor.one@idelta.test', 'phone' => '9000000011', 'name' => 'Local Demo Mentor One', 'slug' => 'local-demo-mentor-one',
                 'headline' => 'Mathematics and science support for school students', 'monthly' => 6000, 'available' => true,
-                'subjects' => [['Maths', 'class-9', 'CBSE'], ['Science', 'class-10', 'CBSE'], ['English', 'class-9', 'State Board']],
+                'subjects' => [['Mathematics', 'class-9', 'CBSE'], ['Science', 'class-10', 'CBSE'], ['English', 'class-9', 'State Board']],
                 'rates' => [300, 550, 1000]],
             ['email' => 'mentor.two@idelta.test', 'phone' => '9000000012', 'name' => 'Local Demo Mentor Two', 'slug' => 'local-demo-mentor-two',
                 'headline' => 'English and humanities support for school students', 'monthly' => 6500, 'available' => false,
-                'subjects' => [['English', 'class-9', 'ICSE'], ['Social Science', 'class-10', 'ICSE']],
+                'subjects' => [['English Language & Literature', 'class-9', 'ICSE / ISC'], ['History, Civics & Geography', 'class-10', 'ICSE / ISC']],
                 'rates' => [350, 600, 1100]],
             ['email' => 'mentor.three@idelta.test', 'phone' => '9000000013', 'name' => 'Local Demo Mentor Three', 'slug' => 'local-demo-mentor-three',
                 'headline' => 'Physics and mathematics support for senior classes', 'monthly' => 7000, 'available' => false,
-                'subjects' => [['Physics', 'class-11', 'CBSE'], ['Maths', 'class-11', 'CBSE']],
+                'subjects' => [['Physics', 'class-11', 'CBSE', 'Science'], ['Mathematics', 'class-11', 'CBSE', 'Science']],
                 'rates' => [400, 700, 1300]],
         ];
 
@@ -76,13 +76,16 @@ class DemoSeeder extends Seeder
             ])->save();
 
             DB::table('tutor_subjects')->where('tutor_profile_id', $profile->id)->delete();
-            foreach ($fixture['subjects'] as [$subjectName, $classSlug, $boardName]) {
+            foreach ($fixture['subjects'] as $assignment) {
+                [$subjectName, $classSlug, $boardName] = $assignment;
+                $streamName = $assignment[3] ?? null;
                 if (isset($subjects[$subjectName], $classLevels[$classSlug], $boards[$boardName])) {
                     DB::table('tutor_subjects')->insert([
                         'tutor_profile_id' => $profile->id,
                         'subject_id' => $subjects[$subjectName],
                         'class_level_id' => $classLevels[$classSlug],
                         'board_id' => $boards[$boardName],
+                        'stream_id' => $streamName ? DB::table('streams')->where('name', $streamName)->value('id') : null,
                     ]);
                 }
             }

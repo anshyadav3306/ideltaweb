@@ -14,7 +14,7 @@ class EnquiryController extends Controller
     public function show(Enquiry $enquiry): View
     {
         $this->authorize('view', $enquiry);
-        $enquiry->load(['tutor.user', 'subject', 'classLevel', 'locality', 'statusLogs.actor', 'booking']);
+        $enquiry->load(['tutor.user', 'subject', 'classLevel', 'board', 'stream', 'locality', 'statusLogs.actor', 'booking']);
         $contactVisible = in_array($enquiry->status, ['accepted', 'scheduled'], true);
         $meetingLink = $contactVisible ? $enquiry->booking?->meeting_link : null;
         $meetingScheme = $meetingLink ? parse_url($meetingLink, PHP_URL_SCHEME) : null;

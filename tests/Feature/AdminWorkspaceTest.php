@@ -35,13 +35,17 @@ class AdminWorkspaceTest extends TestCase
     public function test_mentor_application_can_be_approved_after_document_review(): void
     {
         Notification::fake();
-        $mentor = User::factory()->create(['role' => UserRole::Tutor, 'status' => 'active']);
+        $mentor = User::factory()->create(['role' => UserRole::Tutor, 'status' => 'active', 'email_verified_at' => now()]);
         $profile = TutorProfile::create([
             'user_id' => $mentor->id, 'slug' => 'test-mentor', 'verification_status' => 'pending',
         ]);
         $document = TutorDocument::create([
-            'tutor_profile_id' => $profile->id, 'type' => 'qualification',
+            'tutor_profile_id' => $profile->id, 'type' => 'qualification_document',
             'file_path' => 'test/document.pdf', 'status' => 'pending',
+        ]);
+        TutorDocument::create([
+            'tutor_profile_id' => $profile->id, 'type' => 'identity_document',
+            'file_path' => 'test/identity.pdf', 'status' => 'approved',
         ]);
 
         $this->actingAs($this->admin())->get(route('admin.mentors.show', $profile))->assertOk();

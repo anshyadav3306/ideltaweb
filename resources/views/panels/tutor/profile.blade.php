@@ -55,35 +55,42 @@
 
         <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">
             <h3 class="text-lg font-bold text-ink">Subjects and classes</h3>
-            <p class="mt-1 text-sm text-muted">Choose only subjects and class levels you teach.</p>
-            <div x-data="{ rows: @js($subjectRows) }" class="mt-4 space-y-3">
+            <p class="mt-1 text-sm text-muted">Choose the class, board, stream where applicable, and subject you teach.</p>
+            <div x-data="{ ...subjectCatalogue(@js($subjectOptions), @js($classLevels->where('group', 'school')->pluck('id')->values())), rows: @js($subjectRows) }" class="mt-4 space-y-3">
                 <template x-for="(row, index) in rows" :key="row.key || index">
-                    <div class="grid gap-3 rounded-xl border border-line p-3 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end">
-                        <div>
-                            <label :for="'subject-' + index" class="mb-1.5 block text-xs font-semibold text-muted">Subject</label>
-                            <select :id="'subject-' + index" :name="'subjects[' + index + '][subject_id]'" x-model="row.subject_id" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">
-                                <option value="">Select subject</option>
-                                @foreach($subjects as $subject)<option value="{{ $subject->id }}">{{ $subject->name }}</option>@endforeach
-                            </select>
-                        </div>
+                    <div class="grid gap-3 rounded-xl border border-line p-3 sm:grid-cols-2 lg:grid-cols-3 sm:items-end">
                         <div>
                             <label :for="'class-' + index" class="mb-1.5 block text-xs font-semibold text-muted">Class level</label>
-                            <select :id="'class-' + index" :name="'subjects[' + index + '][class_level_id]'" x-model="row.class_level_id" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">
+                            <select :id="'class-' + index" :name="'subjects[' + index + '][class_level_id]'" x-model="row.class_level_id" @change="row.board_id = ''; row.stream_id = ''; row.subject_id = ''" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">
                                 <option value="">Select class</option>
                                 @foreach($classLevels as $level)<option value="{{ $level->id }}">{{ $level->name }}</option>@endforeach
                             </select>
                         </div>
+                        <div x-show="school(row.class_level_id)">
+                            <label :for="'board-' + index" class="mb-1.5 block text-xs font-semibold text-muted">Board</label>
+                            <select :id="'board-' + index" :name="'subjects[' + index + '][board_id]'" x-model="row.board_id" :disabled="!school(row.class_level_id)" :required="school(row.class_level_id)" @change="row.stream_id = ''; row.subject_id = ''" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">
+                                <option value="">Select board</option>
+                                @foreach($boards as $board)<option value="{{ $board->id }}" :disabled="!boardAllowed(row.class_level_id, {{ $board->id }})">{{ $board->name }}</option>@endforeach
+                            </select>
+                        </div>
+                        <div x-show="hasStreams(row.class_level_id, row.board_id)">
+                            <label :for="'stream-' + index" class="mb-1.5 block text-xs font-semibold text-muted">Stream</label>
+                            <select :id="'stream-' + index" :name="'subjects[' + index + '][stream_id]'" x-model="row.stream_id" :disabled="!hasStreams(row.class_level_id, row.board_id)" :required="hasStreams(row.class_level_id, row.board_id)" @change="row.subject_id = ''" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">
+                                <option value="">Select stream</option>
+                                @foreach($streams as $stream)<option value="{{ $stream->id }}" :disabled="!streamAllowed(row.class_level_id, row.board_id, {{ $stream->id }})">{{ $stream->name }}</option>@endforeach
+                            </select>
+                        </div>
                         <div>
-                            <label :for="'board-' + index" class="mb-1.5 block text-xs font-semibold text-muted">Board (optional)</label>
-                            <select :id="'board-' + index" :name="'subjects[' + index + '][board_id]'" x-model="row.board_id" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">
-                                <option value="">Any / not specified</option>
-                                @foreach($boards as $board)<option value="{{ $board->id }}">{{ $board->name }}</option>@endforeach
+                            <label :for="'subject-' + index" class="mb-1.5 block text-xs font-semibold text-muted">Subject</label>
+                            <select :id="'subject-' + index" :name="'subjects[' + index + '][subject_id]'" x-model="row.subject_id" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">
+                                <option value="">Select subject</option>
+                                @foreach($subjects as $subject)<option value="{{ $subject->id }}" :disabled="!subjectAllowed({{ $subject->id }}, row.class_level_id, row.board_id, row.stream_id)">{{ $subject->name }}</option>@endforeach
                             </select>
                         </div>
                         <button type="button" @click="rows.splice(index, 1)" :disabled="rows.length === 1" class="min-h-11 rounded-xl px-3 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40">Remove</button>
                     </div>
                 </template>
-                <button type="button" @click="rows.push({ subject_id: '', class_level_id: '', board_id: '', key: Date.now() })" :disabled="rows.length >= 20" class="min-h-11 rounded-xl border border-brand-600 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50">Add a subject</button>
+                <button type="button" @click="rows.push({ subject_id: '', class_level_id: '', board_id: '', stream_id: '', key: Date.now() })" :disabled="rows.length >= 20" class="min-h-11 rounded-xl border border-brand-600 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50">Add a subject</button>
             </div>
         </section>
 

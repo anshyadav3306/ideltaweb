@@ -16,7 +16,17 @@
             <p class="mt-4 rounded-xl bg-brand-50 p-3 text-sm text-brand-800">Parent or guardian details and consent are needed before sending your first request. <a href="{{ route('student.profile', ['tab' => 'parents']) }}" class="font-bold underline">Add them in your profile</a>.</p>
         @endif
 
-        <form method="POST" action="{{ route('request.store') }}" enctype="multipart/form-data" x-data="{mentorId: @js($tutor?->id ?? $draft['tutor_profile_id'] ?? ''), rates: @js($mentorRates), duration: @js($draft['duration_minutes'] ?? ''), submitting: false}" @submit="submitting = true" class="mt-6 space-y-5 rounded-3xl border border-line bg-white p-5 shadow-sm sm:p-7">
+        <form method="POST" action="{{ route('request.store') }}" enctype="multipart/form-data"
+              x-data="{ ...subjectCatalogue(@js($subjectOptions), @js($classes->where('group', 'school')->pluck('id')->values())),
+                  mentorId: @js($tutor?->id ?? old('tutor_profile_id', $draft['tutor_profile_id'] ?? '')),
+                  classId: @js(old('class_level_id', $draft['class_level_id'] ?? $profile?->class_level_id ?? '')),
+                  boardId: @js(old('board_id', $draft['board_id'] ?? $profile?->board_id ?? '')),
+                  streamId: @js(old('stream_id', $draft['stream_id'] ?? $profile?->stream_id ?? '')),
+                  subjectId: @js(old('subject_id', $draft['subject_id'] ?? '')),
+                  mentorOptions: @js($mentorOptions), rates: @js($mentorRates),
+                  duration: @js($draft['duration_minutes'] ?? ''), submitting: false,
+                  allowed(id) { return this.subjectAllowed(id, this.classId, this.boardId, this.streamId, this.mentorId ? (this.mentorOptions[this.mentorId] || []) : undefined) }
+              }" @submit="submitting = true" class="mt-6 space-y-5 rounded-3xl border border-line bg-white p-5 shadow-sm sm:p-7">
             @csrf
             <input type="hidden" name="type" value="{{ $type }}">
             <input type="hidden" name="submission_token" value="{{ $submissionToken }}">
@@ -26,7 +36,7 @@
             @else
                 <div>
                     <label for="tutor_profile_id" class="mb-1.5 block text-sm font-semibold text-ink">Mentor</label>
-                    <select id="tutor_profile_id" name="tutor_profile_id" x-model="mentorId" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100">
+                    <select id="tutor_profile_id" name="tutor_profile_id" x-model="mentorId" @change="subjectId = ''; duration = ''" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100">
                         <option value="">Any available mentor</option>
                         @foreach($mentors as $mentor)<option value="{{ $mentor->id }}">{{ $mentor->user->name }}</option>@endforeach
                     </select>
@@ -38,8 +48,10 @@
                 <x-empty-state title="Request options are not ready" description="Subject and class options will appear here when the platform lookups are available." />
             @else
                 <div class="grid gap-4 sm:grid-cols-2">
-                    <div><label for="subject_id" class="mb-1.5 block text-sm font-semibold text-ink">Subject</label><select id="subject_id" name="subject_id" required class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm"><option value="">Choose a subject</option>@foreach($subjects as $subject)<option value="{{ $subject->id }}" @selected((string) old('subject_id', $draft['subject_id'] ?? '') === (string) $subject->id)>{{ $subject->name }}</option>@endforeach</select>@error('subject_id')<p role="alert" class="mt-1 text-sm font-medium text-brand-800">{{ $message }}</p>@enderror</div>
-                    <div><label for="class_level_id" class="mb-1.5 block text-sm font-semibold text-ink">Class or level</label><select id="class_level_id" name="class_level_id" required class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm"><option value="">Choose a class or level</option>@foreach($classes as $class)<option value="{{ $class->id }}" @selected((string) old('class_level_id', $draft['class_level_id'] ?? '') === (string) $class->id)>{{ $class->name }}</option>@endforeach</select>@error('class_level_id')<p role="alert" class="mt-1 text-sm font-medium text-brand-800">{{ $message }}</p>@enderror</div>
+                    <div><label for="class_level_id" class="mb-1.5 block text-sm font-semibold text-ink">Class or level</label><select id="class_level_id" name="class_level_id" x-model="classId" @change="boardId = ''; streamId = ''; subjectId = ''" required class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm"><option value="">Choose a class or level</option>@foreach($classes as $class)<option value="{{ $class->id }}">{{ $class->name }}</option>@endforeach</select>@error('class_level_id')<p role="alert" class="mt-1 text-sm font-medium text-brand-800">{{ $message }}</p>@enderror</div>
+                    <div x-show="school(classId)" x-cloak><label for="board_id" class="mb-1.5 block text-sm font-semibold text-ink">Board</label><select id="board_id" name="board_id" x-model="boardId" :disabled="!school(classId)" :required="school(classId)" @change="streamId = ''; subjectId = ''" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm"><option value="">Choose a board</option>@foreach($boards as $board)<option value="{{ $board->id }}" :disabled="!boardAllowed(classId, {{ $board->id }})">{{ $board->name }}</option>@endforeach</select>@error('board_id')<p role="alert" class="mt-1 text-sm text-brand-800">{{ $message }}</p>@enderror</div>
+                    <div x-show="hasStreams(classId, boardId)" x-cloak><label for="stream_id" class="mb-1.5 block text-sm font-semibold text-ink">Stream</label><select id="stream_id" name="stream_id" x-model="streamId" :disabled="!hasStreams(classId, boardId)" :required="hasStreams(classId, boardId)" @change="subjectId = ''" class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm"><option value="">Choose a stream</option>@foreach($streams as $stream)<option value="{{ $stream->id }}" :disabled="!streamAllowed(classId, boardId, {{ $stream->id }})">{{ $stream->name }}</option>@endforeach</select>@error('stream_id')<p role="alert" class="mt-1 text-sm text-brand-800">{{ $message }}</p>@enderror</div>
+                    <div><label for="subject_id" class="mb-1.5 block text-sm font-semibold text-ink">Subject</label><select id="subject_id" name="subject_id" x-model="subjectId" required class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm"><option value="">Choose a subject</option>@foreach($subjects as $subject)<option value="{{ $subject->id }}" :disabled="!allowed({{ $subject->id }})">{{ $subject->name }}</option>@endforeach</select>@error('subject_id')<p role="alert" class="mt-1 text-sm font-medium text-brand-800">{{ $message }}</p>@enderror</div>
                 </div>
 
                 @if($type === 'home_tuition')

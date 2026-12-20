@@ -8,6 +8,8 @@ use App\Models\Board;
 use App\Models\ClassLevel;
 use App\Models\Locality;
 use App\Models\Subject;
+use App\Models\Stream;
+use App\Support\SchoolSubjectCatalogue;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -27,10 +29,11 @@ class ProfileController extends Controller
             'subject_id' => $subject->id,
             'class_level_id' => $subject->pivot->class_level_id,
             'board_id' => $subject->pivot->board_id,
+            'stream_id' => $subject->pivot->stream_id,
         ])->values()->all());
 
         if (empty($subjectRows)) {
-            $subjectRows = [['subject_id' => '', 'class_level_id' => '', 'board_id' => '']];
+            $subjectRows = [['subject_id' => '', 'class_level_id' => '', 'board_id' => '', 'stream_id' => '']];
         }
 
         $rates = old('rates', $profile->rates->mapWithKeys(fn ($rate) => [$rate->duration_minutes => $rate->fee_inr])->all());
@@ -39,8 +42,10 @@ class ProfileController extends Controller
             'profile' => $profile,
             'subjectRows' => $subjectRows,
             'subjects' => Subject::query()->orderBy('name')->get(['id', 'name']),
-            'classLevels' => ClassLevel::query()->orderBy('sort')->get(['id', 'name']),
+            'classLevels' => ClassLevel::query()->orderBy('sort')->get(['id', 'name', 'group']),
             'boards' => Board::query()->orderBy('name')->get(['id', 'name']),
+            'streams' => Stream::query()->orderBy('name')->get(['id', 'name']),
+            'subjectOptions' => SchoolSubjectCatalogue::options(),
             'localities' => Locality::query()->where('active', true)->orderBy('name')->get(['id', 'name']),
             'selectedLocalities' => old('locality_ids', $profile->localities->modelKeys()),
             'rates' => $rates,
@@ -86,6 +91,7 @@ class ProfileController extends Controller
                     'subject_id' => $row['subject_id'],
                     'class_level_id' => $row['class_level_id'],
                     'board_id' => filled($row['board_id'] ?? null) ? $row['board_id'] : null,
+                    'stream_id' => filled($row['stream_id'] ?? null) ? $row['stream_id'] : null,
                 ])->values()->all();
             if ($subjectRows) DB::table('tutor_subjects')->insert($subjectRows);
 

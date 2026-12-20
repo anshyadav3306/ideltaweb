@@ -37,7 +37,7 @@
             <h3 class="mt-6 font-bold text-ink">Subjects and class levels</h3>
             <ul class="mt-2 space-y-1 text-sm text-muted">
                 @forelse($assignments as $item)
-                    <li>{{ $item->subject }} · {{ $item->class_level }}{{ $item->board ? ' · '.$item->board : '' }}</li>
+                    <li>{{ $item->subject }} · {{ $item->class_level }}{{ $item->board ? ' · '.$item->board : '' }}{{ $item->stream ? ' · '.$item->stream : '' }}</li>
                 @empty
                     <li>No subjects added.</li>
                 @endforelse

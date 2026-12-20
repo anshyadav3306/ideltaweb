@@ -37,11 +37,13 @@ class ProfileController extends Controller
 
         return view('student.profile.show', [
             'student' => $student,
-            'profile' => $profile->load(['classLevel', 'board', 'locality']),
+            'profile' => $profile->load(['classLevel', 'board', 'stream', 'locality']),
             'activeTab' => $tab,
             'tabs' => $tabs,
             'classLevels' => \App\Models\ClassLevel::query()->orderBy('sort')->get(),
             'boards' => \App\Models\Board::query()->orderBy('name')->get(),
+            'streams' => \App\Models\Stream::query()->orderBy('name')->get(),
+            'subjectOptions' => \App\Support\SchoolSubjectCatalogue::options(),
             'localities' => \App\Models\Locality::query()->where('active', true)->orderBy('name')->get(),
             'emailEvents' => self::EMAIL_EVENTS,
             'emailPreferences' => $student->notification_preferences['email'] ?? [],
@@ -66,7 +68,7 @@ class ProfileController extends Controller
         $student->save();
 
         if (isset($data['date_of_birth'])) $profile->date_of_birth = $data['date_of_birth'];
-        $profile->fill(Arr::only($data, ['class_level_id', 'board_id', 'locality_id']));
+        $profile->fill(Arr::only($data, ['class_level_id', 'board_id', 'stream_id', 'locality_id']));
         $minor = $profile->date_of_birth?->gt(now()->subYears(18)) ?? false;
         if (array_key_exists('parent_name', $data) || array_key_exists('parent_phone', $data)) {
             $profile->parent_name = $data['parent_name'] ?? null;
@@ -131,7 +133,7 @@ class ProfileController extends Controller
 
             if ($profile) {
                 $profile->update([
-                    'date_of_birth' => null, 'class_level_id' => null, 'board_id' => null, 'locality_id' => null,
+                    'date_of_birth' => null, 'class_level_id' => null, 'board_id' => null, 'stream_id' => null, 'locality_id' => null,
                     'parent_name' => null, 'parent_phone' => null, 'consent_at' => null,
                 ]);
             }

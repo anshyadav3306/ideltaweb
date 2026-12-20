@@ -7,6 +7,8 @@
                 <div><dt class="text-sm text-muted">Student</dt><dd class="font-semibold text-ink"><a class="text-brand-700 hover:underline" href="{{ route('admin.students.show', $enquiry->student) }}">{{ $enquiry->student?->name ?? 'Student account unavailable' }}</a></dd></div>
                 <div><dt class="text-sm text-muted">Mentor</dt><dd class="font-semibold text-ink">{{ $enquiry->tutor?->user?->name ?? 'Not assigned' }}</dd></div>
                 <div><dt class="text-sm text-muted">Class / level</dt><dd class="font-semibold text-ink">{{ $enquiry->classLevel?->name ?? 'Not specified' }}</dd></div>
+                @if($enquiry->board)<div><dt class="text-sm text-muted">Board</dt><dd class="font-semibold text-ink">{{ $enquiry->board->name }}</dd></div>@endif
+                @if($enquiry->stream)<div><dt class="text-sm text-muted">Stream</dt><dd class="font-semibold text-ink">{{ $enquiry->stream->name }}</dd></div>@endif
                 <div><dt class="text-sm text-muted">Mode</dt><dd class="font-semibold text-ink">{{ $enquiry->preferred_mode?->value ? str($enquiry->preferred_mode->value)->replace('_', ' ')->title() : 'Not specified' }}</dd></div>
                 <div><dt class="text-sm text-muted">Area</dt><dd class="font-semibold text-ink">{{ $enquiry->locality?->name ?? 'Not specified' }}</dd></div>
                 <div><dt class="text-sm text-muted">Expires</dt><dd class="font-semibold text-ink">{{ $enquiry->expires_at?->timezone(config('app.timezone'))->format('j M Y · g:i A') ?? 'Not set' }}</dd></div>

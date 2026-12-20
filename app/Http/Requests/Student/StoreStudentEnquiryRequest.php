@@ -3,8 +3,8 @@
 namespace App\Http\Requests\Student;
 
 use App\Models\TutorProfile;
+use App\Support\SchoolSubjectCatalogue;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
@@ -20,6 +20,8 @@ class StoreStudentEnquiryRequest extends FormRequest
             'tutor_profile_id' => [Rule::requiredIf($this->input('type') === 'general'), 'nullable', 'integer', 'exists:tutor_profiles,id'],
             'subject_id' => ['required', 'integer', 'exists:subjects,id'],
             'class_level_id' => ['required', 'integer', 'exists:class_levels,id'],
+            'board_id' => ['nullable', 'integer', 'exists:boards,id'],
+            'stream_id' => ['nullable', 'integer', 'exists:streams,id'],
             'locality_id' => [Rule::requiredIf($this->input('type') === 'home_tuition'), 'nullable', 'integer', 'exists:localities,id'],
             'duration_minutes' => ['nullable', 'integer', 'between:15,240'],
             'preferred_day' => ['required', 'date'],
@@ -40,11 +42,12 @@ class StoreStudentEnquiryRequest extends FormRequest
             }
 
             $tutorId = $this->integer('tutor_profile_id');
-            $classSubjectExists = DB::table('subject_class')
-                ->where('subject_id', $this->integer('subject_id'))
-                ->where('class_level_id', $this->integer('class_level_id'))->exists();
-            if (! $classSubjectExists) {
-                $validator->errors()->add('subject_id', 'Choose a subject available for the selected class or level.');
+            if (! SchoolSubjectCatalogue::validContext($this->input('class_level_id'), $this->input('board_id'), $this->input('stream_id'))) {
+                $validator->errors()->add('board_id', 'Choose the board and, where applicable, stream for this class.');
+                return;
+            }
+            if (! SchoolSubjectCatalogue::offers($this->input('subject_id'), $this->input('class_level_id'), $this->input('board_id'), $this->input('stream_id'))) {
+                $validator->errors()->add('subject_id', 'Choose a subject offered for this board, class and stream.');
                 return;
             }
             if (! $tutorId) return;
@@ -61,10 +64,10 @@ class StoreStudentEnquiryRequest extends FormRequest
                 return;
             }
 
-            $teachesRequest = $tutor->subjects()
-                ->where('subjects.id', $this->integer('subject_id'))
-                ->wherePivot('class_level_id', $this->integer('class_level_id'))
-                ->exists();
+            $teachesRequest = SchoolSubjectCatalogue::mentorTeaches(
+                $tutor->id, $this->input('subject_id'), $this->input('class_level_id'),
+                $this->input('board_id'), $this->input('stream_id')
+            );
 
             if (! $teachesRequest) {
                 $validator->errors()->add('subject_id', 'Choose a subject and class taught by this mentor.');

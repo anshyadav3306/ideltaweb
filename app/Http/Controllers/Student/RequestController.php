@@ -14,6 +14,7 @@ use App\Models\User;
 use App\Notifications\PanelNotice;
 use App\Support\TransactionalNotifier;
 use App\Support\RequestExpiry;
+use App\Support\SchoolSubjectCatalogue;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -48,14 +49,21 @@ class RequestController extends Controller
         if ($classIds) $classesQuery->whereIn('id', $classIds);
         $classes = $classesQuery->get();
         $localities = Locality::query()->where('active', true)->orderBy('name')->get();
+        $boards = \App\Models\Board::query()->orderBy('name')->get();
+        $streams = \App\Models\Stream::query()->orderBy('name')->get();
+        $subjectOptions = SchoolSubjectCatalogue::options();
+        $profile = $request->user()?->studentProfile;
         $requestedMode = $type === 'home_tuition' ? 'home' : 'online';
         $mentors = TutorProfile::query()->where('verification_status', 'approved')->whereHas('user', fn ($user) => $user->where('status', 'active')->whereNotNull('email_verified_at'))
             ->whereJsonContains('modes', $requestedMode)->with(['user', 'rates'])->orderBy('id')->get();
         $mentorRates = $mentors->mapWithKeys(fn (TutorProfile $mentor) => [
             $mentor->id => $mentor->rates->map(fn ($rate) => ['duration' => $rate->duration_minutes, 'fee' => $rate->fee_inr])->values(),
         ]);
+        $mentorIds = collect($mentors->modelKeys())->push($tutor?->id)->filter()->unique()->values();
+        $mentorOptions = DB::table('tutor_subjects')->whereIn('tutor_profile_id', $mentorIds)
+            ->get(['tutor_profile_id', 'subject_id', 'class_level_id', 'board_id', 'stream_id'])->groupBy('tutor_profile_id');
 
-        return view('student.requests.create', compact('draft', 'type', 'tutor', 'subjects', 'classes', 'localities', 'mentors', 'mentorRates', 'submissionToken'));
+        return view('student.requests.create', compact('draft', 'type', 'tutor', 'subjects', 'classes', 'boards', 'streams', 'subjectOptions', 'profile', 'localities', 'mentors', 'mentorRates', 'mentorOptions', 'submissionToken'));
     }
 
     public function store(StoreStudentEnquiryRequest $request): RedirectResponse
@@ -126,8 +134,8 @@ class RequestController extends Controller
                 throw ValidationException::withMessages(['tutor_profile_id' => 'That mentor does not currently offer the selected request mode.']);
             }
 
-            if ($tutor && ! $tutor->subjects()->where('subjects.id', $data['subject_id'])->wherePivot('class_level_id', $data['class_level_id'])->exists()) {
-                throw ValidationException::withMessages(['subject_id' => 'This mentor does not teach the selected subject and class.']);
+            if ($tutor && ! SchoolSubjectCatalogue::mentorTeaches($tutor->id, $data['subject_id'], $data['class_level_id'], $data['board_id'] ?? null, $data['stream_id'] ?? null)) {
+                throw ValidationException::withMessages(['subject_id' => 'This mentor does not teach the selected subject, class, board and stream.']);
             }
 
             $imagePath = $this->storeImage($user, $upload, $existingDraft['image_path'] ?? null);
@@ -139,6 +147,8 @@ class RequestController extends Controller
                 'tutor_profile_id' => $tutor?->id,
                 'subject_id' => $data['subject_id'],
                 'class_level_id' => $data['class_level_id'],
+                'board_id' => $data['board_id'] ?? null,
+                'stream_id' => $data['stream_id'] ?? null,
                 'locality_id' => $data['locality_id'] ?? null,
                 'preferred_mode' => $data['type'] === 'home_tuition' ? 'home' : 'online',
                 'duration_minutes' => $data['duration_minutes'] ?? null,

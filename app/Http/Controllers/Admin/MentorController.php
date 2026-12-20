@@ -55,9 +55,10 @@ class MentorController extends Controller
             ->join('subjects', 'subjects.id', '=', 'tutor_subjects.subject_id')
             ->join('class_levels', 'class_levels.id', '=', 'tutor_subjects.class_level_id')
             ->leftJoin('boards', 'boards.id', '=', 'tutor_subjects.board_id')
+            ->leftJoin('streams', 'streams.id', '=', 'tutor_subjects.stream_id')
             ->where('tutor_profile_id', $tutorProfile->id)
             ->orderBy('class_levels.sort')->orderBy('subjects.name')
-            ->get(['subjects.name as subject', 'class_levels.name as class_level', 'boards.name as board']);
+            ->get(['subjects.name as subject', 'class_levels.name as class_level', 'boards.name as board', 'streams.name as stream']);
         $availability = DB::table('tutor_availability')->where('tutor_profile_id', $tutorProfile->id)
             ->orderBy('weekday')->get();
 

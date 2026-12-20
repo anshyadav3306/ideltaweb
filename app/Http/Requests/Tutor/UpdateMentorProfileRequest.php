@@ -3,7 +3,7 @@
 namespace App\Http\Requests\Tutor;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\DB;
+use App\Support\SchoolSubjectCatalogue;
 use Illuminate\Validation\Validator;
 
 class UpdateMentorProfileRequest extends FormRequest
@@ -28,10 +28,11 @@ class UpdateMentorProfileRequest extends FormRequest
             'rates.30' => ['nullable', 'integer', 'between:0,1000000'],
             'rates.60' => ['nullable', 'integer', 'between:0,1000000'],
             'subjects' => ['nullable', 'array', 'max:20'],
-            'subjects.*' => ['required', 'array:subject_id,class_level_id,board_id'],
+            'subjects.*' => ['required', 'array:subject_id,class_level_id,board_id,stream_id'],
             'subjects.*.subject_id' => ['nullable', 'integer', 'exists:subjects,id'],
             'subjects.*.class_level_id' => ['nullable', 'integer', 'exists:class_levels,id'],
             'subjects.*.board_id' => ['nullable', 'integer', 'exists:boards,id'],
+            'subjects.*.stream_id' => ['nullable', 'integer', 'exists:streams,id'],
             'locality_ids' => ['nullable', 'array', 'max:12'],
             'locality_ids.*' => ['integer', 'distinct', 'exists:localities,id,active,1'],
             'availability' => ['nullable', 'array:1,2,3,4,5,6,7', 'max:7'],
@@ -56,19 +57,17 @@ class UpdateMentorProfileRequest extends FormRequest
                     continue;
                 }
 
-                $key = $row['subject_id'].'-'.$row['class_level_id'].'-'.($row['board_id'] ?? '');
+                $key = $row['subject_id'].'-'.$row['class_level_id'].'-'.($row['board_id'] ?? '').'-'.($row['stream_id'] ?? '');
                 if (isset($seen[$key])) {
                     $validator->errors()->add("subjects.$index.subject_id", 'This subject and class combination is already listed.');
                 }
                 $seen[$key] = true;
 
-                $offered = DB::table('subject_class')
-                    ->where('subject_id', $row['subject_id'])
-                    ->where('class_level_id', $row['class_level_id'])
-                    ->exists();
+                if ($validator->errors()->isNotEmpty()) continue;
+                $offered = SchoolSubjectCatalogue::offers($row['subject_id'], $row['class_level_id'], $row['board_id'] ?? null, $row['stream_id'] ?? null);
 
                 if (! $offered) {
-                    $validator->errors()->add("subjects.$index.class_level_id", 'That subject is not available for the selected class.');
+                    $validator->errors()->add("subjects.$index.subject_id", 'Choose a subject offered for the selected class, board and stream.');
                 }
             }
 

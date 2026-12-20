@@ -13,6 +13,8 @@
             </div>
 
             <dl class="mt-5 grid gap-4 text-sm sm:grid-cols-2">
+                @if($enquiry->board)<div><dt class="text-muted">Board</dt><dd class="font-semibold text-ink">{{ $enquiry->board->name }}</dd></div>@endif
+                @if($enquiry->stream)<div><dt class="text-muted">Stream</dt><dd class="font-semibold text-ink">{{ $enquiry->stream->name }}</dd></div>@endif
                 <div>
                     <dt class="text-muted">Student</dt>
                     <dd class="font-semibold text-ink">{{ $enquiry->student?->name ?? 'Student' }}</dd>

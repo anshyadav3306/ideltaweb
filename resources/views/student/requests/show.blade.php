@@ -8,6 +8,8 @@
             </div>
 
             <dl class="mt-6 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
+                @if($enquiry->board)<div><dt class="text-xs font-semibold uppercase tracking-wide text-muted">Board</dt><dd class="mt-1 font-semibold text-ink">{{ $enquiry->board->name }}</dd></div>@endif
+                @if($enquiry->stream)<div><dt class="text-xs font-semibold uppercase tracking-wide text-muted">Stream</dt><dd class="mt-1 font-semibold text-ink">{{ $enquiry->stream->name }}</dd></div>@endif
                 <div><dt class="text-xs font-semibold uppercase tracking-wide text-muted">Mentor</dt><dd class="mt-1 font-semibold text-ink">{{ $enquiry->tutor?->user?->name ?? 'Any available mentor' }}</dd></div>
                 <div><dt class="text-xs font-semibold uppercase tracking-wide text-muted">Request mode</dt><dd class="mt-1 font-semibold text-ink">{{ $enquiry->preferred_mode?->value === 'home' ? 'Home' : 'Online' }}</dd></div>
                 @if($enquiry->duration_minutes)<div><dt class="text-xs font-semibold uppercase tracking-wide text-muted">Session length</dt><dd class="mt-1 font-semibold text-ink">{{ $enquiry->duration_minutes }} minutes</dd></div>@endif

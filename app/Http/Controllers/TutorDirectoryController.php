@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\ClassLevel;
+use App\Models\Board;
+use App\Models\Stream;
 use App\Models\Locality;
 use App\Models\Subject;
 use App\Models\TutorProfile;
@@ -26,9 +28,10 @@ class TutorDirectoryController extends Controller
             ->join('subjects', 'subjects.id', '=', 'tutor_subjects.subject_id')
             ->join('class_levels', 'class_levels.id', '=', 'tutor_subjects.class_level_id')
             ->leftJoin('boards', 'boards.id', '=', 'tutor_subjects.board_id')
+            ->leftJoin('streams', 'streams.id', '=', 'tutor_subjects.stream_id')
             ->where('tutor_subjects.tutor_profile_id', $tutor->id)
             ->orderBy('subjects.name')->orderBy('class_levels.sort')->get([
-                'subjects.name as subject_name', 'class_levels.name as class_name', 'boards.name as board_name',
+                'subjects.name as subject_name', 'class_levels.name as class_name', 'boards.name as board_name', 'streams.name as stream_name',
             ]);
 
         $availability = DB::table('tutor_availability')->where('tutor_profile_id', $tutor->id)
@@ -47,6 +50,8 @@ class TutorDirectoryController extends Controller
             'q' => ['nullable', 'string', 'max:100'],
             'subject' => ['nullable', 'integer', 'exists:subjects,id'],
             'class' => ['nullable', 'integer', 'exists:class_levels,id'],
+            'board' => ['nullable', 'integer', 'exists:boards,id'],
+            'stream' => ['nullable', 'integer', 'exists:streams,id'],
             'locality' => ['nullable', 'integer', 'exists:localities,id'],
             'mode' => ['nullable', 'in:home,online'],
         ]);
@@ -65,9 +70,30 @@ class TutorDirectoryController extends Controller
                         ->orWhereHas('localities', fn (Builder $areas) => $areas->where('name', 'like', "%{$term}%"));
                 });
             })
-            ->when(($filters['subject'] ?? null) && ($filters['class'] ?? null), fn (Builder $query) => $query->whereHas('subjects', fn (Builder $subjects) => $subjects->whereKey($filters['subject'])->wherePivot('class_level_id', $filters['class'])))
-            ->when(($filters['subject'] ?? null) && ! ($filters['class'] ?? null), fn (Builder $query) => $query->whereHas('subjects', fn (Builder $subjects) => $subjects->whereKey($filters['subject'])))
-            ->when(! ($filters['subject'] ?? null) && ($filters['class'] ?? null), fn (Builder $query) => $query->whereHas('subjects', fn (Builder $subjects) => $subjects->wherePivot('class_level_id', $filters['class'])))
+            ->when(array_filter(array_intersect_key($filters, array_flip(['subject', 'class', 'board', 'stream']))), function (Builder $query) use ($filters): void {
+                $query->whereHas('subjects', function (Builder $subjects) use ($filters): void {
+                    if ($filters['subject'] ?? null) $subjects->where('subjects.id', $filters['subject']);
+                    foreach (['class' => 'class_level_id', 'board' => 'board_id'] as $filter => $column) {
+                        if ($filters[$filter] ?? null) $subjects->where('tutor_subjects.'.$column, $filters[$filter]);
+                    }
+                    if ($filters['stream'] ?? null) {
+                        $subjects->where(fn ($q) => $q->where('tutor_subjects.stream_id', $filters['stream'])
+                            ->orWhere(function ($q) use ($filters) {
+                                $q->whereNull('tutor_subjects.stream_id')->whereExists(function ($catalogue) use ($filters) {
+                                    $catalogue->selectRaw('1')->from('subject_class')
+                                        ->whereColumn('subject_class.subject_id', 'tutor_subjects.subject_id')
+                                        ->whereColumn('subject_class.class_level_id', 'tutor_subjects.class_level_id')
+                                        ->whereColumn('subject_class.board_id', 'tutor_subjects.board_id')
+                                        ->where(fn ($q) => $q->whereNull('subject_class.stream_id')->orWhere('subject_class.stream_id', $filters['stream']))
+                                        ->whereExists(fn ($q) => $q->selectRaw('1')->from('subject_class as streams_for_class')
+                                            ->whereColumn('streams_for_class.class_level_id', 'subject_class.class_level_id')
+                                            ->whereColumn('streams_for_class.board_id', 'subject_class.board_id')
+                                            ->where('streams_for_class.stream_id', $filters['stream']));
+                                });
+                            }));
+                    }
+                });
+            })
             ->when($filters['locality'] ?? null, fn (Builder $query, int $id) => $query->whereHas('localities', fn (Builder $areas) => $areas->whereKey($id)))
             ->when($filters['mode'] ?? null, fn (Builder $query, string $mode) => $query->whereJsonContains('modes', $mode))
             ->orderBy('id')
@@ -82,8 +108,10 @@ class TutorDirectoryController extends Controller
         $subjects = Subject::query()->whereIn('id', $subjectIds)->orderBy('name')->get();
         $classes = ClassLevel::query()->whereIn('id', $classIds)->orderBy('sort')->get();
         $localities = Locality::query()->where('active', true)->whereIn('id', $localityIds)->orderBy('name')->get();
+        $boards = Board::query()->whereIn('id', DB::table('tutor_subjects')->whereIn('tutor_profile_id', $approvedIds)->whereNotNull('board_id')->pluck('board_id'))->orderBy('name')->get();
+        $streams = Stream::query()->whereIn('id', DB::table('tutor_subjects')->whereIn('tutor_profile_id', $approvedIds)->whereNotNull('stream_id')->pluck('stream_id'))->orderBy('name')->get();
         $savedTutorIds = $request->user()?->savedTutors()->pluck('tutor_profiles.id')->all() ?? [];
 
-        return view('tutors.index', compact('tutors', 'subjects', 'classes', 'localities', 'filters', 'savedTutorIds'));
+        return view('tutors.index', compact('tutors', 'subjects', 'classes', 'boards', 'streams', 'localities', 'filters', 'savedTutorIds'));
     }
 }

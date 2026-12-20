@@ -2,7 +2,6 @@
 
 /vendor/
 /node_modules/
-/public/build/
 /public/hot
 /.env
 /.env.*

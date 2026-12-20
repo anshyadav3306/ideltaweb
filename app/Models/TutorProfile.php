@@ -51,7 +51,7 @@ class TutorProfile extends Model
 
     public function subjects(): BelongsToMany
     {
-        return $this->belongsToMany(Subject::class, 'tutor_subjects')->withPivot(['class_level_id', 'board_id']);
+        return $this->belongsToMany(Subject::class, 'tutor_subjects')->withPivot(['class_level_id', 'board_id', 'stream_id']);
     }
 
     public function localities(): BelongsToMany

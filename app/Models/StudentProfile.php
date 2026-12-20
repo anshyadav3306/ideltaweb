@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class StudentProfile extends Model
 {
-    protected $fillable = ['user_id', 'date_of_birth', 'class_level_id', 'board_id', 'locality_id', 'parent_name', 'parent_phone', 'consent_at'];
+    protected $fillable = ['user_id', 'date_of_birth', 'class_level_id', 'board_id', 'stream_id', 'locality_id', 'parent_name', 'parent_phone', 'consent_at'];
 
     protected function casts(): array
     {
@@ -21,5 +21,6 @@ class StudentProfile extends Model
 
     public function classLevel(): BelongsTo { return $this->belongsTo(ClassLevel::class); }
     public function board(): BelongsTo { return $this->belongsTo(Board::class); }
+    public function stream(): BelongsTo { return $this->belongsTo(Stream::class); }
     public function locality(): BelongsTo { return $this->belongsTo(Locality::class); }
 }
