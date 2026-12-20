@@ -23,7 +23,7 @@
                     <p class="mt-1 text-sm leading-6 text-muted">Students and mentors may arrange payment directly at their own risk. Agree on the fee and terms beforehand.</p>
                 </div>
                 <div class="rounded-xl border border-line p-4">
-                    <h3 class="font-bold text-ink">Payment via iDelta <span class="ml-1 text-xs font-semibold text-brand-700">Planned</span></h3>
+                    <h3 class="font-bold text-ink">Payment via iDelta <span class="ml-1 text-xs font-semibold text-brand-700">Recommended</span></h3>
                     <p class="mt-1 text-sm leading-6 text-muted">Platform payment is planned and is not available yet. Check here for updates before paying.</p>
                 </div>
             </div>
