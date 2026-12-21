@@ -1,0 +1,136 @@
+<?php
+
+namespace App\Http\Controllers\Student;
+
+use App\Http\Controllers\Controller;
+use App\Models\Booking;
+use App\Models\Payment;
+use App\Services\RazorpayGateway;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
+use RuntimeException;
+
+class PaymentController extends Controller
+{
+    public function start(Request $request, Booking $booking, RazorpayGateway $gateway): RedirectResponse
+    {
+        $this->ensurePayableBooking($request, $booking);
+        if (! $gateway->ready()) {
+            return back()->withErrors(['payment' => 'Online payments are not configured yet. Please contact iDelta support.']);
+        }
+
+        try {
+            DB::transaction(function () use ($request, $booking, $gateway): void {
+                $locked = Booking::query()->whereKey($booking->id)->lockForUpdate()->firstOrFail();
+                $this->ensurePayableBooking($request, $locked);
+                $amountMinor = (int) $locked->quoted_fee * 100;
+                $payment = Payment::query()->where('booking_id', $locked->id)->lockForUpdate()->first();
+
+                if (! $payment) {
+                    $payment = Payment::create([
+                        'booking_id' => $locked->id,
+                        'student_id' => $locked->student_id,
+                        'tutor_profile_id' => $locked->tutor_profile_id,
+                        'amount_minor' => $amountMinor,
+                        'currency' => 'INR',
+                        'status' => 'created',
+                        'provider' => 'razorpay',
+                        'receipt' => 'idelta-booking-'.$locked->id,
+                    ]);
+                }
+
+                if ($payment->status === 'paid') return;
+                if ((int) $payment->amount_minor !== $amountMinor) {
+                    throw new RuntimeException('The booking fee changed after payment setup. Contact iDelta support.');
+                }
+
+                if (! $payment->provider_order_id) {
+                    $order = $gateway->createOrder($payment->amount_minor, $payment->receipt, [
+                        'booking_id' => (string) $locked->id,
+                        'student_id' => (string) $locked->student_id,
+                    ]);
+                    $payment->update(['provider_order_id' => $order['id']]);
+                }
+            });
+        } catch (RuntimeException|ConnectionException) {
+            return back()->withErrors(['payment' => 'Razorpay could not start checkout. Please try again shortly.']);
+        }
+
+        return redirect()->route('student.payments.show', $booking);
+    }
+
+    public function show(Request $request, Booking $booking): View
+    {
+        $this->ensurePayableBooking($request, $booking);
+        $payment = $booking->payment()->where('student_id', $request->user()->id)->firstOrFail();
+
+        return view('student.payments.checkout', [
+            'booking' => $booking->load(['tutor.user', 'enquiry.subject']),
+            'payment' => $payment,
+            'keyId' => config('razorpay.key_id'),
+        ]);
+    }
+
+    public function verify(Request $request, Booking $booking, RazorpayGateway $gateway): RedirectResponse
+    {
+        $this->ensurePayableBooking($request, $booking);
+        $data = $request->validate([
+            'razorpay_payment_id' => ['required', 'string', 'max:80'],
+            'razorpay_order_id' => ['required', 'string', 'max:80'],
+            'razorpay_signature' => ['required', 'string', 'size:64'],
+        ]);
+        $payment = $booking->payment()->where('student_id', $request->user()->id)
+            ->where('provider_order_id', $data['razorpay_order_id'])->firstOrFail();
+
+        if (! $gateway->verifyCheckoutSignature($payment->provider_order_id, $data['razorpay_payment_id'], $data['razorpay_signature'])) {
+            abort(403, 'Payment verification failed.');
+        }
+
+        try {
+            $remote = $gateway->fetchPayment($data['razorpay_payment_id']);
+        } catch (RuntimeException|ConnectionException) {
+            return redirect()->route('student.payments.show', $booking)
+                ->withErrors(['payment' => 'Payment was received by Razorpay, but its status could not be checked. Refresh this page shortly.']);
+        }
+
+        abort_unless(
+            ($remote['order_id'] ?? null) === $payment->provider_order_id
+            && (int) ($remote['amount'] ?? 0) === $payment->amount_minor
+            && ($remote['currency'] ?? null) === $payment->currency,
+            403,
+            'Payment details did not match this booking.',
+        );
+
+        if (($remote['status'] ?? null) === 'captured') {
+            $payment->forceFill([
+                'status' => 'paid',
+                'provider_payment_id' => $data['razorpay_payment_id'],
+                'paid_at' => now(),
+            ])->save();
+
+            return redirect()->route('student.sessions.index', ['tab' => 'upcoming'])
+                ->with('status', 'Payment confirmed. Your online session is ready.');
+        }
+
+        if (($remote['status'] ?? null) === 'authorized') {
+            $payment->forceFill(['status' => 'authorized', 'provider_payment_id' => $data['razorpay_payment_id']])->save();
+            return redirect()->route('student.payments.show', $booking)
+                ->with('status', 'Your payment is authorized and awaiting capture confirmation.');
+        }
+
+        return redirect()->route('student.payments.show', $booking)
+            ->withErrors(['payment' => 'Razorpay did not confirm a captured payment. You can try again.']);
+    }
+
+    private function ensurePayableBooking(Request $request, Booking $booking): void
+    {
+        abort_unless((int) $booking->student_id === (int) $request->user()->id, 404);
+        abort_unless($booking->mode?->value === 'online' && $booking->status === 'scheduled', 404);
+        abort_unless($booking->quoted_fee !== null && $booking->quoted_fee > 0, 404);
+        abort_unless($booking->starts_at && $booking->starts_at->isFuture(), 404);
+    }
+}

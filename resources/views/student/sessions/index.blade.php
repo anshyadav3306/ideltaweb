@@ -3,6 +3,7 @@
         <div><h2 class="text-2xl font-extrabold text-ink">My Sessions</h2><p class="mt-1 text-sm text-muted">Requests and sessions connected to your account.</p></div>
         <a href="{{ route('request.create') }}" class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">New request</a>
     </div>
+    @error('payment')<p role="alert" class="mb-4 rounded-xl border border-brand-200 bg-brand-50 p-3 text-sm text-brand-800">{{ $message }}</p>@enderror
     <nav aria-label="Session views" class="mb-5 flex flex-wrap gap-2 border-b border-line pb-3">
         @foreach(['requests' => 'Requests', 'upcoming' => 'Upcoming', 'past' => 'Past'] as $key => $label)
             <a href="{{ route('student.sessions.index', ['tab' => $key]) }}" @class(['inline-flex min-h-11 items-center justify-center rounded-xl px-4 text-center text-sm font-semibold', $tab === $key ? 'bg-brand-600 text-white' : 'text-muted hover:bg-brand-50 hover:text-brand-700']) @if($tab === $key) aria-current="page" @endif>{{ $label }}</a>
@@ -36,9 +37,16 @@
         @else
             <div class="space-y-3">@foreach($upcoming as $booking)
                 @php($accepted = in_array($booking->enquiry?->status, ['accepted', 'scheduled'], true))
-                @php($link = $accepted && parse_url((string) $booking->meeting_link, PHP_URL_SCHEME) === 'https' ? $booking->meeting_link : null)
+                @php($paymentRequired = $booking->mode?->value === 'online' && $booking->quoted_fee > 0)
+                @php($paid = $booking->payment?->status === 'paid')
+                @php($link = $accepted && (! $paymentRequired || $paid) && parse_url((string) $booking->meeting_link, PHP_URL_SCHEME) === 'https' ? $booking->meeting_link : null)
                 <article class="rounded-2xl border border-line bg-white p-4 sm:p-5">
                     <div class="flex flex-wrap justify-between gap-3"><div><h3 class="font-bold text-ink">{{ $booking->tutor?->user?->name ?? 'Mentor' }}</h3><p class="mt-1 text-sm text-muted">{{ $booking->starts_at->format('D, j M Y · g:i A') }} · {{ $booking->mode->value === 'home' ? 'Home' : 'Online' }}</p></div><x-status-pill :status="$booking->status" /></div>
+                    @if($paymentRequired)
+                        <p class="mt-3 text-sm font-semibold text-ink">Session fee: ₹{{ number_format($booking->quoted_fee) }}</p>
+                        @if($paid)<p class="mt-1 text-sm font-semibold text-green-700">Payment confirmed via Razorpay</p>
+                        @else<form method="POST" action="{{ route('student.payments.start', $booking) }}" class="mt-3">@csrf<button class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Pay securely with Razorpay</button></form><p class="mt-2 text-xs text-muted">Your meeting link is available after payment confirmation.</p>@endif
+                    @endif
                     @if($link)<a href="{{ $link }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Open session link</a>@elseif(!$accepted)<p class="mt-3 text-sm text-muted">The mentor’s confirmation is pending.</p>@endif
                 </article>
             @endforeach</div>

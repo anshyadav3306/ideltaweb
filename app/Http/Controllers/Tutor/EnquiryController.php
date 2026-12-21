@@ -81,11 +81,24 @@ class EnquiryController extends Controller
                 if (! $locked->preferred_mode) {
                     throw ValidationException::withMessages(['request' => 'This request has no session mode.']);
                 }
+                $quotedFee = null;
+                if ($locked->preferred_mode->value === 'online' && $locked->duration_minutes) {
+                    $tutor = $locked->tutor()->first();
+                    if ($tutor?->fee_per_minute !== null) {
+                        $quotedFee = (int) round($locked->duration_minutes * (float) $tutor->fee_per_minute);
+                    } else {
+                        $quotedFee = DB::table('tutor_rates')
+                            ->where('tutor_profile_id', $locked->tutor_profile_id)
+                            ->where('duration_minutes', $locked->duration_minutes)
+                            ->value('fee_inr');
+                    }
+                }
                 $booking = $locked->booking()->create([
                     'tutor_profile_id' => $locked->tutor_profile_id,
                     'student_id' => $locked->student_id,
                     'mode' => $locked->preferred_mode->value,
                     'duration_minutes' => $locked->duration_minutes,
+                    'quoted_fee' => $quotedFee,
                     'starts_at' => $data['starts_at'],
                     'meeting_link' => $locked->preferred_mode?->value === 'online' ? ($data['meeting_link'] ?? null) : null,
                     'status' => 'scheduled',

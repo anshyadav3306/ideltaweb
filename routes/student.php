@@ -9,9 +9,13 @@ use App\Http\Controllers\Student\BookmarksController;
 use App\Http\Controllers\Student\ProfileController;
 use App\Http\Controllers\Student\ReviewController;
 use App\Http\Controllers\Student\RequestController;
+use App\Http\Controllers\Student\PaymentController;
 
 Route::get('/dashboard', DashboardController::class)->name('dashboard');
 Route::get('/sessions', [SessionsController::class, 'index'])->name('sessions.index');
+Route::post('/bookings/{booking}/payment', [PaymentController::class, 'start'])->name('payments.start');
+Route::get('/bookings/{booking}/payment', [PaymentController::class, 'show'])->name('payments.show');
+Route::post('/bookings/{booking}/payment/verify', [PaymentController::class, 'verify'])->name('payments.verify');
 Route::get('/requests/{enquiry}', [EnquiryController::class, 'show'])->name('requests.show');
 Route::post('/requests/{enquiry}/cancel', [EnquiryController::class, 'cancel'])->name('requests.cancel');
 Route::get('/sessions/{booking}/review', [ReviewController::class, 'create'])->name('reviews.create');

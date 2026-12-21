@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias(['role' => EnsureRole::class, 'active.account' => EnsureActiveAccount::class]);
+        $middleware->validateCsrfTokens(except: ['webhooks/razorpay']);
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(function (Request $request): string {
             $role = $request->user()?->role;

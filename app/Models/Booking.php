@@ -20,5 +20,6 @@ class Booking extends Model
     public function tutor(): BelongsTo { return $this->belongsTo(TutorProfile::class, 'tutor_profile_id'); }
     public function enquiry(): BelongsTo { return $this->belongsTo(Enquiry::class); }
     public function review(): HasOne { return $this->hasOne(Review::class); }
+    public function payment(): HasOne { return $this->hasOne(Payment::class); }
     public function statusLogs(): MorphMany { return $this->morphMany(StatusLog::class, 'loggable')->orderBy('created_at'); }
 }

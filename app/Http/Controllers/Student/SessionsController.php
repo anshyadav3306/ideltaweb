@@ -29,7 +29,7 @@ class SessionsController extends Controller
             });
         }
 
-        $upcoming = $student->bookings()->with(['tutor.user', 'enquiry'])
+        $upcoming = $student->bookings()->with(['tutor.user', 'enquiry', 'payment'])
             ->where('status', 'scheduled')->whereNotNull('starts_at')->where('starts_at', '>=', now())
             ->orderBy('starts_at')->paginate(12, ['*'], 'upcoming_page')->withQueryString();
         $past = $student->bookings()->with(['tutor.user', 'enquiry', 'review'])
