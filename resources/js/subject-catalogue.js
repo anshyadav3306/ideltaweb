@@ -17,6 +17,9 @@ export function subjectCatalogue(options, schoolIds) {
         boardAllowed: (classId, boardId) => boards.has(key(classId, boardId)),
         hasStreams: (classId, boardId) => streamContexts.has(key(classId, boardId)),
         streamAllowed: (classId, boardId, streamId) => streams.has(key(classId, boardId, streamId)),
+        mentorClassAllowed: (classId, rows) => rows.some((row) => same(row.class_level_id, classId)),
+        mentorBoardAllowed: (classId, boardId, rows) => rows.some((row) => same(row.class_level_id, classId) && same(row.board_id, boardId)),
+        mentorStreamAllowed: (classId, boardId, streamId, rows) => rows.some((row) => same(row.class_level_id, classId) && same(row.board_id, boardId) && same(row.stream_id, streamId)),
         subjectAllowed: (subjectId, classId, boardId, streamId, rows) => {
             const board = school(classId) ? boardId : '';
             if (!rows) return subjects.has(key(subjectId, classId, board, '')) || subjects.has(key(subjectId, classId, board, streamId));
