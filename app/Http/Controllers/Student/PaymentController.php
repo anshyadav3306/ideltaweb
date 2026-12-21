@@ -16,6 +16,26 @@ use RuntimeException;
 
 class PaymentController extends Controller
 {
+    public function index(Request $request): View
+    {
+        $bookings = $request->user()->bookings()
+            ->whereIn('mode', ['home', 'online'])
+            ->where(function ($query): void {
+                $query->whereHas('payment')
+                    ->orWhere(function ($payable): void {
+                        $payable->where('status', 'scheduled')
+                            ->whereNotNull('starts_at')
+                            ->where('starts_at', '>', now())
+                            ->where('quoted_fee', '>', 0);
+                    });
+            })
+            ->with(['tutor.user', 'enquiry.subject', 'payment'])
+            ->orderByDesc('starts_at')
+            ->paginate(10);
+
+        return view('student.payments.index', compact('bookings'));
+    }
+
     public function start(Request $request, Booking $booking, RazorpayGateway $gateway): RedirectResponse
     {
         $this->ensurePayableBooking($request, $booking);

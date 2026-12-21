@@ -12,6 +12,7 @@
             <a href="{{ route('home') }}" class="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-ink hover:bg-brand-100">Home</a>
             <a href="{{ route('student.dashboard') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('student.dashboard') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Dashboard</a>
             <a href="{{ route('student.sessions.index') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('student.sessions.*', 'student.requests.*', 'student.reviews.*') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>My Sessions</a>
+            <a href="{{ route('student.payments.index') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('student.payments.*') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Payments</a>
             <a href="{{ route('student.mentors.index') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('student.mentors.*') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>My Mentors</a>
             <a href="{{ route('student.bookmarks.index') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('student.bookmarks.*') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Bookmarks</a>
             <a href="{{ route('student.profile') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('student.profile*') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Profile</a>
@@ -22,9 +23,10 @@
         {{ $slot }}
     </main></div>
 </div>
-<nav aria-label="Student navigation" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-white px-1 py-2 pb-[max(.5rem,env(safe-area-inset-bottom))] lg:hidden">
+<nav aria-label="Student navigation" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-line bg-white px-1 py-2 pb-[max(.5rem,env(safe-area-inset-bottom))] lg:hidden">
     <a href="{{ route('student.dashboard') }}" @class(['flex min-h-11 flex-col items-center justify-center rounded-xl text-[11px] font-semibold', request()->routeIs('student.dashboard') ? 'text-brand-700' : 'text-muted'])>Dashboard</a>
     <a href="{{ route('student.sessions.index') }}" @class(['flex min-h-11 flex-col items-center justify-center rounded-xl text-[11px] font-semibold', request()->routeIs('student.sessions.*', 'student.requests.*', 'student.reviews.*') ? 'text-brand-700' : 'text-muted'])>Sessions</a>
+    <a href="{{ route('student.payments.index') }}" @class(['flex min-h-11 flex-col items-center justify-center rounded-xl text-[11px] font-semibold', request()->routeIs('student.payments.*') ? 'text-brand-700' : 'text-muted'])>Payments</a>
     <a href="{{ route('student.mentors.index') }}" @class(['flex min-h-11 flex-col items-center justify-center rounded-xl text-[11px] font-semibold', request()->routeIs('student.mentors.*') ? 'text-brand-700' : 'text-muted'])>Mentors</a>
     <a href="{{ route('student.bookmarks.index') }}" @class(['flex min-h-11 flex-col items-center justify-center rounded-xl text-[11px] font-semibold', request()->routeIs('student.bookmarks.*') ? 'text-brand-700' : 'text-muted'])>Bookmarks</a>
     <a href="{{ route('student.profile') }}" @class(['flex min-h-11 flex-col items-center justify-center rounded-xl text-[11px] font-semibold', request()->routeIs('student.profile*') ? 'text-brand-700' : 'text-muted'])>Profile</a>

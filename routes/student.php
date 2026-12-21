@@ -16,6 +16,7 @@ Route::get('/sessions', [SessionsController::class, 'index'])->name('sessions.in
 Route::post('/bookings/{booking}/payment', [PaymentController::class, 'start'])->name('payments.start');
 Route::get('/bookings/{booking}/payment', [PaymentController::class, 'show'])->name('payments.show');
 Route::post('/bookings/{booking}/payment/verify', [PaymentController::class, 'verify'])->name('payments.verify');
+Route::get('/payments', [PaymentController::class, 'index'])->name('payments.index');
 Route::get('/requests/{enquiry}', [EnquiryController::class, 'show'])->name('requests.show');
 Route::post('/requests/{enquiry}/cancel', [EnquiryController::class, 'cancel'])->name('requests.cancel');
 Route::get('/sessions/{booking}/review', [ReviewController::class, 'create'])->name('reviews.create');
