@@ -12,6 +12,7 @@
             <a href="{{ route('tutor.dashboard') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('tutor.dashboard') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Dashboard</a>
             <a href="{{ route('tutor.requests.index') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('tutor.requests.*') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Requests</a>
             <a href="{{ route('tutor.sessions') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('tutor.sessions') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Sessions</a>
+            <a href="{{ route('tutor.payments.index') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('tutor.payments.*') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Payments</a>
             <a href="{{ route('tutor.profile') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('tutor.profile') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Profile</a>
             <a href="{{ route('tutor.account') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('tutor.account*') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Account settings</a>
             <a href="{{ route('notifications.index') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('notifications.*') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Notifications</a>
@@ -20,10 +21,11 @@
     </aside>
     <div class="min-w-0"><x-panels.topbar :title="$title" /><main class="mx-auto min-h-[calc(100vh-4rem)] w-full max-w-screen-2xl px-4 py-6 pb-24 sm:px-6 lg:px-8 lg:pb-8">{{ $slot }}</main></div>
 </div>
-<nav aria-label="Mentor navigation" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-white px-1 py-2 pb-[max(.5rem,env(safe-area-inset-bottom))] lg:hidden">
+<nav aria-label="Mentor navigation" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-line bg-white px-1 py-2 pb-[max(.5rem,env(safe-area-inset-bottom))] lg:hidden">
     <a href="{{ route('tutor.dashboard') }}" @class(['flex min-h-11 flex-col items-center justify-center rounded-xl text-xs font-semibold', request()->routeIs('tutor.dashboard') ? 'text-brand-700' : 'text-muted'])>Dashboard</a>
     <a href="{{ route('tutor.requests.index') }}" @class(['flex min-h-11 flex-col items-center justify-center rounded-xl text-xs font-semibold', request()->routeIs('tutor.requests.*') ? 'text-brand-700' : 'text-muted'])>Requests</a>
     <a href="{{ route('tutor.sessions') }}" @class(['flex min-h-11 flex-col items-center justify-center rounded-xl text-xs font-semibold', request()->routeIs('tutor.sessions') ? 'text-brand-700' : 'text-muted'])>Sessions</a>
+    <a href="{{ route('tutor.payments.index') }}" @class(['flex min-h-11 flex-col items-center justify-center rounded-xl text-xs font-semibold', request()->routeIs('tutor.payments.*') ? 'text-brand-700' : 'text-muted'])>Payments</a>
     <a href="{{ route('tutor.profile') }}" @class(['flex min-h-11 flex-col items-center justify-center rounded-xl text-xs font-semibold', request()->routeIs('tutor.profile') ? 'text-brand-700' : 'text-muted'])>Profile</a>
     <a href="{{ route('tutor.account') }}" @class(['flex min-h-11 flex-col items-center justify-center rounded-xl text-[11px] font-semibold', request()->routeIs('tutor.account*') ? 'text-brand-700' : 'text-muted'])>Settings</a>
 </nav>

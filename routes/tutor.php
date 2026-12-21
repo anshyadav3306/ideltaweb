@@ -9,6 +9,7 @@ use App\Http\Controllers\Tutor\MentorDocumentController;
 use App\Http\Controllers\Tutor\SubmitProfileController;
 use App\Http\Controllers\Tutor\SessionController;
 use App\Http\Controllers\Tutor\AccountController;
+use App\Http\Controllers\Tutor\PaymentsController;
 
 Route::get('/dashboard', DashboardController::class)->name('dashboard');
 Route::get('/requests', [EnquiryController::class, 'index'])->name('requests.index');
@@ -21,6 +22,7 @@ Route::patch('/account', [AccountController::class, 'update'])->name('account.up
 Route::patch('/account/password', [AccountController::class, 'updatePassword'])->name('account.password');
 Route::patch('/account/notifications', [AccountController::class, 'updateNotifications'])->name('account.notifications');
 Route::get('/sessions', [DashboardController::class, 'sessions'])->name('sessions');
+Route::get('/payments', [PaymentsController::class, 'index'])->name('payments.index');
 Route::post('/sessions/{booking}/complete', [SessionController::class, 'complete'])->name('sessions.complete');
 Route::post('/sessions/{booking}/cancel', [SessionController::class, 'cancel'])->name('sessions.cancel');
 Route::post('/sessions/{booking}/reschedule', [SessionController::class, 'reschedule'])->name('sessions.reschedule');
