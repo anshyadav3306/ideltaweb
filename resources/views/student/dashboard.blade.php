@@ -26,7 +26,7 @@
                     <div>
                         <h3 class="text-lg font-bold text-ink">{{ $nextSession->tutor?->user?->name ?? 'Mentor' }}</h3>
                         <p class="mt-1 text-sm text-muted">{{ $nextSession->starts_at->format('D, j M Y · g:i A') }}</p>
-                        <p class="mt-2 text-sm text-muted">{{ str($nextSession->mode)->replace('_', ' ')->title() }}@if($nextSession->duration_minutes) · {{ $nextSession->duration_minutes }} minutes @endif</p>
+                        <p class="mt-2 text-sm text-muted">{{ str($nextSession->mode?->value ?? 'session')->replace('_', ' ')->title() }}@if($nextSession->duration_minutes) · {{ $nextSession->duration_minutes }} minutes @endif</p>
                     </div>
                     <x-status-pill status="scheduled" />
                 </div>
