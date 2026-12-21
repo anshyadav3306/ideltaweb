@@ -93,8 +93,9 @@
                     </div>
                 @endif
 
+                @php($selectedWeekdays = old('preferred_weekdays', $draft['preferred_weekdays'] ?? []))
                 <div class="grid gap-4 sm:grid-cols-2">
-                    <div><label for="preferred_day" class="mb-1.5 block text-sm font-semibold text-ink">Preferred day</label><input id="preferred_day" name="preferred_day" type="date" min="{{ now()->toDateString() }}" value="{{ old('preferred_day', $draft['preferred_day'] ?? '') }}" required class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">@error('preferred_day')<p role="alert" class="mt-1 text-sm font-medium text-brand-800">{{ $message }}</p>@enderror</div>
+                    <fieldset><legend class="mb-1.5 block text-sm font-semibold text-ink">Days you can attend each week</legend><div class="grid grid-cols-2 gap-2 sm:grid-cols-2">@foreach(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as $weekday)<label class="flex min-h-11 items-center gap-2 rounded-xl border border-line px-3 text-sm text-ink"><input type="checkbox" name="preferred_weekdays[]" value="{{ $weekday }}" @checked(in_array($weekday, $selectedWeekdays ?? [], true)) class="size-4 rounded border-line text-brand-600 focus:ring-brand-600">{{ $weekday }}</label>@endforeach</div>@error('preferred_weekdays')<p role="alert" class="mt-1 text-sm font-medium text-brand-800">{{ $message }}</p>@enderror</fieldset>
                     <div><label for="preferred_time" class="mb-1.5 block text-sm font-semibold text-ink">Preferred time</label><input id="preferred_time" name="preferred_time" type="time" value="{{ old('preferred_time', $draft['preferred_time'] ?? '') }}" required class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">@error('preferred_time')<p role="alert" class="mt-1 text-sm font-medium text-brand-800">{{ $message }}</p>@enderror</div>
                 </div>
 

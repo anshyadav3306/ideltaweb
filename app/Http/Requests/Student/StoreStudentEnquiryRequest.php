@@ -24,7 +24,8 @@ class StoreStudentEnquiryRequest extends FormRequest
             'stream_id' => ['nullable', 'integer', 'exists:streams,id'],
             'locality_id' => [Rule::requiredIf($this->input('type') === 'home_tuition'), 'nullable', 'integer', 'exists:localities,id'],
             'duration_minutes' => ['nullable', 'integer', 'between:15,240'],
-            'preferred_day' => ['required', 'date'],
+            'preferred_weekdays' => ['required', 'array', 'min:1'],
+            'preferred_weekdays.*' => ['required', Rule::in(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'])],
             'preferred_time' => ['required', 'date_format:H:i'],
             'message' => ['required', 'string', 'max:5000'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:4096'],
@@ -35,11 +36,6 @@ class StoreStudentEnquiryRequest extends FormRequest
     {
         return [function (Validator $validator): void {
             if ($validator->errors()->isNotEmpty()) return;
-
-            if ($this->input('preferred_day') < now()->toDateString()) {
-                $validator->errors()->add('preferred_day', 'Choose today or a future day in India time.');
-                return;
-            }
 
             $tutorId = $this->integer('tutor_profile_id');
             if (! SchoolSubjectCatalogue::validContext($this->input('class_level_id'), $this->input('board_id'), $this->input('stream_id'))) {
@@ -80,9 +76,6 @@ class StoreStudentEnquiryRequest extends FormRequest
             if ($tutor->rates()->exists() && ! $this->filled('duration_minutes')) {
                 $validator->errors()->add('duration_minutes', 'Choose a session length listed by this mentor.');
             }
-            if ($this->input('preferred_day') === now()->toDateString() && $this->filled('preferred_time') && $this->input('preferred_time') <= now()->format('H:i')) {
-                $validator->errors()->add('preferred_time', 'Choose a later time today.');
-            }
         }];
     }
 
@@ -94,7 +87,8 @@ class StoreStudentEnquiryRequest extends FormRequest
             'subject_id.required' => 'Choose a subject.',
             'class_level_id.required' => 'Choose a class or level.',
             'locality_id.required' => 'Choose your area for a home tuition request.',
-            'preferred_day.required' => 'Choose a preferred day.',
+            'preferred_weekdays.required' => 'Choose at least one day of the week you can attend.',
+            'preferred_weekdays.min' => 'Choose at least one day of the week you can attend.',
             'preferred_time.required' => 'Choose a preferred time.',
             'message.required' => 'Tell the mentor what help you need.',
             'image.image' => 'Upload a JPG or PNG image.',

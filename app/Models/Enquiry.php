@@ -12,13 +12,13 @@ class Enquiry extends Model
 {
     protected $fillable = [
         'type', 'submission_token', 'student_id', 'tutor_profile_id', 'subject_id', 'class_level_id', 'board_id', 'stream_id', 'locality_id',
-        'preferred_mode', 'duration_minutes', 'preferred_day', 'preferred_time', 'message', 'image_path',
+        'preferred_mode', 'duration_minutes', 'preferred_day', 'preferred_weekdays', 'preferred_time', 'message', 'image_path',
         'status', 'expires_at',
     ];
 
     protected function casts(): array
     {
-        return ['preferred_day' => 'date', 'expires_at' => 'datetime', 'preferred_mode' => RequestMode::class];
+        return ['preferred_day' => 'date', 'preferred_weekdays' => 'array', 'expires_at' => 'datetime', 'preferred_mode' => RequestMode::class];
     }
 
     public function student(): BelongsTo { return $this->belongsTo(User::class, 'student_id'); }

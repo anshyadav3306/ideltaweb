@@ -37,7 +37,12 @@
                         <dd class="font-semibold text-ink">{{ $enquiry->locality->name }}</dd>
                     </div>
                 @endif
-                @if($enquiry->preferred_day)
+                @if($enquiry->preferred_weekdays)
+                    <div>
+                        <dt class="text-muted">Days available each week</dt>
+                        <dd class="font-semibold text-ink">{{ implode(', ', $enquiry->preferred_weekdays) }}</dd>
+                    </div>
+                @elseif($enquiry->preferred_day)
                     <div>
                         <dt class="text-muted">Preferred day</dt>
                         <dd class="font-semibold text-ink">{{ $enquiry->preferred_day->format('j M Y') }}</dd>
