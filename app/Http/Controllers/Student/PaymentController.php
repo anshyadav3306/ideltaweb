@@ -20,7 +20,7 @@ class PaymentController extends Controller
     {
         $this->ensurePayableBooking($request, $booking);
         if (! $gateway->ready()) {
-            return back()->withErrors(['payment' => 'Online payments are not configured yet. Please contact iDelta support.']);
+            return back()->withErrors(['payment' => 'Payments are not configured yet. Please contact iDelta support.']);
         }
 
         try {
@@ -113,7 +113,7 @@ class PaymentController extends Controller
             ])->save();
 
             return redirect()->route('student.sessions.index', ['tab' => 'upcoming'])
-                ->with('status', 'Payment confirmed. Your online session is ready.');
+                ->with('status', 'Payment confirmed. Your session is ready.');
         }
 
         if (($remote['status'] ?? null) === 'authorized') {
@@ -129,7 +129,7 @@ class PaymentController extends Controller
     private function ensurePayableBooking(Request $request, Booking $booking): void
     {
         abort_unless((int) $booking->student_id === (int) $request->user()->id, 404);
-        abort_unless($booking->mode?->value === 'online' && $booking->status === 'scheduled', 404);
+        abort_unless(in_array($booking->mode?->value, ['home', 'online'], true) && $booking->status === 'scheduled', 404);
         abort_unless($booking->quoted_fee !== null && $booking->quoted_fee > 0, 404);
         abort_unless($booking->starts_at && $booking->starts_at->isFuture(), 404);
     }

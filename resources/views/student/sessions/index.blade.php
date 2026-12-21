@@ -37,7 +37,7 @@
         @else
             <div class="space-y-3">@foreach($upcoming as $booking)
                 @php($accepted = in_array($booking->enquiry?->status, ['accepted', 'scheduled'], true))
-                @php($paymentRequired = $booking->mode?->value === 'online' && $booking->quoted_fee > 0)
+                @php($paymentRequired = in_array($booking->mode?->value, ['home', 'online'], true) && $booking->quoted_fee > 0)
                 @php($paid = $booking->payment?->status === 'paid')
                 @php($link = $accepted && (! $paymentRequired || $paid) && parse_url((string) $booking->meeting_link, PHP_URL_SCHEME) === 'https' ? $booking->meeting_link : null)
                 <article class="rounded-2xl border border-line bg-white p-4 sm:p-5">
@@ -45,7 +45,7 @@
                     @if($paymentRequired)
                         <p class="mt-3 text-sm font-semibold text-ink">Session fee: ₹{{ number_format($booking->quoted_fee) }}</p>
                         @if($paid)<p class="mt-1 text-sm font-semibold text-green-700">Payment confirmed via Razorpay</p>
-                        @else<form method="POST" action="{{ route('student.payments.start', $booking) }}" class="mt-3">@csrf<button class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Pay securely with Razorpay</button></form><p class="mt-2 text-xs text-muted">Your meeting link is available after payment confirmation.</p>@endif
+                        @else<form method="POST" action="{{ route('student.payments.start', $booking) }}" class="mt-3">@csrf<button class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Pay through iDelta · Recommended</button></form><p class="mt-2 text-xs text-muted">Secure checkout is handled by Razorpay. The session payment will be recorded on your booking.</p>@endif
                     @endif
                     @if($link)<a href="{{ $link }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Open session link</a>@elseif(!$accepted)<p class="mt-3 text-sm text-muted">The mentor’s confirmation is pending.</p>@endif
                 </article>

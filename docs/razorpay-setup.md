@@ -1,9 +1,9 @@
 # Razorpay setup (test mode)
 
-The first checkout flow covers scheduled online bookings with a confirmed fee.
+Checkout covers scheduled online and home tuition bookings with a confirmed fee.
 The booking fee is copied from the mentor's matching per-minute or session rate
-when the mentor accepts the request. Home tuition and automatic mentor payouts
-are not included in this checkout flow.
+when the mentor accepts the request. Home tuition payments are collected by
+iDelta; automatic mentor payouts are not included in this checkout flow.
 
 ## Configure test keys
 

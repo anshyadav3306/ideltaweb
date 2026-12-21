@@ -3,7 +3,7 @@
         <a href="{{ route('student.sessions.index', ['tab' => 'upcoming']) }}" class="text-sm font-semibold text-brand-700 hover:underline">← Upcoming sessions</a>
         <section class="mt-4 rounded-2xl border border-line bg-white p-5 sm:p-7">
             <h2 class="text-xl font-extrabold text-ink">Confirm session payment</h2>
-            <p class="mt-2 text-sm text-muted">{{ $booking->enquiry?->subject?->name ?? 'Online session' }} with {{ $booking->tutor?->user?->name ?? 'your mentor' }}.</p>
+            <p class="mt-2 text-sm text-muted">{{ $booking->enquiry?->subject?->name ?? ($booking->mode?->value === 'home' ? 'Home tuition' : 'Online session') }} with {{ $booking->tutor?->user?->name ?? 'your mentor' }}.</p>
             <div class="mt-5 rounded-xl bg-[#F6F2FF] p-4">
                 <p class="text-sm text-muted">Session fee</p>
                 <p class="mt-1 text-2xl font-extrabold text-ink">₹{{ number_format($payment->amount_minor / 100, 2) }}</p>
@@ -16,6 +16,7 @@
                 <a href="{{ route('student.sessions.index', ['tab' => 'upcoming']) }}" class="mt-4 inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white">Return to session</a>
             @else
                 <p class="mt-4 text-xs leading-5 text-muted">Payment is processed by Razorpay for iDelta. iDelta does not add a platform fee.</p>
+                @if($booking->mode?->value === 'home')<p class="mt-2 text-xs leading-5 text-muted">iDelta collects this home tuition payment. Mentor payout is handled separately by iDelta.</p>@endif
                 <button id="razorpay-pay" type="button" class="mt-5 min-h-12 w-full rounded-xl bg-brand-600 px-5 font-bold text-white hover:bg-brand-700">Continue to secure payment</button>
                 <p id="razorpay-error" role="alert" class="mt-3 hidden text-sm text-brand-800"></p>
                 <form id="razorpay-verify" method="POST" action="{{ route('student.payments.verify', $booking) }}" class="hidden">@csrf
@@ -33,7 +34,7 @@
                     amount: @js($payment->amount_minor),
                     currency: @js($payment->currency),
                     name: 'iDelta',
-                    description: 'Online learning session',
+                    description: @js(($booking->mode?->value === 'home' ? 'Home tuition' : 'Online').' session'),
                     order_id: @js($payment->provider_order_id),
                     prefill: { name: @js(auth()->user()->name), email: @js(auth()->user()->email) },
                     theme: { color: '#6425D9' },
