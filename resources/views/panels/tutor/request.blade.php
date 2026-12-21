@@ -99,6 +99,12 @@
                     @csrf
                     <h3 class="font-bold text-ink">Accept and schedule</h3>
                     <div>
+                        <label for="quoted_fee" class="block text-sm font-semibold text-ink">{{ $enquiry->preferred_mode?->value === 'home' ? 'Monthly home tuition fee (₹)' : 'Confirmed session fee (₹)' }}</label>
+                        <input id="quoted_fee" name="quoted_fee" type="number" min="1" max="1000000" step="1" required value="{{ old('quoted_fee', $suggestedFee) }}"
+                            class="mt-1 min-h-11 w-full rounded-xl border border-line p-3 focus:outline-brand-600">
+                        <p class="mt-1 text-xs text-muted">{{ $suggestedFee !== null ? 'Suggested from your profile pricing. Confirm or adjust the amount before accepting.' : 'Enter the amount agreed with the student before accepting.' }}</p>
+                    </div>
+                    <div>
                         <label for="starts_at" class="block text-sm font-semibold text-ink">Session start (India time)</label>
                         <input id="starts_at" name="starts_at" type="datetime-local" required value="{{ old('starts_at') }}"
                             class="mt-1 w-full rounded-xl border border-line p-3 focus:outline-brand-600">

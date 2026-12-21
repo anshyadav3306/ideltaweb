@@ -11,10 +11,20 @@ class AcceptEnquiryRequest extends FormRequest
     {
         return [
             'starts_at' => ['required', 'date', 'after:now'],
+            'quoted_fee' => ['required', 'integer', 'between:1,1000000'],
             'meeting_link' => [
                 Rule::requiredIf($this->route('enquiry')?->preferred_mode?->value === 'online'),
                 'nullable', 'url:https', 'max:255',
             ],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'quoted_fee.required' => 'Confirm the fee before accepting this request.',
+            'quoted_fee.integer' => 'Enter the fee as a whole amount in rupees.',
+            'quoted_fee.between' => 'Enter a fee from ₹1 to ₹1,000,000.',
         ];
     }
 }

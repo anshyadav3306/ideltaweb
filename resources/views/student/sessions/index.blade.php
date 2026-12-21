@@ -43,7 +43,7 @@
                 <article class="rounded-2xl border border-line bg-white p-4 sm:p-5">
                     <div class="flex flex-wrap justify-between gap-3"><div><h3 class="font-bold text-ink">{{ $booking->tutor?->user?->name ?? 'Mentor' }}</h3><p class="mt-1 text-sm text-muted">{{ $booking->starts_at->format('D, j M Y · g:i A') }} · {{ $booking->mode->value === 'home' ? 'Home' : 'Online' }}</p></div><x-status-pill :status="$booking->status" /></div>
                     @if($paymentRequired)
-                        <p class="mt-3 text-sm font-semibold text-ink">Session fee: ₹{{ number_format($booking->quoted_fee) }}</p>
+                        <p class="mt-3 text-sm font-semibold text-ink">{{ $booking->mode?->value === 'home' ? 'Monthly home tuition fee' : 'Session fee' }}: ₹{{ number_format($booking->quoted_fee) }}</p>
                         @if($paid)<p class="mt-1 text-sm font-semibold text-green-700">Payment confirmed via Razorpay</p>
                         @else<form method="POST" action="{{ route('student.payments.start', $booking) }}" class="mt-3">@csrf<button class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Pay through iDelta · Recommended</button></form><p class="mt-2 text-xs text-muted">Secure checkout is handled by Razorpay. The session payment will be recorded on your booking.</p>@endif
                     @endif

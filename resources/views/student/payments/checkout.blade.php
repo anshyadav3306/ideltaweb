@@ -5,7 +5,7 @@
             <h2 class="text-xl font-extrabold text-ink">Confirm session payment</h2>
             <p class="mt-2 text-sm text-muted">{{ $booking->enquiry?->subject?->name ?? ($booking->mode?->value === 'home' ? 'Home tuition' : 'Online session') }} with {{ $booking->tutor?->user?->name ?? 'your mentor' }}.</p>
             <div class="mt-5 rounded-xl bg-[#F6F2FF] p-4">
-                <p class="text-sm text-muted">Session fee</p>
+                <p class="text-sm text-muted">{{ $booking->mode?->value === 'home' ? 'Monthly home tuition fee' : 'Session fee' }}</p>
                 <p class="mt-1 text-2xl font-extrabold text-ink">₹{{ number_format($payment->amount_minor / 100, 2) }}</p>
             </div>
             @if(session('status'))<p role="status" class="mt-4 rounded-xl bg-brand-50 p-3 text-sm text-brand-800">{{ session('status') }}</p>@endif

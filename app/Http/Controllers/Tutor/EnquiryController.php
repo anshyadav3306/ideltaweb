@@ -39,12 +39,22 @@ class EnquiryController extends Controller
     public function show(Enquiry $enquiry): View
     {
         $this->authorize('view', $enquiry);
-        $enquiry->load(['student', 'subject', 'classLevel', 'board', 'stream', 'locality', 'booking']);
+        $enquiry->load(['student', 'subject', 'classLevel', 'board', 'stream', 'locality', 'booking', 'tutor.rates']);
+        $suggestedFee = null;
+        if ($enquiry->preferred_mode?->value === 'home') {
+            $suggestedFee = $enquiry->tutor?->fee_home_monthly;
+        } elseif ($enquiry->preferred_mode?->value === 'online' && $enquiry->duration_minutes) {
+            $tutor = $enquiry->tutor;
+            $rate = $tutor?->rates?->firstWhere('duration_minutes', $enquiry->duration_minutes);
+            $suggestedFee = $tutor?->fee_per_minute !== null
+                ? (int) round($enquiry->duration_minutes * (float) $tutor->fee_per_minute)
+                : $rate?->fee_inr;
+        }
         $canRespond = in_array($enquiry->status, ['new', 'awaiting_tutor'], true)
             && $enquiry->tutor?->verification_status === 'approved'
             && (! $enquiry->expires_at || $enquiry->expires_at->isFuture());
 
-        return view('panels.tutor.request', compact('enquiry', 'canRespond'));
+        return view('panels.tutor.request', compact('enquiry', 'canRespond', 'suggestedFee'));
     }
 
     public function accept(AcceptEnquiryRequest $request, Enquiry $enquiry): RedirectResponse
@@ -81,24 +91,12 @@ class EnquiryController extends Controller
                 if (! $locked->preferred_mode) {
                     throw ValidationException::withMessages(['request' => 'This request has no session mode.']);
                 }
-                $quotedFee = null;
-                if ($locked->preferred_mode->value === 'online' && $locked->duration_minutes) {
-                    $tutor = $locked->tutor()->first();
-                    if ($tutor?->fee_per_minute !== null) {
-                        $quotedFee = (int) round($locked->duration_minutes * (float) $tutor->fee_per_minute);
-                    } else {
-                        $quotedFee = DB::table('tutor_rates')
-                            ->where('tutor_profile_id', $locked->tutor_profile_id)
-                            ->where('duration_minutes', $locked->duration_minutes)
-                            ->value('fee_inr');
-                    }
-                }
                 $booking = $locked->booking()->create([
                     'tutor_profile_id' => $locked->tutor_profile_id,
                     'student_id' => $locked->student_id,
                     'mode' => $locked->preferred_mode->value,
                     'duration_minutes' => $locked->duration_minutes,
-                    'quoted_fee' => $quotedFee,
+                    'quoted_fee' => $data['quoted_fee'],
                     'starts_at' => $data['starts_at'],
                     'meeting_link' => $locked->preferred_mode?->value === 'online' ? ($data['meeting_link'] ?? null) : null,
                     'status' => 'scheduled',
@@ -107,7 +105,7 @@ class EnquiryController extends Controller
                     'from_status' => null,
                     'to_status' => 'scheduled',
                     'actor_id' => auth()->id(),
-                    'note' => 'Session scheduled when mentor accepted the request.',
+                    'note' => 'Session scheduled when mentor accepted the request. Confirmed fee: ₹'.number_format((int) $data['quoted_fee']).'.',
                 ]);
             }
             $locked->update(['status' => $status]);
@@ -121,7 +119,9 @@ class EnquiryController extends Controller
 
         $enquiry->student?->notify(new PanelNotice(
             'Request '.$status,
-            'Your mentor has '.$status.' your request.',
+            $status === 'accepted'
+                ? 'Your mentor accepted and scheduled the request. Confirmed fee: ₹'.number_format((int) ($data['quoted_fee'] ?? 0)).'.'
+                : 'Your mentor has '.$status.' your request.',
             route('student.requests.show', $enquiry),
             'request_updates',
         ));
