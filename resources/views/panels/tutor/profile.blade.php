@@ -22,7 +22,7 @@
         </div>
     @endif
 
-    <form method="POST" action="{{ route('tutor.profile.update') }}" enctype="multipart/form-data" class="space-y-5">
+    <form id="mentor-profile-form" method="POST" action="{{ route('tutor.profile.update') }}" enctype="multipart/form-data" class="space-y-5">
         @csrf
         @method('PUT')
 
@@ -40,24 +40,24 @@
             <div class="mt-5 grid gap-4 sm:grid-cols-2">
                 <div>
                     <label for="headline" class="mb-1.5 block text-sm font-semibold text-ink">Profile headline</label>
-                    <input id="headline" name="headline" value="{{ old('headline', $profile->headline) }}" maxlength="160" placeholder="A short introduction for students" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100">
-                    @error('headline')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                    <input id="headline" name="headline" value="{{ old('headline', $profile->headline) }}" maxlength="160" placeholder="A short introduction for students" @class(['min-h-11 w-full rounded-xl border px-3 text-sm focus:outline-none focus:ring-2', 'border-red-500 focus:border-red-500 focus:ring-red-100' => $errors->has('headline'), 'border-line focus:border-brand-600 focus:ring-brand-100' => ! $errors->has('headline')]) @if($errors->has('headline')) aria-invalid="true" aria-describedby="headline-error" @endif>
+                    @error('headline')<p id="headline-error" role="alert" class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
                 </div>
                 <div>
                     <label for="qualification" class="mb-1.5 block text-sm font-semibold text-ink">Highest qualification</label>
-                    <input id="qualification" name="qualification" value="{{ old('qualification', $profile->qualification) }}" maxlength="160" placeholder="For example, B.Sc. Mathematics" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100">
-                    @error('qualification')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                    <input id="qualification" name="qualification" value="{{ old('qualification', $profile->qualification) }}" maxlength="160" placeholder="For example, B.Sc. Mathematics" @class(['min-h-11 w-full rounded-xl border px-3 text-sm focus:outline-none focus:ring-2', 'border-red-500 focus:border-red-500 focus:ring-red-100' => $errors->has('qualification'), 'border-line focus:border-brand-600 focus:ring-brand-100' => ! $errors->has('qualification')]) @if($errors->has('qualification')) aria-invalid="true" aria-describedby="qualification-error" @endif>
+                    @error('qualification')<p id="qualification-error" role="alert" class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
                 </div>
                 <div>
                     <label for="experience_years" class="mb-1.5 block text-sm font-semibold text-ink">Teaching experience (years)</label>
-                    <input id="experience_years" name="experience_years" type="number" min="0" max="60" required value="{{ old('experience_years', $profile->experience_years) }}" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100">
-                    @error('experience_years')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                    <input id="experience_years" name="experience_years" type="number" min="0" max="60" required value="{{ old('experience_years', $profile->experience_years) }}" @class(['min-h-11 w-full rounded-xl border px-3 text-sm focus:outline-none focus:ring-2', 'border-red-500 focus:border-red-500 focus:ring-red-100' => $errors->has('experience_years'), 'border-line focus:border-brand-600 focus:ring-brand-100' => ! $errors->has('experience_years')]) @if($errors->has('experience_years')) aria-invalid="true" aria-describedby="experience-years-error" @endif>
+                    @error('experience_years')<p id="experience-years-error" role="alert" class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
                 </div>
                 <div class="sm:col-span-2">
                     <label for="about" class="mb-1.5 block text-sm font-semibold text-ink">About your teaching</label>
-                    <textarea id="about" name="about" rows="4" maxlength="2500" class="w-full rounded-xl border border-line px-3 py-2.5 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100">{{ old('about', $profile->about) }}</textarea>
+                    <textarea id="about" name="about" rows="4" maxlength="2500" @class(['w-full rounded-xl border px-3 py-2.5 text-sm focus:outline-none focus:ring-2', 'border-red-500 focus:border-red-500 focus:ring-red-100' => $errors->has('about'), 'border-line focus:border-brand-600 focus:ring-brand-100' => ! $errors->has('about')]) @if($errors->has('about')) aria-invalid="true" aria-describedby="about-error" @endif>{{ old('about', $profile->about) }}</textarea>
                     <p class="mt-1 text-xs text-muted">Share your teaching approach and the subjects you enjoy teaching.</p>
-                    @error('about')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                    @error('about')<p id="about-error" role="alert" class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
                 </div>
             </div>
         </section>
@@ -82,7 +82,7 @@
                     refreshClasses() {
                         this.selectedClasses = [...new Set(this.rows.map((row) => String(row.class_level_id || '')).filter(Boolean))];
                     }
-                }" class="mt-4 space-y-3">
+                }" @class(['mt-4 space-y-3', 'rounded-xl border border-red-300 bg-red-50 p-2' => $errors->has('subjects') || collect($errors->keys())->contains(fn ($key) => str_starts_with($key, 'subjects.'))])>
                 <details class="group relative mb-4">
                     <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-xl border border-line bg-white px-3 text-sm font-semibold text-ink focus-visible:outline-brand-600">
                         <span x-text="selectedClasses.length ? selectedClasses.length + ' class level(s) selected' : 'Select class levels you can teach'"></span>
@@ -133,13 +133,16 @@
                         <button type="button" @click="rows.splice(index, 1); refreshClasses()" :disabled="rows.length === 1" class="min-h-11 rounded-xl px-3 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-40">Remove</button>
                     </div>
                 </template>
+                @foreach($errors->getMessages() as $errorKey => $messages)
+                    @if($errorKey === 'subjects' || str_starts_with($errorKey, 'subjects.'))<p role="alert" class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{{ implode(' ', $messages) }}</p>@endif
+                @endforeach
                 <button type="button" @click="rows.push({ subject_id: '', class_level_id: selectedClasses[0] || '', board_id: '', stream_id: '', key: Date.now() })" :disabled="rows.length >= 20" class="min-h-11 rounded-xl border border-brand-600 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50">Add a subject</button>
             </div>
         </section>
 
         <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">
             <h3 class="text-lg font-bold text-ink">Teaching options and fees</h3>
-            <fieldset class="mt-4">
+            <fieldset @class(['mt-4 rounded-xl border p-3', 'border-red-500 bg-red-50' => $errors->has('modes'), 'border-transparent' => ! $errors->has('modes')])>
                 <legend class="text-sm font-semibold text-ink">Ways you teach</legend>
                 <div class="mt-2 flex flex-wrap gap-4">
                     @foreach(['home' => 'Home tuition', 'online' => 'Online sessions'] as $value => $label)
@@ -152,12 +155,13 @@
             <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div>
                     <label for="fee_per_minute" class="mb-1.5 block text-sm font-semibold text-ink">Online fee per minute (₹)</label>
-                    <input id="fee_per_minute" name="fee_per_minute" type="number" min="1" max="16000" step="0.01" value="{{ old('fee_per_minute', $profile->fee_per_minute) }}" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm">
+                    <input id="fee_per_minute" name="fee_per_minute" type="number" min="1" max="16000" step="0.01" value="{{ old('fee_per_minute', $profile->fee_per_minute) }}" @class(['min-h-11 w-full rounded-xl border px-3 text-sm', 'border-red-500' => $errors->has('fee_per_minute') || $errors->has('rates'), 'border-line' => ! $errors->has('fee_per_minute') && ! $errors->has('rates')])>
                     @error('fee_per_minute')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                    @error('rates')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
                 </div>
                 <div>
                     <label for="fee_home_monthly" class="mb-1.5 block text-sm font-semibold text-ink">Home tuition · monthly fee (₹)</label>
-                    <input id="fee_home_monthly" name="fee_home_monthly" type="number" min="0" max="1000000" step="1" value="{{ old('fee_home_monthly', $profile->fee_home_monthly) }}" class="min-h-11 w-full rounded-xl border border-line px-3 text-sm">
+                    <input id="fee_home_monthly" name="fee_home_monthly" type="number" min="0" max="1000000" step="1" value="{{ old('fee_home_monthly', $profile->fee_home_monthly) }}" @class(['min-h-11 w-full rounded-xl border px-3 text-sm', 'border-red-500' => $errors->has('fee_home_monthly'), 'border-line' => ! $errors->has('fee_home_monthly')])>
                     @error('fee_home_monthly')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
                 </div>
             </div>
@@ -199,12 +203,15 @@
                 @endforeach
             </div>
             @error('availability')<p class="mt-2 text-sm text-red-700">{{ $message }}</p>@enderror
+            @foreach($errors->getMessages() as $errorKey => $messages)
+                @if(str_starts_with($errorKey, 'availability.'))<p role="alert" class="mt-2 text-sm text-red-700">{{ implode(' ', $messages) }}</p>@endif
+            @endforeach
         </section>
 
         <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">
             <h3 class="text-lg font-bold text-ink">Areas served</h3>
             <p class="mt-1 text-sm text-muted">Select the Navi Mumbai areas where you can teach in person.</p>
-            <div class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <div @class(['mt-3 grid gap-2 rounded-xl sm:grid-cols-2 lg:grid-cols-3', 'border border-red-300 bg-red-50 p-2' => $errors->has('locality_ids')])>
                 @foreach($localities as $locality)
                     <label class="flex min-h-11 items-center gap-2 rounded-xl border border-line px-3 text-sm text-ink"><input type="checkbox" name="locality_ids[]" value="{{ $locality->id }}" @checked(in_array($locality->id, $selectedLocalities)) class="h-4 w-4 rounded border-line text-brand-600 focus:ring-brand-600">{{ $locality->name }}</label>
                 @endforeach
@@ -237,7 +244,7 @@
                 @php($document = $profile->documents->firstWhere('type', $type))
                 <div class="rounded-xl border border-line p-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div><p class="font-semibold text-ink">{{ $label }}</p><p class="mt-1 text-xs leading-5 text-muted">{{ $document ? 'Uploaded · awaiting or completed review' : ($type === 'teaching_certificate' ? 'Optional' : 'Required before submission') }}</p><p class="mt-2 max-w-3xl text-sm leading-5 text-muted">{{ $documentGuidance[$type] }}</p></div>
+                        <div><p class="font-semibold text-ink">{{ $label }}</p><p class="mt-1 text-xs leading-5 text-muted">{{ $document ? 'Uploaded · awaiting or completed review' : ($type === 'teaching_certificate' ? 'Optional' : 'Required before submission') }}</p><p class="mt-2 max-w-3xl text-sm leading-5 text-muted">{{ $documentGuidance[$type] }}</p>@error($type)<p role="alert" class="mt-2 text-sm font-medium text-red-700">{{ $message }}</p>@enderror</div>
                         @if($document)<x-status-pill :status="$document->status" />@endif
                     </div>
                     <form method="POST" action="{{ route('tutor.profile.documents.store') }}" enctype="multipart/form-data" class="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
@@ -259,7 +266,7 @@
         @elseif($profile->verification_status === 'approved')
             <button type="button" disabled class="min-h-11 cursor-not-allowed rounded-xl bg-[#F6F2FF] px-4 text-sm font-semibold text-muted">Approved</button>
         @else
-            <form method="POST" action="{{ route('tutor.profile.submit') }}">@csrf<button type="submit" class="min-h-11 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Submit profile</button></form>
+            <button type="submit" form="mentor-profile-form" name="submit_for_review" value="1" class="min-h-11 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Save and submit for review</button>
         @endif
     </section>
 </x-layouts.tutor>

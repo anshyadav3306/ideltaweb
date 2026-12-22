@@ -28,6 +28,7 @@ class UpdateMentorProfileRequest extends FormRequest
             'qualification' => ['nullable', 'string', 'max:160'],
             'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'experience_years' => ['required', 'integer', 'between:0,60'],
+            'submit_for_review' => ['sometimes', 'boolean'],
             'modes' => ['required', 'array', 'min:1'],
             'modes.*' => ['required', 'in:home,online'],
             'fee_home_monthly' => ['nullable', 'integer', 'between:0,1000000'],

@@ -18,6 +18,11 @@ class SubmitProfileController extends Controller
 {
     public function __invoke(Request $request): RedirectResponse
     {
+        return $this->submit($request);
+    }
+
+    public function submit(Request $request): RedirectResponse
+    {
         $profileId = $request->user()->tutorProfile?->id;
         abort_unless($profileId, 404);
 
@@ -32,36 +37,36 @@ class SubmitProfileController extends Controller
 
             $profile->load(['subjects', 'localities', 'rates', 'documents']);
             $errors = [];
-            if (! $request->user()->hasVerifiedEmail()) $errors[] = 'Verify your email before submitting your profile.';
-            if (blank($profile->headline)) $errors[] = 'Add a profile headline.';
-            if (blank($profile->qualification)) $errors[] = 'Add your qualification.';
-            if (blank($profile->about)) $errors[] = 'Add a short description of your teaching.';
-            if ($profile->subjects->isEmpty()) $errors[] = 'Add at least one subject and class level.';
+            if (! $request->user()->hasVerifiedEmail()) $errors['email'][] = 'Verify your email before submitting your profile.';
+            if (blank($profile->headline)) $errors['headline'][] = 'Add a profile headline.';
+            if (blank($profile->qualification)) $errors['qualification'][] = 'Add your qualification.';
+            if (blank($profile->about)) $errors['about'][] = 'Add a short description of your teaching.';
+            if ($profile->subjects->isEmpty()) $errors['subjects'][] = 'Add at least one subject and class level.';
             foreach ($profile->subjects as $subject) {
                 $assignment = $subject->pivot;
                 if (! SchoolSubjectCatalogue::offers($subject->id, $assignment->class_level_id, $assignment->board_id, $assignment->stream_id)) {
-                    $errors[] = 'Update your subject choices with the correct board and stream before submitting.';
+                    $errors['subjects'][] = 'Update your subject choices with the correct board and stream before submitting.';
                     break;
                 }
             }
 
             $modes = $profile->modes ?? [];
-            if (in_array('home', $modes, true) && ($profile->fee_home_monthly < 1 || $profile->localities->isEmpty())) {
-                $errors[] = 'For home tuition, add a monthly fee and at least one service area.';
+            if (in_array('home', $modes, true) && $profile->fee_home_monthly < 1) {
+                $errors['fee_home_monthly'][] = 'Add a monthly home tuition fee.';
             }
+            if (in_array('home', $modes, true) && $profile->localities->isEmpty()) $errors['locality_ids'][] = 'Choose at least one home tuition service area.';
             if (in_array('online', $modes, true) && ! $profile->rates->contains(fn ($rate) => $rate->fee_inr > 0)) {
-                $errors[] = 'For online sessions, add at least one session fee.';
+                $errors['fee_per_minute'][] = 'Add an online fee per minute or a session fee.';
             }
 
             foreach (['identity_document', 'qualification_document'] as $requiredType) {
                 $document = $profile->documents->firstWhere('type', $requiredType);
                 if (! $document || $document->status === 'rejected' || ! Storage::disk('local')->exists($document->file_path)) {
-                    $errors[] = 'Upload or replace your identity and qualification documents before submitting.';
-                    break;
+                    $errors[$requiredType][] = 'Upload this document before submitting.';
                 }
             }
 
-            if ($errors) throw ValidationException::withMessages(['profile' => $errors]);
+            if ($errors) throw ValidationException::withMessages($errors);
 
             $profile->update(['verification_status' => 'pending', 'rejection_reason' => null]);
             $admins = User::query()->whereIn('role', ['admin', 'staff'])->where('status', 'active')->get();

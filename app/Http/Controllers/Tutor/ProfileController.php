@@ -149,6 +149,10 @@ class ProfileController extends Controller
 
         if ($avatarPath && $oldAvatar) Storage::disk('public')->delete($oldAvatar);
 
+        if ($request->boolean('submit_for_review')) {
+            return app(SubmitProfileController::class)->submit($request);
+        }
+
         return back()->with('status', $wasApproved
             ? 'Profile changes saved. Your profile is hidden from new students until you submit it and it is approved again.'
             : 'Mentor profile saved as a draft. Submit it for review when your profile and documents are ready.');
