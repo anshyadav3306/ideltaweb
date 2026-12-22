@@ -8,6 +8,7 @@ use App\Models\Review;
 use App\Models\TutorProfile;
 use App\Models\RefundRequest;
 use App\Models\Payment;
+use App\Models\TutorDocument;
 
 class AdminAttention
 {
@@ -19,6 +20,7 @@ class AdminAttention
         $items = [
             ['label' => 'Open enquiries', 'count' => Enquiry::whereIn('status', ['new', 'awaiting_tutor'])->count(), 'route' => 'admin.requests', 'filters' => ['queue' => 'open']],
             ['label' => 'Mentor applications', 'count' => TutorProfile::where('verification_status', 'pending')->count(), 'route' => 'admin.mentors.index', 'filters' => ['status' => 'pending']],
+            ['label' => 'Mentor documents to review', 'count' => TutorDocument::where('status', 'pending')->whereHas('tutor', fn ($mentors) => $mentors->where('verification_status', 'pending'))->count(), 'route' => 'admin.mentors.index', 'filters' => ['status' => 'pending']],
             ['label' => 'Reviews awaiting approval', 'count' => Review::where('status', 'pending')->count(), 'route' => 'admin.reviews', 'filters' => ['status' => 'pending']],
             ['label' => 'New contact messages', 'count' => ContactMessage::where('status', 'new')->count(), 'route' => 'admin.messages', 'filters' => ['status' => 'new']],
             ['label' => 'Refunds to review', 'count' => RefundRequest::where('status', 'pending')->count(), 'route' => 'admin.refunds', 'filters' => []],

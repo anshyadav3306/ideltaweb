@@ -59,20 +59,32 @@
             <p class="mt-1 text-sm text-muted">Open each submitted document before recording a review.</p>
             <div class="mt-4 divide-y divide-line">
                 @forelse($mentor->documents as $document)
-                    <div class="flex flex-wrap items-center justify-between gap-3 py-4">
-                        <div>
-                            <p class="font-semibold text-ink">{{ str($document->type)->replace('_', ' ')->title() }}</p>
-                            <a href="{{ route('admin.documents.show', $document) }}" target="_blank" rel="noopener"
-                                class="text-sm font-semibold text-brand-700 underline">Open document</a>
+                    @php($extension = strtolower(pathinfo($document->file_path, PATHINFO_EXTENSION)))
+                    <div class="space-y-3 py-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <p class="font-semibold text-ink">{{ str($document->type)->replace('_', ' ')->title() }}</p>
+                                <a href="{{ route('admin.documents.show', $document) }}" target="_blank" rel="noopener noreferrer"
+                                    class="text-sm font-semibold text-brand-700 underline">Open document in a new tab</a>
+                            </div>
+                            <x-status-pill :status="$document->status" />
+                            @if($document->status === 'pending')
+                                <form method="POST" action="{{ route('admin.documents.review', $document) }}" class="flex gap-2">
+                                    @csrf
+                                    <button name="status" value="approved" class="min-h-11 rounded-xl bg-brand-600 px-3 text-sm font-semibold text-white">Approve</button>
+                                    <button name="status" value="rejected" class="min-h-11 rounded-xl border border-brand-600 px-3 text-sm font-semibold text-brand-700">Reject</button>
+                                </form>
+                            @endif
                         </div>
-                        <x-status-pill :status="$document->status" />
-                        @if($document->status === 'pending')
-                            <form method="POST" action="{{ route('admin.documents.review', $document) }}" class="flex gap-2">
-                                @csrf
-                                <button name="status" value="approved" class="min-h-11 rounded-xl bg-brand-600 px-3 text-sm font-semibold text-white">Approve</button>
-                                <button name="status" value="rejected" class="min-h-11 rounded-xl border border-brand-600 px-3 text-sm font-semibold text-brand-700">Reject</button>
-                            </form>
-                        @endif
+                        <div class="overflow-hidden rounded-xl border border-line bg-[#F6F2FF]">
+                            @if($extension === 'pdf')
+                                <iframe src="{{ route('admin.documents.show', $document) }}" title="{{ str($document->type)->replace('_', ' ')->title() }} PDF preview" class="h-[min(70vh,48rem)] w-full bg-white"></iframe>
+                            @elseif(in_array($extension, ['jpg', 'jpeg', 'png'], true))
+                                <img src="{{ route('admin.documents.show', $document) }}" alt="Uploaded {{ str($document->type)->replace('_', ' ') }} document" class="mx-auto max-h-[70vh] max-w-full object-contain">
+                            @else
+                                <p class="p-4 text-sm text-muted">This file type cannot be previewed.</p>
+                            @endif
+                        </div>
                     </div>
                 @empty
                     <p class="text-sm text-muted">No documents submitted.</p>

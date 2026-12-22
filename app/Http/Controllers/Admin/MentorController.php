@@ -65,11 +65,23 @@ class MentorController extends Controller
         return view('panels.admin.mentor', compact('tutorProfile', 'assignments', 'availability') + ['mentor' => $tutorProfile]);
     }
 
-    public function document(TutorDocument $document)
+    public function document(TutorDocument $document): \Symfony\Component\HttpFoundation\Response
     {
         abort_unless(Storage::disk('local')->exists($document->file_path), 404);
+        $extension = strtolower(pathinfo($document->file_path, PATHINFO_EXTENSION));
+        abort_unless(in_array($extension, ['pdf', 'jpg', 'jpeg', 'png'], true), 404);
+        $contentType = match ($extension) {
+            'pdf' => 'application/pdf',
+            'jpg', 'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+        };
 
-        return Storage::disk('local')->response($document->file_path);
+        return response()->file(Storage::disk('local')->path($document->file_path), [
+            'Content-Type' => $contentType,
+            'Content-Disposition' => 'inline; filename="mentor-verification-document.'.$extension.'"',
+            'Cache-Control' => 'private, no-store',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     public function reviewDocument(DocumentReviewRequest $request, TutorDocument $document): RedirectResponse
