@@ -30,7 +30,7 @@
             </div>
             <div x-data="{ open: false }" class="relative">
                 <button type="button" @click="open = !open" :aria-expanded="open" aria-label="Open account menu" class="flex min-h-11 items-center gap-2 rounded-xl px-2 py-1.5 text-left hover:bg-brand-50 sm:px-3">
-                    <x-avatar :name="$user->name" :photo="$user->avatar_path" size="h-8 w-8" />
+                    <x-avatar :name="$user->name" :photo="$user->avatar_path" :user-id="$user->id" size="h-8 w-8" />
                     <span class="hidden max-w-40 truncate text-sm font-semibold text-ink sm:block">{{ $user->name }}</span>
                     <svg class="hidden h-4 w-4 text-muted sm:block" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 7.22a.75.75 0 0 1 1.06 0L10 10.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 8.28a.75.75 0 0 1 0-1.06z" clip-rule="evenodd"/></svg>
                 </button>

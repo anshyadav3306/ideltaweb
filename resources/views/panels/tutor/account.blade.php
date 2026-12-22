@@ -3,12 +3,17 @@
     @if($errors->any())<div role="alert" class="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">{{ $errors->first() }}</div>@endif
 
     <div class="max-w-3xl space-y-5">
-        <form method="POST" action="{{ route('tutor.account.update') }}" enctype="multipart/form-data" class="space-y-4 rounded-2xl border border-line bg-white p-5 sm:p-7">@csrf @method('PATCH')
+        <form method="POST" action="{{ route('tutor.account.photo.update') }}" enctype="multipart/form-data" class="space-y-4 rounded-2xl border border-line bg-white p-5 sm:p-7">@csrf @method('PATCH')
+            <div class="flex flex-wrap items-center gap-4"><x-avatar :name="$mentor->name" :photo="$mentor->avatar_path" :user-id="$mentor->id" size="h-16 w-16"/><div class="min-w-0 flex-1"><label for="avatar" class="mb-1 block text-sm font-semibold text-ink">Profile photo</label><input id="avatar" type="file" name="avatar" accept="image/jpeg,image/png,image/webp" class="block min-h-11 w-full rounded-xl border border-line p-2 text-sm">@error('avatar')<p role="alert" class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror<p class="mt-1 text-xs text-muted">JPG, PNG or WebP, up to 2 MB.</p></div>
+                @if($mentor->avatar_path)<label class="flex min-h-11 items-center gap-2 text-sm text-ink"><input type="checkbox" name="remove_avatar" value="1" class="size-4 rounded border-line text-brand-600">Remove current photo</label>@endif
+                <button class="min-h-11 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Save photo</button>
+            </div>
+        </form>
+        <form method="POST" action="{{ route('tutor.account.update') }}" class="space-y-4 rounded-2xl border border-line bg-white p-5 sm:p-7">@csrf @method('PATCH')
             <div><h3 class="text-lg font-bold text-ink">Personal details</h3><p class="mt-1 text-sm text-muted">Changing your email address sends a new verification link.</p></div>
             <div><label for="name" class="mb-1 block text-sm font-semibold text-ink">Full name</label><input id="name" name="name" required maxlength="255" autocomplete="name" value="{{ old('name', $mentor->name) }}" class="min-h-11 w-full rounded-xl border border-line px-3">@error('name')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror</div>
             <div><label for="email" class="mb-1 block text-sm font-semibold text-ink">Email address</label><input id="email" type="email" name="email" required autocomplete="email" value="{{ old('email', $mentor->email) }}" class="min-h-11 w-full rounded-xl border border-line px-3">@error('email')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror</div>
             <div><label for="phone" class="mb-1 block text-sm font-semibold text-ink">Phone number</label><input id="phone" name="phone" maxlength="20" autocomplete="tel" value="{{ old('phone', $mentor->phone) }}" class="min-h-11 w-full rounded-xl border border-line px-3">@error('phone')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror</div>
-            <div><label for="avatar" class="mb-1 block text-sm font-semibold text-ink">Profile photo (optional)</label><input id="avatar" type="file" name="avatar" accept="image/jpeg,image/png,image/webp" class="block min-h-11 w-full rounded-xl border border-line p-2 text-sm">@error('avatar')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror</div>
             <button class="min-h-11 rounded-xl bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700">Save personal details</button>
         </form>
 

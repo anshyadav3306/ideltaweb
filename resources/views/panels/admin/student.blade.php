@@ -2,7 +2,7 @@
     <div class="mx-auto max-w-5xl space-y-6">
         <a href="{{ route('admin.students') }}" class="text-sm font-semibold text-brand-700 hover:underline">← All students</a>
         <section class="rounded-2xl border border-line bg-white p-5 sm:p-6">
-            <div class="flex flex-wrap items-start justify-between gap-4"><div class="flex items-center gap-3"><x-avatar :name="$user->name" :photo="$user->avatar_path" size="h-12 w-12"/><div><h2 class="text-2xl font-extrabold text-ink">{{ $user->name }}</h2><p class="mt-1 break-all text-sm text-muted">{{ $user->email }}</p></div></div><x-status-pill :status="$user->status"/></div>
+            <div class="flex flex-wrap items-start justify-between gap-4"><div class="flex items-center gap-3"><x-avatar :name="$user->name" :photo="$user->avatar_path" :user-id="$user->id" size="h-12 w-12"/><div><h2 class="text-2xl font-extrabold text-ink">{{ $user->name }}</h2><p class="mt-1 break-all text-sm text-muted">{{ $user->email }}</p></div></div><x-status-pill :status="$user->status"/></div>
             <dl class="mt-6 grid gap-4 border-t border-line pt-5 text-sm sm:grid-cols-2 lg:grid-cols-3">
                 <div><dt class="text-muted">Phone</dt><dd class="mt-1 font-semibold text-ink">{{ $user->phone ?: 'Not provided' }}</dd></div>
                 <div><dt class="text-muted">Email verification</dt><dd class="mt-1 font-semibold text-ink">{{ $user->hasVerifiedEmail() ? 'Verified' : 'Not verified' }}</dd></div>

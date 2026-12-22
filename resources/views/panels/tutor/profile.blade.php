@@ -22,21 +22,27 @@
         </div>
     @endif
 
-    <form id="mentor-profile-form" method="POST" action="{{ route('tutor.profile.update') }}" enctype="multipart/form-data" class="space-y-5">
+    <form method="POST" action="{{ route('tutor.account.photo.update') }}" enctype="multipart/form-data" class="mb-5 rounded-2xl border border-line bg-white p-5 sm:p-7">
+        @csrf @method('PATCH')
+        <div class="flex flex-wrap items-center gap-4">
+            <x-avatar :name="auth()->user()->name" :photo="auth()->user()->avatar_path" :user-id="auth()->user()->id" size="h-16 w-16" />
+            <div class="min-w-0 flex-1">
+                <label for="mentor-profile-photo" class="mb-1.5 block text-sm font-semibold text-ink">Profile photo</label>
+                <input id="mentor-profile-photo" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" class="block min-h-11 w-full rounded-xl border border-line bg-white p-2 text-sm text-ink file:mr-3 file:rounded-lg file:border-0 file:bg-brand-100 file:px-3 file:py-2 file:font-semibold file:text-brand-800">
+                <p class="mt-1 text-xs text-muted">Choose a JPG, PNG or WebP photo up to 2 MB. You can replace or remove it here.</p>
+                @error('avatar')<p role="alert" class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+            </div>
+            @if(auth()->user()->avatar_path)<label class="flex min-h-11 items-center gap-2 text-sm text-ink"><input type="checkbox" name="remove_avatar" value="1" class="size-4 rounded border-line text-brand-600">Remove current photo</label>@endif
+            <button class="min-h-11 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Save photo</button>
+        </div>
+    </form>
+
+    <form id="mentor-profile-form" method="POST" action="{{ route('tutor.profile.update') }}" class="space-y-5">
         @csrf
         @method('PUT')
 
         <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">
             <h3 class="text-lg font-bold text-ink">About you</h3>
-            <div class="mt-4 flex flex-wrap items-center gap-4 rounded-xl border border-line p-4">
-                <x-avatar :name="auth()->user()->name" :photo="auth()->user()->avatar_path" size="h-16 w-16" />
-                <div class="min-w-0 flex-1">
-                    <label for="mentor-profile-photo" class="mb-1.5 block text-sm font-semibold text-ink">Profile photo</label>
-                    <input id="mentor-profile-photo" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" class="block min-h-11 w-full rounded-xl border border-line bg-white p-2 text-sm text-ink file:mr-3 file:rounded-lg file:border-0 file:bg-brand-100 file:px-3 file:py-2 file:font-semibold file:text-brand-800">
-                    <p class="mt-1 text-xs text-muted">Optional · JPG, PNG or WebP, up to 2 MB. Choose a file and save your profile to update it.</p>
-                    @error('avatar')<p role="alert" class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
-                </div>
-            </div>
             <div class="mt-5 grid gap-4 sm:grid-cols-2">
                 <div>
                     <label for="headline" class="mb-1.5 block text-sm font-semibold text-ink">Profile headline</label>

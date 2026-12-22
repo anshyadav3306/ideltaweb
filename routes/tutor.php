@@ -19,6 +19,7 @@ Route::post('/requests/{enquiry}/decline', [EnquiryController::class, 'decline']
 Route::post('/availability', AvailabilityController::class)->name('availability');
 Route::get('/account', [AccountController::class, 'show'])->name('account');
 Route::patch('/account', [AccountController::class, 'update'])->name('account.update');
+Route::patch('/account/photo', [AccountController::class, 'updatePhoto'])->name('account.photo.update');
 Route::patch('/account/password', [AccountController::class, 'updatePassword'])->name('account.password');
 Route::patch('/account/notifications', [AccountController::class, 'updateNotifications'])->name('account.notifications');
 Route::get('/sessions', [DashboardController::class, 'sessions'])->name('sessions');

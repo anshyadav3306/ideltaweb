@@ -78,7 +78,7 @@
                 @php($minuteRate = $tutor->listedMinuteRate())
                 <article class="flex flex-wrap gap-4 p-4 sm:flex-nowrap sm:gap-5 sm:p-6">
                     <div class="flex w-16 shrink-0 flex-col items-center gap-2">
-                        <x-avatar :name="$tutor->user->name" :photo="$tutor->user->avatar_path" size="h-16 w-16" />
+                        <x-avatar :name="$tutor->user->name" :photo="$tutor->user->avatar_path" :user-id="$tutor->user->id" size="h-16 w-16" />
                         @if($tutor->experience_years > 0)
                             <span class="text-center text-xs text-muted">{{ $tutor->experience_years }} yrs</span>
                         @endif

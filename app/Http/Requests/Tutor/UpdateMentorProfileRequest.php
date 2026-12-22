@@ -26,7 +26,6 @@ class UpdateMentorProfileRequest extends FormRequest
             'headline' => ['nullable', 'string', 'max:160'],
             'about' => ['nullable', 'string', 'max:2500'],
             'qualification' => ['nullable', 'string', 'max:160'],
-            'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'experience_years' => ['required', 'integer', 'between:0,60'],
             'submit_for_review' => ['sometimes', 'boolean'],
             'modes' => ['required', 'array', 'min:1'],

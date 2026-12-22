@@ -8,7 +8,7 @@
     <article class="overflow-hidden rounded-3xl border border-[#E6E1F2] bg-white shadow-sm">
         <header class="bg-[#F6F2FF] p-5 sm:p-8">
             <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-                <div class="flex items-start gap-4"><x-avatar :name="$tutor->user->name" :photo="$tutor->user->avatar_path" /><div><h1 class="text-2xl font-extrabold text-[#1B1836] sm:text-3xl">{{ $tutor->user->name }}</h1>@if($tutor->headline)<p class="mt-2 text-[#5F5B7A]">{{ $tutor->headline }}</p>@endif<p class="mt-2 inline-flex rounded-full border border-[#E6E1F2] bg-white px-3 py-1 text-xs font-semibold text-[#6425D9]">Identity and qualifications checked</p></div></div>
+                <div class="flex items-start gap-4"><x-avatar :name="$tutor->user->name" :photo="$tutor->user->avatar_path" :user-id="$tutor->user->id" /><div><h1 class="text-2xl font-extrabold text-[#1B1836] sm:text-3xl">{{ $tutor->user->name }}</h1>@if($tutor->headline)<p class="mt-2 text-[#5F5B7A]">{{ $tutor->headline }}</p>@endif<p class="mt-2 inline-flex rounded-full border border-[#E6E1F2] bg-white px-3 py-1 text-xs font-semibold text-[#6425D9]">Identity and qualifications checked</p></div></div>
                 <div class="flex flex-wrap gap-2">
                     @if(in_array('online', $tutor->modes ?? [], true))
                         <a href="{{ route('mentors.book-demo', $tutor->slug) }}" class="inline-flex min-h-11 items-center rounded-xl bg-[#6425D9] px-5 text-sm font-semibold text-white hover:bg-[#5018B5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6425D9]">Book Demo</a>

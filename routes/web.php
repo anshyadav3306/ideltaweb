@@ -7,9 +7,11 @@ use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\Student\RequestController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\TutorDirectoryController;
+use App\Http\Controllers\AvatarController;
 
 Route::view('/', 'home')->name('home');
 Route::get('/tutors', [TutorDirectoryController::class, 'index'])->name('tutors');
+Route::get('/avatars/{user}', [AvatarController::class, 'show'])->name('avatars.show');
 Route::get('/find-tutors', [TutorDirectoryController::class, 'index']);
 Route::get('/mentors/{slug}', [TutorDirectoryController::class, 'show'])->name('mentors.show');
 Route::get('/mentors/{slug}/book-demo', [TutorDirectoryController::class, 'bookDemo'])->middleware('auth')->name('mentors.book-demo');

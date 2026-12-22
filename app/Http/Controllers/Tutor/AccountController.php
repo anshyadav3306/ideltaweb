@@ -34,16 +34,10 @@ class AccountController extends Controller
     {
         $mentor = $request->user();
         $data = $request->validated();
-        $avatar = $request->file('avatar');
-        unset($data['avatar']);
         $emailChanged = $data['email'] !== $mentor->email;
-        $oldAvatar = $mentor->avatar_path;
-        $newAvatar = $avatar?->store('avatars/'.$mentor->id, 'public');
         $mentor->fill(Arr::only($data, ['name', 'email', 'phone']));
         if ($emailChanged) $mentor->email_verified_at = null;
-        if ($newAvatar) $mentor->avatar_path = $newAvatar;
         $mentor->save();
-        if ($newAvatar && $oldAvatar) Storage::disk('public')->delete($oldAvatar);
 
         if ($emailChanged) {
             $mentor->sendEmailVerificationNotification();
@@ -52,6 +46,37 @@ class AccountController extends Controller
         }
 
         return back()->with('status', 'Your account details were updated.');
+    }
+
+    public function updatePhoto(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'avatar' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'remove_avatar' => ['nullable', 'boolean'],
+        ]);
+        $mentor = $request->user();
+        $upload = $request->file('avatar');
+        $remove = $request->boolean('remove_avatar');
+        if (! $upload && ! $remove) {
+            return back()->withErrors(['avatar' => 'Choose a photo to upload or select Remove current photo.']);
+        }
+
+        $oldAvatar = $mentor->avatar_path;
+        $newAvatar = $upload?->store('avatars/'.$mentor->id, 'public');
+        if ($upload && ! $newAvatar) {
+            return back()->withErrors(['avatar' => 'The photo could not be saved. Please try again.']);
+        }
+
+        try {
+            $mentor->forceFill(['avatar_path' => $newAvatar ?: null])->save();
+        } catch (\Throwable $exception) {
+            if ($newAvatar) Storage::disk('public')->delete($newAvatar);
+            throw $exception;
+        }
+
+        if ($oldAvatar && $oldAvatar !== $newAvatar) Storage::disk('public')->delete($oldAvatar);
+
+        return back()->with('status', $newAvatar ? 'Profile photo updated.' : 'Profile photo removed.');
     }
 
     public function updatePassword(UpdateMentorPasswordRequest $request): RedirectResponse
