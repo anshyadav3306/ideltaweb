@@ -224,14 +224,14 @@
 
     @php($requiredDocuments = ['identity_document' => 'Identity document', 'qualification_document' => 'Qualification document', 'teaching_certificate' => 'Teaching certificate (optional)'])
     @php($documentGuidance = [
-        'identity_document' => 'Upload one government photo ID, such as a passport, driving licence, voter ID, or PAN card. A masked Aadhaar may be used if you prefer.',
-        'qualification_document' => 'Upload proof of your highest qualification, such as a degree or diploma certificate, or a final marksheet that shows the qualification awarded.',
-        'teaching_certificate' => 'Optional: upload a teaching credential such as B.Ed, D.El.Ed, CTET/TET, or a relevant teacher-training certificate.',
+        'identity_document' => 'Passport, driving licence, voter ID, PAN card, or masked Aadhaar.',
+        'qualification_document' => 'Degree or diploma certificate, or final marksheet.',
+        'teaching_certificate' => 'Optional: B.Ed, D.El.Ed, CTET/TET, or teaching course certificate.',
     ])
     <section class="mt-5 rounded-2xl border border-line bg-white p-5 sm:p-7">
         <h3 class="text-lg font-bold text-ink">Verification documents</h3>
         <p class="mt-1 text-sm text-muted">Files are stored privately and shared only with the iDelta review team. PDF, JPG, or PNG up to 5 MB.</p>
-        <p class="mt-2 text-xs leading-5 text-muted">Upload only the requested document type. Do not upload bank details, passwords, or another person’s documents.</p>
+        <p class="mt-2 text-xs leading-5 text-muted">Upload only these documents. No bank details, passwords, or other people’s documents.</p>
         <div class="mt-4 space-y-3">
             @foreach($requiredDocuments as $type => $label)
                 @php($document = $profile->documents->firstWhere('type', $type))
