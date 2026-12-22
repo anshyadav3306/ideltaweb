@@ -6,6 +6,8 @@ use App\Models\ContactMessage;
 use App\Models\Enquiry;
 use App\Models\Review;
 use App\Models\TutorProfile;
+use App\Models\RefundRequest;
+use App\Models\Payment;
 
 class AdminAttention
 {
@@ -19,6 +21,8 @@ class AdminAttention
             ['label' => 'Mentor applications', 'count' => TutorProfile::where('verification_status', 'pending')->count(), 'route' => 'admin.mentors.index', 'filters' => ['status' => 'pending']],
             ['label' => 'Reviews awaiting approval', 'count' => Review::where('status', 'pending')->count(), 'route' => 'admin.reviews', 'filters' => ['status' => 'pending']],
             ['label' => 'New contact messages', 'count' => ContactMessage::where('status', 'new')->count(), 'route' => 'admin.messages', 'filters' => ['status' => 'new']],
+            ['label' => 'Refunds to review', 'count' => RefundRequest::where('status', 'pending')->count(), 'route' => 'admin.refunds', 'filters' => []],
+            ['label' => 'Mentor payouts to record', 'count' => Payment::where('status', 'paid')->whereDoesntHave('payout')->whereDoesntHave('refundRequest', fn ($refunds) => $refunds->whereIn('status', ['pending', 'approved', 'refunded']))->count(), 'route' => 'admin.payments', 'filters' => []],
         ];
         $attributes->set('idelta.admin_attention', $items);
         return $items;

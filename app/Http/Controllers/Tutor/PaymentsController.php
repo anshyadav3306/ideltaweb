@@ -14,7 +14,7 @@ class PaymentsController extends Controller
         $profileId = $request->user()->tutorProfile?->id;
         $payments = Payment::query()
             ->where('tutor_profile_id', $profileId ?? 0)
-            ->with(['student', 'booking.enquiry.subject'])
+            ->with(['student', 'booking.enquiry.subject', 'payout'])
             ->latest()
             ->paginate(15);
 

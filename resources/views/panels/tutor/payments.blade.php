@@ -5,7 +5,7 @@
     </div>
 
     <div class="mb-6 rounded-2xl border border-brand-200 bg-brand-50 p-4 text-sm leading-6 text-brand-800">
-        This page shows payments collected by iDelta. Mentor payouts are handled separately and are not recorded as paid out here.
+        Student payments are collected by iDelta. The admin team records mentor payouts after sending them manually; this page does not mean the displayed amount has been paid to you.
     </div>
 
     <div class="mb-6 grid gap-4 sm:grid-cols-2">
@@ -29,6 +29,7 @@
                             <p class="font-bold text-ink">₹{{ number_format($payment->amount_minor / 100, 2) }}</p>
                             <p class="mt-1 text-sm font-semibold {{ $payment->status === 'paid' ? 'text-green-700' : 'text-muted' }}">{{ str($payment->status)->replace('_', ' ')->title() }}</p>
                             @if($payment->paid_at)<p class="mt-1 text-xs text-muted">Paid {{ $payment->paid_at->format('j M Y · g:i A') }}</p>@endif
+                            @if($payment->status === 'paid')<p class="mt-1 text-xs {{ $payment->payout ? 'font-semibold text-green-700' : 'text-muted' }}">{{ $payment->payout ? 'Mentor payout recorded' : 'Mentor payout not yet recorded' }}</p>@endif
                         </div>
                     </div>
                 </article>

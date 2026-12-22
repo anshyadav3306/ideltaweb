@@ -106,9 +106,23 @@
                     </div>
                     <div>
                         <label for="starts_at" class="block text-sm font-semibold text-ink">Session start (India time)</label>
+                        @if($enquiry->preferred_mode?->value === 'home')<p class="mt-1 text-xs text-muted">Choose the first tuition date and time. This weekly schedule runs for one month; the student can request another month manually.</p>@endif
                         <input id="starts_at" name="starts_at" type="datetime-local" required value="{{ old('starts_at') }}"
                             class="mt-1 w-full rounded-xl border border-line p-3 focus:outline-brand-600">
+                        @error('starts_at')<p role="alert" class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
                     </div>
+                    @if($enquiry->preferred_mode?->value === 'home')
+                        <fieldset class="rounded-xl border border-line p-3">
+                            <legend class="px-1 text-sm font-semibold text-ink">Weekly tuition days</legend>
+                            <p class="mb-2 text-xs text-muted">Choose from the days the student can attend.</p>
+                            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                                @foreach($enquiry->preferred_weekdays ?? [] as $weekday)
+                                    <label class="flex min-h-10 items-center gap-2 rounded-lg border border-line px-3 text-sm text-ink"><input type="checkbox" name="recurring_weekdays[]" value="{{ $weekday }}" @checked(in_array($weekday, old('recurring_weekdays', []), true)) class="size-4 rounded border-line text-brand-600">{{ $weekday }}</label>
+                                @endforeach
+                            </div>
+                            @error('recurring_weekdays')<p role="alert" class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
+                        </fieldset>
+                    @endif
                     @if($enquiry->preferred_mode?->value === 'online')
                         <div>
                             <label for="meeting_link" class="block text-sm font-semibold text-ink">Meeting link</label>

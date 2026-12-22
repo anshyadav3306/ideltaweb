@@ -12,6 +12,8 @@ class AcceptEnquiryRequest extends FormRequest
         return [
             'starts_at' => ['required', 'date', 'after:now'],
             'quoted_fee' => ['required', 'integer', 'between:1,1000000'],
+            'recurring_weekdays' => [Rule::requiredIf($this->route('enquiry')?->preferred_mode?->value === 'home'), 'array', 'min:1'],
+            'recurring_weekdays.*' => ['required', 'string', Rule::in(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'])],
             'meeting_link' => [
                 Rule::requiredIf($this->route('enquiry')?->preferred_mode?->value === 'online'),
                 'nullable', 'url:https', 'max:255',

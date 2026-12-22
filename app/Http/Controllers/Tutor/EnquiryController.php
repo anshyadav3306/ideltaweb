@@ -91,13 +91,25 @@ class EnquiryController extends Controller
                 if (! $locked->preferred_mode) {
                     throw ValidationException::withMessages(['request' => 'This request has no session mode.']);
                 }
+                $recurringWeekdays = $locked->preferred_mode->value === 'home'
+                    ? array_values(array_intersect($data['recurring_weekdays'] ?? [], $locked->preferred_weekdays ?? []))
+                    : [];
+                if ($locked->preferred_mode->value === 'home' && count($recurringWeekdays) === 0) {
+                    throw ValidationException::withMessages(['recurring_weekdays' => 'Choose at least one day the student said they can attend.']);
+                }
+                $startsAt = \Illuminate\Support\Carbon::parse($data['starts_at']);
+                if ($locked->preferred_mode->value === 'home' && ! in_array($startsAt->format('l'), $recurringWeekdays, true)) {
+                    throw ValidationException::withMessages(['starts_at' => 'Set the first tuition date on one of the selected recurring weekdays.']);
+                }
                 $booking = $locked->booking()->create([
                     'tutor_profile_id' => $locked->tutor_profile_id,
                     'student_id' => $locked->student_id,
                     'mode' => $locked->preferred_mode->value,
                     'duration_minutes' => $locked->duration_minutes,
                     'quoted_fee' => $data['quoted_fee'],
-                    'starts_at' => $data['starts_at'],
+                    'starts_at' => $startsAt,
+                    'recurring_weekdays' => $recurringWeekdays ?: null,
+                    'schedule_ends_at' => $locked->preferred_mode->value === 'home' ? $startsAt->copy()->addMonthNoOverflow() : null,
                     'meeting_link' => $locked->preferred_mode?->value === 'online' ? ($data['meeting_link'] ?? null) : null,
                     'status' => 'scheduled',
                 ]);
@@ -105,7 +117,7 @@ class EnquiryController extends Controller
                     'from_status' => null,
                     'to_status' => 'scheduled',
                     'actor_id' => auth()->id(),
-                    'note' => 'Session scheduled when mentor accepted the request. Confirmed fee: ₹'.number_format((int) $data['quoted_fee']).'.',
+                    'note' => ($locked->preferred_mode->value === 'home' ? 'Monthly recurring home tuition scheduled' : 'Session scheduled').' when mentor accepted the request. Confirmed fee: ₹'.number_format((int) $data['quoted_fee']).'.',
                 ]);
             }
             $locked->update(['status' => $status]);

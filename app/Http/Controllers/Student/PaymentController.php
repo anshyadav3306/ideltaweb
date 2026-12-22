@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Student;
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\Payment;
+use App\Models\RefundRequest;
 use App\Services\RazorpayGateway;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -25,15 +26,30 @@ class PaymentController extends Controller
                     ->orWhere(function ($payable): void {
                         $payable->where('status', 'scheduled')
                             ->whereNotNull('starts_at')
-                            ->where('starts_at', '>', now())
+                            ->where(fn ($future) => $future->where('starts_at', '>', now())->orWhere('schedule_ends_at', '>', now()))
                             ->where('quoted_fee', '>', 0);
                     });
             })
-            ->with(['tutor.user', 'enquiry.subject', 'payment'])
+            ->with(['tutor.user', 'enquiry.subject', 'payment.refundRequest'])
             ->orderByDesc('starts_at')
             ->paginate(10);
 
         return view('student.payments.index', compact('bookings'));
+    }
+
+    public function requestRefund(Request $request, Payment $payment): RedirectResponse
+    {
+        abort_unless((int) $payment->student_id === (int) $request->user()->id, 404);
+        $data = $request->validate(['reason' => ['required', 'string', 'min:10', 'max:500']]);
+        abort_unless($payment->status === 'paid', 422, 'Only a confirmed payment can be reviewed for a refund.');
+        DB::transaction(function () use ($payment, $request, $data): void {
+            $locked = Payment::query()->whereKey($payment->id)->lockForUpdate()->firstOrFail();
+            abort_unless($locked->status === 'paid', 422, 'Only a confirmed payment can be reviewed for a refund.');
+            abort_unless(! $locked->refundRequest()->exists(), 409, 'A refund request already exists for this payment.');
+            RefundRequest::create(['payment_id' => $locked->id, 'student_id' => $request->user()->id, 'reason' => $data['reason']]);
+        });
+
+        return back()->with('status', 'Refund request sent to iDelta for review.');
     }
 
     public function start(Request $request, Booking $booking, RazorpayGateway $gateway): RedirectResponse
@@ -151,6 +167,6 @@ class PaymentController extends Controller
         abort_unless((int) $booking->student_id === (int) $request->user()->id, 404);
         abort_unless(in_array($booking->mode?->value, ['home', 'online'], true) && $booking->status === 'scheduled', 404);
         abort_unless($booking->quoted_fee !== null && $booking->quoted_fee > 0, 404);
-        abort_unless($booking->starts_at && $booking->starts_at->isFuture(), 404);
+        abort_unless(($booking->starts_at && $booking->starts_at->isFuture()) || ($booking->schedule_ends_at && $booking->schedule_ends_at->isFuture()), 404);
     }
 }

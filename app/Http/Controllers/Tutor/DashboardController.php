@@ -17,7 +17,7 @@ class DashboardController extends Controller
                 $query->whereNull('expires_at')->orWhere('expires_at', '>', now());
             });
         $upcoming = $profile?->bookings()->where('status', 'scheduled')
-            ->where('starts_at', '>=', now());
+            ->where(fn ($query) => $query->where('starts_at', '>=', now())->orWhere('schedule_ends_at', '>=', now()));
 
         $isApproved = $profile?->verification_status === 'approved';
         $isAvailableToday = $profile?->available_today && $profile->available_until?->isFuture();
@@ -53,12 +53,12 @@ class DashboardController extends Controller
         $view = in_array($view, ['upcoming', 'past'], true) ? $view : 'upcoming';
         $query = $profile?->bookings()->with(['student', 'enquiry.subject'])->orderByDesc('starts_at');
         if ($query && $view === 'upcoming') {
-            $query->where('status', 'scheduled')->where('starts_at', '>=', now());
+            $query->where('status', 'scheduled')->where(fn ($future) => $future->where('starts_at', '>=', now())->orWhere('schedule_ends_at', '>=', now()));
         } elseif ($query) {
             $query->where(function ($sessions): void {
                 $sessions->whereIn('status', ['completed', 'cancelled'])
                     ->orWhere(function ($scheduled): void {
-                        $scheduled->where('status', 'scheduled')->where('starts_at', '<', now());
+                        $scheduled->where('status', 'scheduled')->where(fn ($ended) => $ended->where(fn ($start) => $start->where('starts_at', '<', now())->whereNull('schedule_ends_at'))->orWhere('schedule_ends_at', '<', now()));
                     });
             });
         }

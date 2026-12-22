@@ -9,6 +9,8 @@
             ['label' => 'Students', 'route' => 'admin.students', 'active' => 'admin.students*', 'icon' => 'students'],
             ['label' => 'Requests', 'route' => 'admin.requests', 'active' => 'admin.requests*', 'icon' => 'requests'],
             ['label' => 'Sessions', 'route' => 'admin.sessions', 'active' => 'admin.sessions*', 'icon' => 'sessions'],
+            ['label' => 'Payments & payouts', 'route' => 'admin.payments', 'active' => 'admin.payments', 'icon' => 'payments'],
+            ['label' => 'Refund requests', 'route' => 'admin.refunds', 'active' => 'admin.refunds*', 'icon' => 'payments'],
         ],
         'Moderation' => [
             ['label' => 'Reviews', 'route' => 'admin.reviews', 'active' => 'admin.reviews*', 'icon' => 'reviews'],

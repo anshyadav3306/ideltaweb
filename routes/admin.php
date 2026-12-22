@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\SettingsController;
 use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\RequestAssignmentController;
+use App\Http\Controllers\Admin\PaymentOperationsController;
 
 Route::get('/', DashboardController::class)->name('dashboard');
 
@@ -26,6 +27,10 @@ Route::get('/requests/{enquiry}', [DirectoryController::class, 'showRequest'])->
 Route::post('/requests/{enquiry}/assign', [RequestAssignmentController::class, 'store'])->name('requests.assign');
 Route::get('/sessions', [DirectoryController::class, 'sessions'])->name('sessions');
 Route::get('/sessions/{booking}', [DirectoryController::class, 'session'])->name('sessions.show');
+Route::get('/payments', [PaymentOperationsController::class, 'index'])->name('payments');
+Route::post('/payments/{payment}/payout', [PaymentOperationsController::class, 'recordPayout'])->name('payments.payout');
+Route::get('/refunds', [PaymentOperationsController::class, 'refunds'])->name('refunds');
+Route::post('/refunds/{refundRequest}', [PaymentOperationsController::class, 'reviewRefund'])->name('refunds.review');
 Route::get('/reviews', [ModerationController::class, 'reviews'])->name('reviews');
 Route::get('/reviews/{review}', [ModerationController::class, 'showReview'])->name('reviews.show');
 Route::post('/reviews/{review}', [ModerationController::class, 'review'])->name('reviews.update');

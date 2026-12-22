@@ -42,3 +42,20 @@ signature, checks the payment against Razorpay's API, and processes signed
 webhooks idempotently. Payment collection settles to the iDelta Razorpay
 account. Automatic payouts or payment splits to mentors require a separate
 approved marketplace payout setup.
+
+## Home tuition, refunds, and mentor payouts
+
+Home tuition is sold one month at a time. The mentor selects one or more weekly
+days the student can attend and schedules the first visit. The monthly fee
+covers that recurring weekly schedule through the displayed end date. There is
+no automatic renewal; the student must send a new request for another month.
+
+Students can request a refund review from Payments. An admin approves or
+declines each request. Approved refunds must be issued in Razorpay by an
+authorized admin, then the Razorpay refund ID is recorded in Admin → Refund
+requests. An approval alone does not mean money has been refunded.
+
+Mentor payouts are manual. After sending a bank transfer outside iDelta, an
+admin records the amount and transfer reference in Admin → Payments & payouts.
+The recorded amount cannot exceed the collected payment. This screen is a
+record, not a bank transfer or automated Razorpay Route payout.

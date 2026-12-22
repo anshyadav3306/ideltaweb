@@ -26,8 +26,14 @@ class SessionController extends Controller
                 throw ValidationException::withMessages(['session' => 'Only a future scheduled session can be changed.']);
             }
 
+            $startsAt = \Illuminate\Support\Carbon::parse($data['starts_at']);
+            if ($locked->mode?->value === 'home' && ! in_array($startsAt->format('l'), $locked->recurring_weekdays ?? [], true)) {
+                throw ValidationException::withMessages(['starts_at' => 'Choose a date that matches one of the weekly tuition days.']);
+            }
+
             $locked->update([
-                'starts_at' => $data['starts_at'],
+                'starts_at' => $startsAt,
+                'schedule_ends_at' => $locked->mode?->value === 'home' ? $startsAt->copy()->addMonthNoOverflow() : null,
                 'meeting_link' => $locked->mode?->value === 'online' ? ($data['meeting_link'] ?? null) : null,
             ]);
             $locked->statusLogs()->create([
@@ -51,8 +57,9 @@ class SessionController extends Controller
 
         DB::transaction(function () use ($booking, &$student): void {
             $locked = Booking::query()->whereKey($booking->id)->lockForUpdate()->firstOrFail();
-            if ($locked->status !== 'scheduled' || ! $locked->starts_at || $locked->starts_at->isFuture()) {
-                throw ValidationException::withMessages(['session' => 'A session can be completed only after its scheduled start time.']);
+            $completionTime = $locked->schedule_ends_at ?? $locked->starts_at;
+            if ($locked->status !== 'scheduled' || ! $completionTime || $completionTime->isFuture()) {
+                throw ValidationException::withMessages(['session' => 'A booking can be completed only after its scheduled session or tuition month ends.']);
             }
 
             $locked->update(['status' => 'completed']);

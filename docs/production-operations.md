@@ -33,3 +33,12 @@ Laravel's scheduler must run every minute. Add this cron entry on the production
 The scheduler runs `idelta:expire-requests`, which expires overdue requests, records the status transition, and notifies students.
 
 Demo accounts are restricted by `DemoSeeder` to `APP_ENV=local`; never run local seeders in production. `LookupSeeder` contains reference lookups, not demo accounts.
+
+After deploying a new release, run its migrations before serving the updated
+application. Payment operations need an admin to review refund requests and
+record mentor transfers. Approved refunds are issued manually in Razorpay;
+mentor transfers are sent outside iDelta and then recorded in Admin → Payments
+& payouts. Do not mark a refund complete until Razorpay confirms it.
+
+Home tuition is billed monthly for the recurring weekdays shown on the booking.
+It does not auto-renew. Students request another month from My Sessions.
