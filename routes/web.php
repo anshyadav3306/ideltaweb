@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegistrationController;
+use App\Http\Controllers\Auth\VerifyEmailLinkController;
 use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\Student\RequestController;
 use App\Http\Controllers\ContactMessageController;
@@ -23,6 +24,9 @@ Route::view('/contact', 'contact.index')->name('contact');
 Route::post('/contact', [ContactMessageController::class, 'store'])->name('contact.store');
 Route::post('/support/callback', [\App\Http\Controllers\CallbackRequestController::class, 'store'])->name('support.callback');
 Route::post('/webhooks/razorpay', [\App\Http\Controllers\RazorpayWebhookController::class, 'handle'])->name('webhooks.razorpay');
+Route::get('/email/verify/{id}/{hash}', VerifyEmailLinkController::class)
+    ->middleware(['signed', 'throttle:6,1'])
+    ->name('verification.verify');
 Route::view('/blog', 'blog.index')->name('blog');
 Route::get('/request', [RequestController::class, 'create'])->name('request.create');
 Route::post('/request', [RequestController::class, 'store'])->middleware('throttle:student-requests')->name('request.store');
@@ -43,6 +47,9 @@ Route::middleware(['auth', 'verified', 'active.account'])->group(function (): vo
     Route::post('/notifications/read-all', [NotificationsController::class, 'markAllRead'])->name('notifications.read-all');
     Route::post('/notifications/{notification}/read', [NotificationsController::class, 'markRead'])->name('notifications.read');
 });
+
+Route::middleware('auth')->get('/email/verification/continue', [VerifyEmailLinkController::class, 'continue'])
+    ->name('verification.continue');
 
 Route::middleware(['auth', 'verified', 'active.account', 'role:student'])
     ->prefix('student')->name('student.')->group(base_path('routes/student.php'));
