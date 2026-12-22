@@ -25,7 +25,7 @@
 <section class="mx-auto max-w-5xl px-4 py-8 sm:px-6" aria-labelledby="directory-heading">
     <form method="GET" action="{{ route('tutors') }}" x-data="{}" @change="if ($event.target.tagName === 'SELECT') $event.target.form.requestSubmit()" class="mb-6 rounded-2xl border border-line bg-white p-4 shadow-sm">
         <h2 class="mb-3 text-sm font-bold text-ink">Filter mentors</h2>
-        <div class="flex flex-wrap gap-2">
+        <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             @foreach([
                 'subject' => ['Category', $subjects],
                 'board' => ['Board', $boards],
@@ -34,7 +34,7 @@
                 'locality' => ['Area', $localities],
             ] as $key => [$label, $items])
                 <label class="sr-only" for="filter-{{ $key }}">{{ $label }}</label>
-                <select id="filter-{{ $key }}" name="{{ $key }}" class="min-h-10 max-w-full rounded-full border border-line bg-white px-3 text-sm font-semibold text-ink focus:ring-2 focus:ring-brand-100">
+                <select id="filter-{{ $key }}" name="{{ $key }}" @class(['col-span-2 min-h-11 w-full min-w-0 rounded-full border border-line bg-white px-3 text-sm font-semibold text-ink focus:ring-2 focus:ring-brand-100 sm:col-span-1 sm:min-h-10 sm:w-auto sm:max-w-full' => in_array($key, ['subject', 'locality'], true), 'min-h-11 w-full min-w-0 rounded-full border border-line bg-white px-3 text-sm font-semibold text-ink focus:ring-2 focus:ring-brand-100 sm:min-h-10 sm:w-auto sm:max-w-full' => ! in_array($key, ['subject', 'locality'], true)])>
                     <option value="">{{ $label }}</option>
                     @foreach($items as $item)
                         <option value="{{ $item->id }}" @selected((string) ($filters[$key] ?? '') === (string) $item->id)>{{ $item->name }}</option>
@@ -42,26 +42,26 @@
                 </select>
             @endforeach
             <label class="sr-only" for="filter-language">Language</label>
-            <select id="filter-language" name="language" class="min-h-10 rounded-full border border-line bg-white px-3 text-sm font-semibold text-ink">
+            <select id="filter-language" name="language" class="min-h-11 w-full min-w-0 rounded-full border border-line bg-white px-3 text-sm font-semibold text-ink sm:min-h-10 sm:w-auto">
                 <option value="">{{ $languages->isEmpty() ? 'No languages listed yet' : 'Language' }}</option>
                 @foreach($languages as $language)<option value="{{ $language }}" @selected(($filters['language'] ?? '') === $language)>{{ str($language)->title() }}</option>@endforeach
             </select>
             <label class="sr-only" for="filter-mode">Teaching mode</label>
-            <select id="filter-mode" name="mode" class="min-h-10 rounded-full border border-line bg-white px-3 text-sm font-semibold text-ink">
+            <select id="filter-mode" name="mode" class="min-h-11 w-full min-w-0 rounded-full border border-line bg-white px-3 text-sm font-semibold text-ink sm:min-h-10 sm:w-auto">
                 <option value="">Mode</option>
                 <option value="online" @selected(($filters['mode'] ?? '') === 'online')>Online</option>
                 <option value="home" @selected(($filters['mode'] ?? '') === 'home')>Home tuition</option>
             </select>
             <label class="sr-only" for="filter-budget">Maximum rupees per minute</label>
-            <input id="filter-budget" name="max_rate" type="number" min="1" max="16000" step="0.01" value="{{ $filters['max_rate'] ?? '' }}" placeholder="Budget ₹/min" class="min-h-10 w-36 rounded-full border border-line px-3 text-sm text-ink">
+            <input id="filter-budget" name="max_rate" type="number" min="1" max="16000" step="0.01" value="{{ $filters['max_rate'] ?? '' }}" placeholder="Budget ₹/min" class="min-h-11 w-full min-w-0 rounded-full border border-line px-3 text-sm text-ink sm:min-h-10 sm:w-36">
             <label class="sr-only" for="filter-experience">Minimum years of experience</label>
-            <input id="filter-experience" name="experience" type="number" min="0" max="60" value="{{ $filters['experience'] ?? '' }}" placeholder="Experience" class="min-h-10 w-32 rounded-full border border-line px-3 text-sm text-ink">
+            <input id="filter-experience" name="experience" type="number" min="0" max="60" value="{{ $filters['experience'] ?? '' }}" placeholder="Experience" class="min-h-11 w-full min-w-0 rounded-full border border-line px-3 text-sm text-ink sm:min-h-10 sm:w-32">
         </div>
-        <div class="mt-3 flex flex-wrap items-center gap-2">
+        <div class="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
             <label for="directory-query" class="sr-only">Search mentor profiles</label>
-            <input id="directory-query" name="q" type="search" value="{{ $filters['q'] ?? '' }}" placeholder="Search profiles or areas" class="min-h-10 min-w-0 flex-1 rounded-full border border-line px-3 text-sm">
-            <button class="min-h-10 rounded-full bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Apply filters</button>
-            <a href="{{ route('tutors') }}" class="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm font-semibold text-brand-700">Clear</a>
+            <input id="directory-query" name="q" type="search" value="{{ $filters['q'] ?? '' }}" placeholder="Search profiles or areas" class="col-span-2 min-h-11 w-full min-w-0 rounded-full border border-line px-3 text-sm sm:min-h-10 sm:w-auto sm:flex-1">
+            <button class="min-h-11 w-full rounded-full bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700 sm:min-h-10 sm:w-auto">Apply filters</button>
+            <a href="{{ route('tutors') }}" class="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-line px-4 text-sm font-semibold text-brand-700 sm:min-h-10 sm:w-auto">Clear</a>
         </div>
     </form>
 
