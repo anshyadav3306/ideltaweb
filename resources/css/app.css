@@ -50,7 +50,10 @@
   }
   .panel-mobile-nav > a {
     flex: 1 1 0%;
-    white-space: nowrap;
+    white-space: normal;
+    overflow: visible;
+    line-height: 1.2;
+    font-size: clamp(9px, 2.5vw, 11px);
   }
 }
 
