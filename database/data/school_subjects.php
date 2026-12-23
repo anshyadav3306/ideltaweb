@@ -57,4 +57,11 @@ foreach ($catalogue as $board => &$bands) {
 }
 unset($bands);
 
+// Competitive exam preparation options are available for any class level and
+// board, since students may request foundation or entrance preparation early.
+foreach ($catalogue as &$bands) {
+    $bands[] = [1, 12, null, $subjects('NEET Biology|NEET Physics|NEET Chemistry|JEE Main Physics|JEE Main Chemistry|JEE Main Mathematics|JEE Advanced Physics|JEE Advanced Chemistry|JEE Advanced Mathematics|BITSAT Physics|BITSAT Chemistry|BITSAT Mathematics|SAT Mathematics|SAT Reading & Writing')];
+}
+unset($bands);
+
 return $catalogue;
