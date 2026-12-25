@@ -6,10 +6,21 @@
     </section>
 
     @if(!$documentsVerified)
-        <section role="status" class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#A7E1C2] bg-[#E7F7EE] p-4">
-            <div><h2 class="font-bold text-[#116B3A]">Get iDelta Verified</h2><p class="mt-1 text-sm text-[#245A3D]">Upload your identity and qualification documents. Our team will review them and add your verified badge after approval.</p></div>
-            <a href="{{ route('tutor.profile') }}#verification-documents" class="inline-flex min-h-11 items-center rounded-xl bg-[#116B3A] px-4 text-sm font-semibold text-white hover:bg-[#0D5630]">Upload documents</a>
-        </section>
+        <div x-data="{ open: true }" x-init="$nextTick(() => $refs.verifyDialog.showModal())">
+            <dialog x-ref="verifyDialog" @click.self="$refs.verifyDialog.close()" @close="open = false" aria-labelledby="verify-dialog-title" class="m-auto w-[min(92vw,30rem)] rounded-2xl border border-line p-0 text-ink shadow-xl backdrop:bg-[#1B1836]/50">
+                <div class="p-6">
+                    <div class="flex items-start justify-between gap-3">
+                        <div><p class="text-sm font-semibold text-[#116B3A]">Mentor verification</p><h2 id="verify-dialog-title" class="mt-1 text-xl font-extrabold">Get iDelta Verified</h2></div>
+                        <button type="button" @click="$refs.verifyDialog.close()" aria-label="Close verification reminder" class="min-h-11 min-w-11 rounded-xl text-xl text-muted hover:bg-brand-50">×</button>
+                    </div>
+                    <p class="mt-3 text-sm leading-6 text-muted">Upload your identity and qualification documents. Our team will review them, and your green verified badge appears after approval.</p>
+                    <div class="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                        <button type="button" @click="$refs.verifyDialog.close()" class="min-h-11 rounded-xl border border-line px-4 text-sm font-semibold text-ink">Not now</button>
+                        <a href="{{ route('tutor.profile') }}#verification-documents" class="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#116B3A] px-4 text-sm font-semibold text-white hover:bg-[#0D5630]">Upload documents</a>
+                    </div>
+                </div>
+            </dialog>
+        </div>
     @endif
 
     <div class="mt-6 grid gap-4 sm:grid-cols-3">
