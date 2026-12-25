@@ -226,7 +226,7 @@
         </section>
 
         <div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p class="text-xs leading-5 text-muted">Save your profile details first. Documents are optional; submit them for review to receive the Delta Verified badge.</p>
+            <p class="text-xs leading-5 text-muted">Save your profile details first. Documents are optional; submit them for review to receive the iDelta Verified badge.</p>
             @if($profile->verification_status === 'pending')
                 <button type="button" disabled class="min-h-12 cursor-not-allowed rounded-xl bg-[#F6F2FF] px-6 font-bold text-muted">Under review</button>
             @else
@@ -243,7 +243,7 @@
     ])
     <section class="mt-5 rounded-2xl border border-line bg-white p-5 sm:p-7">
         <h3 class="text-lg font-bold text-ink">Verification documents</h3>
-        <p class="mt-1 text-sm text-muted">Documents are optional. Approved identity and qualification documents earn the Delta Verified badge. Files are private to the review team. PDF, JPG, or PNG up to 5 MB.</p>
+        <p class="mt-1 text-sm text-muted">Documents are optional. Approved identity and qualification documents earn the iDelta Verified badge. Files are private to the review team. PDF, JPG, or PNG up to 5 MB.</p>
         <p class="mt-2 text-xs leading-5 text-muted">Upload only these documents. No bank details, passwords, or other people’s documents.</p>
         <div class="mt-4 space-y-3">
             @foreach($requiredDocuments as $type => $label)
@@ -266,7 +266,7 @@
     </section>
 
     <section class="mt-5 flex flex-col gap-3 rounded-2xl border border-line bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-        <div><h3 class="font-bold text-ink">Submit for review</h3><p class="mt-1 text-sm text-muted">Documents are optional for profile review. Upload identity and qualification documents to request Delta Verified status.</p></div>
+        <div><h3 class="font-bold text-ink">Submit for review</h3><p class="mt-1 text-sm text-muted">Documents are optional for profile review. Upload identity and qualification documents to request iDelta Verified status.</p></div>
         @if($profile->verification_status === 'pending')
             <button type="button" disabled class="min-h-11 cursor-not-allowed rounded-xl bg-[#F6F2FF] px-4 text-sm font-semibold text-muted">Under review</button>
         @elseif($profile->verification_status === 'approved')
