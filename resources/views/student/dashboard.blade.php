@@ -1,8 +1,16 @@
 <x-layouts.student title="Student dashboard">
     <div class="mb-6">
-        <h2 class="text-2xl font-extrabold text-ink">Hello, {{ auth()->user()->name }}</h2>
+        <h2 class="text-2xl font-extrabold text-ink">Student dashboard</h2>
         <p class="mt-1 text-sm text-muted">Your student dashboard and request updates.</p>
     </div>
+
+    @php($studentProfile = auth()->user()->studentProfile)
+    @if(!auth()->user()->phone || !$studentProfile?->class_level_id || !$studentProfile?->board_id || !$studentProfile?->locality_id)
+        <section role="status" class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-200 bg-brand-50 p-4">
+            <div><h2 class="font-bold text-ink">Complete your profile</h2><p class="mt-1 text-sm text-muted">Add your phone, class, board and area so mentors can respond to your requests.</p></div>
+            <a href="{{ route('student.profile') }}" class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Complete profile</a>
+        </section>
+    @endif
 
     @if(session()->has('student.pending_enquiry'))
         <div class="mb-6 rounded-2xl border border-brand-200 bg-brand-50 p-4 text-sm text-brand-800">

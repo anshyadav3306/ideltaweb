@@ -8,6 +8,7 @@
                 <x-status-pill :status="$mentor->verification_status" />
             </div>
             <p class="mt-2 break-all text-sm text-muted">{{ $mentor->user?->email }}</p>
+            <p class="mt-1 text-sm text-muted">Phone: <span class="font-semibold text-ink">{{ $mentor->user?->phone ?: 'Not provided' }}</span></p>
             <p class="mt-1 text-sm text-muted">Email {{ $mentor->user?->hasVerifiedEmail() ? 'verified' : 'not verified' }}</p>
             @if($mentor->headline)
                 <p class="mt-4 font-semibold text-ink">{{ $mentor->headline }}</p>
