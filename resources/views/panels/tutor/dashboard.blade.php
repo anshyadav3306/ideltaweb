@@ -7,7 +7,7 @@
 
     @if(!$documentsVerified)
         <div x-data="{ open: true }" x-init="$nextTick(() => $refs.verifyDialog.showModal())">
-            <dialog x-ref="verifyDialog" @click.self="$refs.verifyDialog.close()" @close="open = false" aria-labelledby="verify-dialog-title" class="m-auto w-[min(92vw,30rem)] rounded-2xl border border-line p-0 text-ink shadow-xl backdrop:bg-[#1B1836]/50">
+            <dialog x-ref="verifyDialog" @click.self="$refs.verifyDialog.close()" @close="open = false" aria-labelledby="verify-dialog-title" class="fixed left-1/2 top-1/2 m-0 max-h-[calc(100dvh-2rem)] w-[min(92vw,30rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border border-line p-0 text-ink shadow-xl backdrop:bg-[#1B1836]/50">
                 <div class="p-6">
                     <div class="flex items-start justify-between gap-3">
                         <div><p class="text-sm font-semibold text-[#116B3A]">Mentor verification</p><h2 id="verify-dialog-title" class="mt-1 text-xl font-extrabold">Get iDelta Verified</h2></div>
