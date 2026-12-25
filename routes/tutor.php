@@ -17,6 +17,7 @@ Route::get('/requests/{enquiry}', [EnquiryController::class, 'show'])->name('req
 Route::post('/requests/{enquiry}/accept', [EnquiryController::class, 'accept'])->name('requests.accept');
 Route::post('/requests/{enquiry}/decline', [EnquiryController::class, 'decline'])->name('requests.decline');
 Route::post('/availability', AvailabilityController::class)->name('availability');
+Route::put('/profile/availability', [ProfileController::class, 'updateAvailability'])->name('profile.availability.update');
 Route::get('/account', [AccountController::class, 'show'])->name('account');
 Route::patch('/account', [AccountController::class, 'update'])->name('account.update');
 Route::patch('/account/photo', [AccountController::class, 'updatePhoto'])->name('account.photo.update');

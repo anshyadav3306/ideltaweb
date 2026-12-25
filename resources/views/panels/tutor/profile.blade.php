@@ -193,8 +193,12 @@
         </section>
 
         <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">
-            <h3 class="text-lg font-bold text-ink">Weekly availability</h3>
-            <p class="mt-1 text-sm text-muted">Add one regular time window for each day you are available.</p>
+            <form method="POST" action="{{ route('tutor.profile.availability.update') }}">
+                @csrf @method('PUT')
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                <div><h3 class="text-lg font-bold text-ink">Weekly availability</h3><p class="mt-1 text-sm text-muted">Add one regular time window for each day you are available.</p></div>
+                    <button type="submit" class="min-h-11 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Save availability</button>
+                </div>
             @php($weekdays = [1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday', 7 => 'Sunday'])
             <div class="mt-4 grid gap-3 sm:grid-cols-2">
                 @foreach($weekdays as $day => $label)
@@ -212,6 +216,7 @@
             @foreach($errors->getMessages() as $errorKey => $messages)
                 @if(str_starts_with($errorKey, 'availability.'))<p role="alert" class="mt-2 text-sm text-red-700">{{ implode(' ', $messages) }}</p>@endif
             @endforeach
+            </form>
         </section>
 
         <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">

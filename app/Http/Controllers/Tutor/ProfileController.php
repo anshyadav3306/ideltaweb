@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Tutor;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Tutor\UpdateMentorProfileRequest;
+use App\Http\Requests\Tutor\UpdateAvailabilityRequest;
 use App\Models\Board;
 use App\Models\ClassLevel;
 use App\Models\Locality;
@@ -19,6 +20,32 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
+    public function updateAvailability(UpdateAvailabilityRequest $request): RedirectResponse
+    {
+        $profile = $request->user()->tutorProfile;
+        abort_unless($profile, 404);
+        if ($profile->verification_status === 'pending') {
+            throw ValidationException::withMessages(['availability' => 'Your profile is under review. Try again after the review is complete.']);
+        }
+
+        $data = $request->validated();
+        DB::transaction(function () use ($profile, $data): void {
+            DB::table('tutor_availability')->where('tutor_profile_id', $profile->id)->delete();
+            $rows = collect($data['availability'] ?? [])
+                ->filter(fn ($slot) => is_array($slot) && filter_var($slot['enabled'] ?? false, FILTER_VALIDATE_BOOLEAN))
+                ->map(fn ($slot, $weekday) => [
+                    'tutor_profile_id' => $profile->id,
+                    'weekday' => (int) $weekday,
+                    'start_time' => $slot['start_time'],
+                    'end_time' => $slot['end_time'],
+                    'mode' => 'any',
+                ])->values()->all();
+            if ($rows) DB::table('tutor_availability')->insert($rows);
+        });
+
+        return back()->with('status', 'Weekly availability saved. No admin approval is needed.');
+    }
+
     public function edit(Request $request): View
     {
         $profile = $request->user()->tutorProfile;
