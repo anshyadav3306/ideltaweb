@@ -117,16 +117,12 @@ class MentorController extends Controller
             if (! in_array($mentor->verification_status, ['pending', 'changes_requested'], true)) {
                 throw ValidationException::withMessages(['decision' => 'Only submitted applications can be reviewed.']);
             }
-            $requiredDocumentsAreApproved = collect(['identity_document', 'qualification_document'])
-                ->every(fn ($type) => $mentor->documents()->where('type', $type)->where('status', 'approved')->exists());
             if ($data['decision'] === 'approved' && (
                 ! $mentor->user?->hasVerifiedEmail()
                 || $mentor->user?->status !== 'active'
-                || ! $requiredDocumentsAreApproved
-                || $mentor->documents()->where('status', '!=', 'approved')->exists()
             )) {
                 throw ValidationException::withMessages([
-                    'decision' => 'Approval requires an active account, verified email, and approved documents.',
+                    'decision' => 'Approval requires an active account and verified email. Review any submitted documents before deciding.',
                 ]);
             }
 

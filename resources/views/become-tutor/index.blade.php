@@ -126,7 +126,7 @@
 
         <div class="rounded-2xl border border-[#E6E1F2] bg-white p-6 shadow-sm sm:p-8">
             <h3 class="text-xl font-extrabold text-[#1B1836]">Start your mentor application</h3>
-            <p class="mt-2 text-sm leading-6 text-[#5F5B7A]">Create your mentor account, then add the subjects and select every class level you can teach in your profile. Your application is sent to our team after you complete the profile and required documents.</p>
+            <p class="mt-2 text-sm leading-6 text-[#5F5B7A]">Create your mentor account, add your subjects and classes, and submit your profile for review. Documents are optional; approved identity and qualification documents earn the Delta Verified badge.</p>
             <a href="{{ auth()->user()?->role?->value === 'tutor' ? route('tutor.profile') : route('register.mentor') }}" class="mt-5 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-brand-600 px-5 font-bold text-white hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
                 {{ auth()->user()?->role?->value === 'tutor' ? 'Complete your mentor profile' : 'Create mentor account' }}
             </a>

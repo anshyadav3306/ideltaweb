@@ -84,7 +84,7 @@
                         @endif
                     </div>
                     <div class="min-w-0 flex-1">
-                        <h3 class="text-base font-bold text-ink"><a href="{{ route('mentors.show', $tutor->slug) }}" class="hover:text-brand-700 hover:underline">{{ $tutor->user->name }}</a></h3>
+                        <h3 class="flex flex-wrap items-center gap-2 text-base font-bold text-ink"><a href="{{ route('mentors.show', $tutor->slug) }}" class="hover:text-brand-700 hover:underline">{{ $tutor->user->name }}</a>@if($tutor->documents->whereIn('type', ['identity_document', 'qualification_document'])->where('status', 'approved')->pluck('type')->unique()->count() === 2)<span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-800"><svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.415l-7.25 7.25a1 1 0 01-1.415 0l-3.25-3.25a1 1 0 011.415-1.415l2.542 2.543 6.542-6.543a1 1 0 011.416 0z" clip-rule="evenodd"/></svg>Delta Verified</span>@endif</h3>
                         <div class="mt-2 flex flex-wrap gap-1.5">
                             @foreach($tutor->subjects->unique(fn ($subject) => $subject->id.'-'.$subject->pivot->board_id)->take(5) as $subject)
                                 <span class="rounded-full border border-brand-100 bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700">

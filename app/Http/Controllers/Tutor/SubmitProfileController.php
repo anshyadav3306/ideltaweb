@@ -11,7 +11,6 @@ use App\Support\SchoolSubjectCatalogue;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 class SubmitProfileController extends Controller
@@ -57,13 +56,6 @@ class SubmitProfileController extends Controller
             if (in_array('home', $modes, true) && $profile->localities->isEmpty()) $errors['locality_ids'][] = 'Choose at least one home tuition service area.';
             if (in_array('online', $modes, true) && ! $profile->rates->contains(fn ($rate) => $rate->fee_inr > 0)) {
                 $errors['fee_per_minute'][] = 'Add an online fee per minute or a session fee.';
-            }
-
-            foreach (['identity_document', 'qualification_document'] as $requiredType) {
-                $document = $profile->documents->firstWhere('type', $requiredType);
-                if (! $document || $document->status === 'rejected' || ! Storage::disk('local')->exists($document->file_path)) {
-                    $errors[$requiredType][] = 'Upload this document before submitting.';
-                }
             }
 
             if ($errors) throw ValidationException::withMessages($errors);

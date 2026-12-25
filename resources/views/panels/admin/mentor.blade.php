@@ -95,7 +95,7 @@
         @if(in_array($mentor->verification_status, ['pending', 'changes_requested'], true))
             <section class="mt-6 rounded-2xl border border-line bg-white p-5 sm:p-6">
                 <h3 class="text-lg font-bold text-ink">Application decision</h3>
-                <p class="mt-1 text-sm text-muted">Approval requires a verified email and approved identity and qualification documents.</p>
+                <p class="mt-1 text-sm text-muted">A profile can be approved without documents. Show the Delta Verified badge only after identity and qualification documents are approved.</p>
                 <form method="POST" action="{{ route('admin.mentors.decide', $mentor) }}" class="mt-4 space-y-4">
                     @csrf
                     <div>

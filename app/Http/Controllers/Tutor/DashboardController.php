@@ -25,7 +25,7 @@ class DashboardController extends Controller
             ? StatusPresentation::for($profile->verification_status)['label']
             : 'No profile yet';
         $profileGuidance = match ($profile?->verification_status) {
-            'draft' => 'Complete your profile, upload identity and qualification documents, and submit for review.',
+            'draft' => 'Complete your profile and submit it for review. Documents are optional; approved documents earn Delta Verified status.',
             'pending' => 'Your profile and documents are with the iDelta review team.',
             'approved' => 'Your profile is approved. Keep your teaching details and availability current.',
             'changes_requested' => $profile->rejection_reason ?: 'The review team asked for changes. Update your profile and submit it again.',
