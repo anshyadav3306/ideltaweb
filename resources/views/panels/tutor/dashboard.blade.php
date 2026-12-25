@@ -15,7 +15,7 @@
                     </div>
                     <p class="mt-3 text-sm leading-6 text-muted">Upload your identity and qualification documents. Our team will review them, and your green verified badge appears after approval.</p>
                     <div class="mt-5 flex flex-col gap-2">
-                        <button type="button" @click="window.location.href = @js(route('tutor.profile').'#verification-documents')" class="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#116B3A] px-4 text-sm font-semibold text-white hover:bg-[#0D5630]">Upload documents</button>
+                        <button type="button" @click="window.location.href = @js(route('tutor.profile').'#verification-documents')" class="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#116B3A] px-4 text-sm font-semibold text-white hover:bg-[#0D5630]">Upload now</button>
                         <button type="button" @click="$refs.verifyDialog.close()" class="min-h-12 w-full rounded-xl border border-line px-4 text-sm font-semibold text-ink">Not now</button>
                     </div>
                 </div>
