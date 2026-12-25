@@ -14,9 +14,9 @@
                         <button type="button" @click="$refs.verifyDialog.close()" aria-label="Close verification reminder" class="min-h-11 min-w-11 rounded-xl text-xl text-muted hover:bg-brand-50">×</button>
                     </div>
                     <p class="mt-3 text-sm leading-6 text-muted">Upload your identity and qualification documents. Our team will review them, and your green verified badge appears after approval.</p>
-                    <div class="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-                        <button type="button" @click="$refs.verifyDialog.close()" class="min-h-11 rounded-xl border border-line px-4 text-sm font-semibold text-ink">Not now</button>
-                        <a href="{{ route('tutor.profile') }}#verification-documents" class="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#116B3A] px-4 text-sm font-semibold text-white hover:bg-[#0D5630]">Upload documents</a>
+                    <div class="mt-5 grid gap-2 sm:grid-cols-2">
+                        <a href="{{ route('tutor.profile') }}#verification-documents" class="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#116B3A] px-4 text-sm font-semibold text-white hover:bg-[#0D5630]">Upload documents</a>
+                        <button type="button" @click="$refs.verifyDialog.close()" class="min-h-12 rounded-xl border border-line px-4 text-sm font-semibold text-ink">Not now</button>
                     </div>
                 </div>
             </dialog>
