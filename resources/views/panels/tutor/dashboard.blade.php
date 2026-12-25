@@ -5,6 +5,13 @@
         <p class="mt-2 max-w-xl text-sm leading-6 text-[#EDE5FF]">Manage your student requests, upcoming sessions and profile here.</p>
     </section>
 
+    @if(!$documentsVerified)
+        <section role="status" class="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#A7E1C2] bg-[#E7F7EE] p-4">
+            <div><h2 class="font-bold text-[#116B3A]">Get iDelta Verified</h2><p class="mt-1 text-sm text-[#245A3D]">Upload your identity and qualification documents. Our team will review them and add your verified badge after approval.</p></div>
+            <a href="{{ route('tutor.profile') }}#verification-documents" class="inline-flex min-h-11 items-center rounded-xl bg-[#116B3A] px-4 text-sm font-semibold text-white hover:bg-[#0D5630]">Upload documents</a>
+        </section>
+    @endif
+
     <div class="mt-6 grid gap-4 sm:grid-cols-3">
         <x-stat-card label="Pending requests" :value="$pendingCount" />
         <x-stat-card label="Upcoming sessions" :value="$upcomingCount" />

@@ -20,6 +20,9 @@ class DashboardController extends Controller
             ->where(fn ($query) => $query->where('starts_at', '>=', now())->orWhere('schedule_ends_at', '>=', now()));
 
         $isApproved = $profile?->verification_status === 'approved';
+        $documentsVerified = $profile?->documents()
+            ->whereIn('type', ['identity_document', 'qualification_document'])
+            ->where('status', 'approved')->distinct('type')->count('type') === 2;
         $isAvailableToday = $profile?->available_today && $profile->available_until?->isFuture();
         $profileStatus = $profile
             ? StatusPresentation::for($profile->verification_status)['label']
@@ -35,6 +38,7 @@ class DashboardController extends Controller
 
         return view('panels.tutor.dashboard', [
             'isApproved' => $isApproved,
+            'documentsVerified' => $documentsVerified,
             'isAvailableToday' => $isAvailableToday,
             'profileStatus' => $profileStatus,
             'profileGuidance' => $profileGuidance,

@@ -246,7 +246,7 @@
         'qualification_document' => 'Degree or diploma certificate, or final marksheet.',
         'teaching_certificate' => 'Optional: B.Ed, D.El.Ed, CTET/TET, or teaching course certificate.',
     ])
-    <section class="mt-5 rounded-2xl border border-line bg-white p-5 sm:p-7">
+    <section id="verification-documents" class="mt-5 scroll-mt-24 rounded-2xl border border-line bg-white p-5 sm:p-7">
         <h3 class="text-lg font-bold text-ink">Verification documents</h3>
         <p class="mt-1 text-sm text-muted">Documents are optional. Approved identity and qualification documents earn the iDelta Verified badge. Files are private to the review team. PDF, JPG, or PNG up to 5 MB.</p>
         <p class="mt-2 text-xs leading-5 text-muted">Upload only these documents. No bank details, passwords, or other people’s documents.</p>
