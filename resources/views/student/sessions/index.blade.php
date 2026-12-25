@@ -45,10 +45,21 @@
                     @if($booking->mode?->value === 'home' && $booking->recurring_weekdays)<p class="mt-2 text-sm font-semibold text-brand-800">Weekly: {{ implode(', ', $booking->recurring_weekdays) }}</p><p class="text-xs text-muted">Monthly fee covers this schedule through {{ $booking->schedule_ends_at?->format('j M Y') }}. Request another month to renew.</p>@endif
                     @if($paymentRequired)
                         <p class="mt-3 text-sm font-semibold text-ink">{{ $booking->mode?->value === 'home' ? 'Monthly home tuition fee' : 'Session fee' }}: ₹{{ number_format($booking->quoted_fee) }}</p>
-                        @if($paid)<p class="mt-1 text-sm font-semibold text-green-700">Payment confirmed via Razorpay</p>
-                        @else<form method="POST" action="{{ route('student.payments.start', $booking) }}" class="mt-3">@csrf<button class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Pay through iDelta · Recommended</button></form><p class="mt-2 text-xs text-muted">Secure checkout is handled by Razorpay. The session payment will be recorded on your booking.</p>@endif
+                        @if($paid)
+                            <p class="mt-1 text-sm font-semibold text-green-700">Payment confirmed via Razorpay</p>
+                        @else
+                            <form method="POST" action="{{ route('student.payments.start', $booking) }}" class="mt-3">
+                                @csrf
+                                <button class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Pay through iDelta · Recommended</button>
+                            </form>
+                            <p class="mt-2 text-xs text-muted">Secure checkout is handled by Razorpay. The session payment will be recorded on your booking.</p>
+                        @endif
                     @endif
-                    @if($link)<a href="{{ $link }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Open session link</a>@elseif(!$accepted)<p class="mt-3 text-sm text-muted">The mentor’s confirmation is pending.</p>@endif
+                    @if($link)
+                        <a href="{{ $link }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Open session link</a>
+                    @elseif(!$accepted)
+                        <p class="mt-3 text-sm text-muted">The mentor’s confirmation is pending.</p>
+                    @endif
                 </article>
             @endforeach</div>
             <div class="mt-5">{{ $upcoming->links() }}</div>
