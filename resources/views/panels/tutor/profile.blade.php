@@ -37,6 +37,12 @@
         </div>
     </form>
 
+    {{-- Keep availability as a separate form without nesting it inside the profile form. --}}
+    <form id="mentor-availability-form" method="POST" action="{{ route('tutor.profile.availability.update') }}" class="hidden">
+        @csrf
+        @method('PUT')
+    </form>
+
     <form id="mentor-profile-form" method="POST" action="{{ route('tutor.profile.update') }}" class="space-y-5">
         @csrf
         @method('PUT')
@@ -193,21 +199,19 @@
         </section>
 
         <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">
-            <form method="POST" action="{{ route('tutor.profile.availability.update') }}">
-                @csrf @method('PUT')
-                <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
                 <div><h3 class="text-lg font-bold text-ink">Weekly availability</h3><p class="mt-1 text-sm text-muted">Add one regular time window for each day you are available.</p></div>
-                    <button type="submit" class="min-h-11 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Save availability</button>
-                </div>
+                <button type="submit" form="mentor-availability-form" class="min-h-11 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Save availability</button>
+            </div>
             @php($weekdays = [1 => 'Monday', 2 => 'Tuesday', 3 => 'Wednesday', 4 => 'Thursday', 5 => 'Friday', 6 => 'Saturday', 7 => 'Sunday'])
             <div class="mt-4 grid gap-3 sm:grid-cols-2">
                 @foreach($weekdays as $day => $label)
                     <fieldset class="rounded-xl border border-line p-3">
                         <legend class="px-1 text-sm font-semibold text-ink">{{ $label }}</legend>
-                        <label class="flex min-h-10 items-center gap-2 text-sm text-muted"><input type="checkbox" name="availability[{{ $day }}][enabled]" value="1" @checked(filter_var($availability[$day]['enabled'] ?? false, FILTER_VALIDATE_BOOLEAN)) class="h-4 w-4 rounded border-line text-brand-600 focus:ring-brand-600">Available</label>
+                        <label class="flex min-h-10 items-center gap-2 text-sm text-muted"><input form="mentor-availability-form" type="checkbox" name="availability[{{ $day }}][enabled]" value="1" @checked(filter_var($availability[$day]['enabled'] ?? false, FILTER_VALIDATE_BOOLEAN)) class="h-4 w-4 rounded border-line text-brand-600 focus:ring-brand-600">Available</label>
                         <div class="mt-2 grid grid-cols-2 gap-2">
-                            <div><label for="availability-{{ $day }}-start" class="mb-1 block text-xs text-muted">From</label><input id="availability-{{ $day }}-start" type="time" name="availability[{{ $day }}][start_time]" value="{{ $availability[$day]['start_time'] ?? '' }}" class="min-h-10 w-full rounded-lg border border-line px-2 text-sm"></div>
-                            <div><label for="availability-{{ $day }}-end" class="mb-1 block text-xs text-muted">Until</label><input id="availability-{{ $day }}-end" type="time" name="availability[{{ $day }}][end_time]" value="{{ $availability[$day]['end_time'] ?? '' }}" class="min-h-10 w-full rounded-lg border border-line px-2 text-sm"></div>
+                            <div><label for="availability-{{ $day }}-start" class="mb-1 block text-xs text-muted">From</label><input form="mentor-availability-form" id="availability-{{ $day }}-start" type="time" name="availability[{{ $day }}][start_time]" value="{{ $availability[$day]['start_time'] ?? '' }}" class="min-h-10 w-full rounded-lg border border-line px-2 text-sm"></div>
+                            <div><label for="availability-{{ $day }}-end" class="mb-1 block text-xs text-muted">Until</label><input form="mentor-availability-form" id="availability-{{ $day }}-end" type="time" name="availability[{{ $day }}][end_time]" value="{{ $availability[$day]['end_time'] ?? '' }}" class="min-h-10 w-full rounded-lg border border-line px-2 text-sm"></div>
                         </div>
                     </fieldset>
                 @endforeach
@@ -216,7 +220,6 @@
             @foreach($errors->getMessages() as $errorKey => $messages)
                 @if(str_starts_with($errorKey, 'availability.'))<p role="alert" class="mt-2 text-sm text-red-700">{{ implode(' ', $messages) }}</p>@endif
             @endforeach
-            </form>
         </section>
 
         <section class="rounded-2xl border border-line bg-white p-5 sm:p-7">
