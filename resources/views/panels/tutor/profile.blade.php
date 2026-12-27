@@ -234,11 +234,11 @@
         </section>
 
         <div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p class="text-xs leading-5 text-muted">Save your profile details first. Documents are optional; submit them for review to receive the iDelta Verified badge.</p>
+            <p class="text-xs leading-5 text-muted">Save profile sends your details for admin review. Documents are optional; approved documents earn the iDelta Verified badge.</p>
             @if($profile->verification_status === 'pending')
                 <button type="button" disabled class="min-h-12 cursor-not-allowed rounded-xl bg-[#F6F2FF] px-6 font-bold text-muted">Under review</button>
             @else
-                <button type="submit" class="min-h-12 rounded-xl bg-brand-600 px-6 font-bold text-white hover:bg-brand-700">Save profile</button>
+                <button type="submit" name="submit_for_review" value="1" class="min-h-12 rounded-xl bg-brand-600 px-6 font-bold text-white hover:bg-brand-700">Save profile</button>
             @endif
         </div>
     </form>
@@ -273,14 +273,4 @@
         </div>
     </section>
 
-    <section class="mt-5 flex flex-col gap-3 rounded-2xl border border-line bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-        <div><h3 class="font-bold text-ink">Submit for review</h3><p class="mt-1 text-sm text-muted">Documents are optional for profile review. Upload identity and qualification documents to request iDelta Verified status.</p></div>
-        @if($profile->verification_status === 'pending')
-            <button type="button" disabled class="min-h-11 cursor-not-allowed rounded-xl bg-[#F6F2FF] px-4 text-sm font-semibold text-muted">Under review</button>
-        @elseif($profile->verification_status === 'approved')
-            <button type="button" disabled class="min-h-11 cursor-not-allowed rounded-xl bg-[#F6F2FF] px-4 text-sm font-semibold text-muted">Approved</button>
-        @else
-            <button type="submit" form="mentor-profile-form" name="submit_for_review" value="1" class="min-h-11 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Save and submit for review</button>
-        @endif
-    </section>
 </x-layouts.tutor>
