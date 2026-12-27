@@ -1,7 +1,7 @@
 <ul class="divide-y divide-line">
     @forelse($sessions as $item)
         <li class="py-3">
-            <p class="font-semibold text-ink">{{ $item->enquiry?->subject?->name ?? 'Session' }}</p>
+            <p class="font-semibold text-ink">{{ $item->subject?->name ?? $item->enquiry?->subject?->name ?? 'Session' }}{{ $item->classLevel?->name ? ' · '.$item->classLevel->name : '' }}</p>
             <p class="mt-1 text-sm text-muted">
                 {{ $item->student?->name ?? 'Student' }} · {{ $item->starts_at?->format('j M Y · g:i A') ?? 'Time not set' }}
             </p>
@@ -10,6 +10,8 @@
                 <p class="text-xs text-muted">This schedule ends {{ $item->schedule_ends_at?->format('j M Y') }}. The student must request another month to renew.</p>
             @endif
             <x-status-pill :status="$item->status" class="mt-2" />
+            @if($item->status === 'invited')<p class="mt-2 text-sm text-muted">Waiting for the student to accept. Payment is required before meeting access is enabled.</p>@endif
+            @if($item->invitation_message)<p class="mt-2 rounded-xl bg-brand-50 p-3 text-sm text-muted">{{ $item->invitation_message }}</p>@endif
             @if($item->meeting_link && parse_url($item->meeting_link, PHP_URL_SCHEME) === 'https')
                 <a href="{{ $item->meeting_link }}" target="_blank" rel="noopener noreferrer" class="ml-2 text-sm font-semibold text-brand-700 underline">Open session link</a>
             @endif

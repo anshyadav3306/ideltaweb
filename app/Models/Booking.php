@@ -12,13 +12,15 @@ class Booking extends Model
 {
     protected $fillable = [
         'enquiry_id', 'tutor_profile_id', 'student_id', 'mode', 'duration_minutes', 'quoted_fee',
-        'starts_at', 'meeting_link', 'status', 'recurring_weekdays', 'schedule_ends_at',
+        'starts_at', 'meeting_link', 'status', 'recurring_weekdays', 'schedule_ends_at', 'subject_id', 'class_level_id', 'invitation_message',
     ];
 
     protected function casts(): array { return ['starts_at' => 'datetime', 'schedule_ends_at' => 'datetime', 'recurring_weekdays' => 'array', 'mode' => RequestMode::class]; }
     public function student(): BelongsTo { return $this->belongsTo(User::class, 'student_id'); }
     public function tutor(): BelongsTo { return $this->belongsTo(TutorProfile::class, 'tutor_profile_id'); }
     public function enquiry(): BelongsTo { return $this->belongsTo(Enquiry::class); }
+    public function subject(): BelongsTo { return $this->belongsTo(Subject::class); }
+    public function classLevel(): BelongsTo { return $this->belongsTo(ClassLevel::class); }
     public function review(): HasOne { return $this->hasOne(Review::class); }
     public function payment(): HasOne { return $this->hasOne(Payment::class); }
     public function statusLogs(): MorphMany { return $this->morphMany(StatusLog::class, 'loggable')->orderBy('created_at'); }

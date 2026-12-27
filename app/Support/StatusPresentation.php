@@ -10,6 +10,8 @@ class StatusPresentation
         'new' => ['New', 'bg-[#EDE5FF] text-[#5018B5]'],
         'awaiting_tutor' => ['Awaiting mentor', 'bg-[#EDE5FF] text-[#5018B5]'],
         'accepted' => ['Accepted', 'bg-[#EDE5FF] text-[#5018B5]'],
+        'invited' => ['Invitation', 'bg-[#EDE5FF] text-[#5018B5]'],
+        'awaiting_payment' => ['Payment due', 'bg-[#EDE5FF] text-[#5018B5]'],
         'scheduled' => ['Scheduled', 'bg-[#EDE5FF] text-[#5018B5]'],
         'completed' => ['Completed', 'bg-[#EDE5FF] text-[#5018B5]'],
         'declined' => ['Declined', 'bg-[#F6F2FF] text-[#5F5B7A]'],

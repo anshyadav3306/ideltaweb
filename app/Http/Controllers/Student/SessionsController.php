@@ -29,8 +29,10 @@ class SessionsController extends Controller
             });
         }
 
-        $upcoming = $student->bookings()->with(['tutor.user', 'enquiry', 'payment'])
-            ->where('status', 'scheduled')->where(fn ($future) => $future->where('starts_at', '>=', now())->orWhere('schedule_ends_at', '>=', now()))
+        $invitations = $student->bookings()->with(['tutor.user', 'subject', 'classLevel'])
+            ->where('status', 'invited')->where('starts_at', '>', now())->orderBy('starts_at')->limit(30)->get();
+        $upcoming = $student->bookings()->with(['tutor.user', 'enquiry', 'subject', 'classLevel', 'payment'])
+            ->whereIn('status', ['scheduled', 'awaiting_payment'])->where(fn ($future) => $future->where('starts_at', '>=', now())->orWhere('schedule_ends_at', '>=', now()))
             ->orderBy('starts_at')->paginate(12, ['*'], 'upcoming_page')->withQueryString();
         $past = $student->bookings()->with(['tutor.user', 'enquiry', 'review'])
             ->where(fn ($pastItems) => $pastItems->whereIn('status', ['completed', 'cancelled'])->orWhere(fn ($ended) => $ended->where('status', 'scheduled')->whereNotNull('schedule_ends_at')->where('schedule_ends_at', '<', now())))->latest('starts_at')->paginate(12, ['*'], 'past_page')->withQueryString();
@@ -38,6 +40,7 @@ class SessionsController extends Controller
         return view('student.sessions.index', [
             'tab' => $tab,
             'requests' => $requests->latest()->paginate(12, ['*'], 'request_page')->withQueryString(),
+            'invitations' => $invitations,
             'upcoming' => $upcoming,
             'past' => $past,
             'statuses' => ['new', 'awaiting_tutor', 'accepted', 'scheduled', 'completed', 'declined', 'expired', 'cancelled'],

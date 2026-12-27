@@ -24,7 +24,7 @@ class PaymentController extends Controller
             ->where(function ($query): void {
                 $query->whereHas('payment')
                     ->orWhere(function ($payable): void {
-                        $payable->where('status', 'scheduled')
+                        $payable->whereIn('status', ['scheduled', 'awaiting_payment'])
                             ->whereNotNull('starts_at')
                             ->where(fn ($future) => $future->where('starts_at', '>', now())->orWhere('schedule_ends_at', '>', now()))
                             ->where('quoted_fee', '>', 0);
@@ -142,11 +142,23 @@ class PaymentController extends Controller
         );
 
         if (($remote['status'] ?? null) === 'captured') {
-            $payment->forceFill([
-                'status' => 'paid',
-                'provider_payment_id' => $data['razorpay_payment_id'],
-                'paid_at' => now(),
-            ])->save();
+            $confirmedNow = false;
+            DB::transaction(function () use ($payment, $booking, $data, &$confirmedNow): void {
+                $payment->forceFill([
+                    'status' => 'paid',
+                    'provider_payment_id' => $data['razorpay_payment_id'],
+                    'paid_at' => now(),
+                ])->save();
+                $lockedBooking = Booking::query()->whereKey($booking->id)->lockForUpdate()->firstOrFail();
+                if ($lockedBooking->status === 'awaiting_payment') {
+                    $lockedBooking->update(['status' => 'scheduled']);
+                    $lockedBooking->statusLogs()->create(['from_status' => 'awaiting_payment', 'to_status' => 'scheduled', 'actor_id' => auth()->id(), 'note' => 'Payment captured. Session confirmed.']);
+                    $confirmedNow = true;
+                }
+            });
+            if ($confirmedNow) {
+                $booking->tutor?->user?->notify(new \App\Notifications\PanelNotice('Session payment received', 'The student paid. Your online session is confirmed.', route('tutor.sessions'), 'booking_updates'));
+            }
 
             return redirect()->route('student.sessions.index', ['tab' => 'upcoming'])
                 ->with('status', 'Payment confirmed. Your session is ready.');
@@ -165,7 +177,7 @@ class PaymentController extends Controller
     private function ensurePayableBooking(Request $request, Booking $booking): void
     {
         abort_unless((int) $booking->student_id === (int) $request->user()->id, 404);
-        abort_unless(in_array($booking->mode?->value, ['home', 'online'], true) && $booking->status === 'scheduled', 404);
+        abort_unless(in_array($booking->mode?->value, ['home', 'online'], true) && in_array($booking->status, ['scheduled', 'awaiting_payment'], true), 404);
         abort_unless($booking->quoted_fee !== null && $booking->quoted_fee > 0, 404);
         abort_unless(($booking->starts_at && $booking->starts_at->isFuture()) || ($booking->schedule_ends_at && $booking->schedule_ends_at->isFuture()), 404);
     }

@@ -10,9 +10,12 @@ use App\Http\Controllers\Student\ProfileController;
 use App\Http\Controllers\Student\ReviewController;
 use App\Http\Controllers\Student\RequestController;
 use App\Http\Controllers\Student\PaymentController;
+use App\Http\Controllers\Student\SessionInvitationController;
 
 Route::get('/dashboard', DashboardController::class)->name('dashboard');
 Route::get('/sessions', [SessionsController::class, 'index'])->name('sessions.index');
+Route::post('/session-invitations/{booking}/accept', [SessionInvitationController::class, 'accept'])->name('session-invitations.accept');
+Route::post('/session-invitations/{booking}/decline', [SessionInvitationController::class, 'decline'])->name('session-invitations.decline');
 Route::post('/bookings/{booking}/payment', [PaymentController::class, 'start'])->name('payments.start');
 Route::get('/bookings/{booking}/payment', [PaymentController::class, 'show'])->name('payments.show');
 Route::post('/bookings/{booking}/payment/verify', [PaymentController::class, 'verify'])->name('payments.verify');

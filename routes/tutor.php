@@ -10,6 +10,7 @@ use App\Http\Controllers\Tutor\SubmitProfileController;
 use App\Http\Controllers\Tutor\SessionController;
 use App\Http\Controllers\Tutor\AccountController;
 use App\Http\Controllers\Tutor\PaymentsController;
+use App\Http\Controllers\Tutor\SessionInvitationController;
 
 Route::get('/dashboard', DashboardController::class)->name('dashboard');
 Route::get('/requests', [EnquiryController::class, 'index'])->name('requests.index');
@@ -24,6 +25,8 @@ Route::patch('/account/photo', [AccountController::class, 'updatePhoto'])->name(
 Route::patch('/account/password', [AccountController::class, 'updatePassword'])->name('account.password');
 Route::patch('/account/notifications', [AccountController::class, 'updateNotifications'])->name('account.notifications');
 Route::get('/sessions', [DashboardController::class, 'sessions'])->name('sessions');
+Route::get('/sessions/create', [SessionInvitationController::class, 'create'])->name('sessions.create');
+Route::post('/sessions/invitations', [SessionInvitationController::class, 'store'])->name('sessions.invitations.store');
 Route::get('/payments', [PaymentsController::class, 'index'])->name('payments.index');
 Route::post('/sessions/{booking}/complete', [SessionController::class, 'complete'])->name('sessions.complete');
 Route::post('/sessions/{booking}/cancel', [SessionController::class, 'cancel'])->name('sessions.cancel');
