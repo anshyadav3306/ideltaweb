@@ -128,6 +128,8 @@
                             <label for="meeting_link" class="block text-sm font-semibold text-ink">Meeting link</label>
                             <input id="meeting_link" name="meeting_link" type="url" required value="{{ old('meeting_link') }}"
                                 placeholder="https://" class="mt-1 w-full rounded-xl border border-line p-3 focus:outline-brand-600">
+                            <p class="mt-1 text-xs leading-5 text-muted">Create a Google Meet or Zoom link, then paste it here. The student can join from My Sessions after you accept and any required payment is complete.</p>
+                            @error('meeting_link')<p role="alert" class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
                         </div>
                     @endif
                     <button class="min-h-11 rounded-xl bg-brand-600 px-5 font-semibold text-white hover:bg-brand-700">
