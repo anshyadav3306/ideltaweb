@@ -1,6 +1,6 @@
 @props(['code', 'title', 'description'])
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ $code }} · iDelta</title>@vite(['resources/css/app.css','resources/js/app.js'])</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ $code }} · iDelta</title><link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=1"><link rel="shortcut icon" href="{{ asset('favicon.svg') }}?v=1">@vite(['resources/css/app.css','resources/js/app.js'])</head>
 <body class="grid min-h-screen place-items-center bg-[#F6F2FF] px-4 py-10 font-sans text-ink">
     <main class="w-full max-w-lg rounded-3xl border border-line bg-white p-8 text-center shadow-sm sm:p-10">
         <a href="{{ route('home') }}" class="text-xl font-extrabold text-[#6425D9]">iDelta</a>

@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="iDelta helps students in Navi Mumbai request home tuition and doubt help. Tutor onboarding and profile checks are underway.">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=1">
+    <link rel="shortcut icon" href="{{ asset('favicon.svg') }}?v=1">
     <title>@yield('title', 'iDelta – Learn • Solve • Grow')</title>
 
     {{-- Fonts --}}
