@@ -87,7 +87,15 @@
             <div class="space-y-3">@foreach($past as $booking)
                 <article class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white p-4 sm:p-5">
                     <div><h3 class="font-bold text-ink">{{ $booking->tutor?->user?->name ?? 'Mentor' }}</h3><p class="mt-1 text-sm text-muted">{{ $booking->starts_at?->format('D, j M Y · g:i A') ?? $booking->updated_at?->format('j M Y') }} · {{ $booking->mode?->value === 'home' ? 'Home' : 'Online' }}</p>@if($booking->mode?->value === 'home' && $booking->recurring_weekdays)<p class="mt-1 text-sm text-muted">Weekly: {{ implode(', ', $booking->recurring_weekdays) }}</p>@endif</div>
-                    <div class="flex items-center gap-3"><x-status-pill :status="$booking->status" />@if($booking->status === 'completed' && ! $booking->review)<a href="{{ route('student.reviews.create', $booking) }}" class="min-h-11 rounded-xl border border-brand-600 px-3 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50">Leave a review</a>@endif@if($booking->mode?->value === 'home' && $booking->status === 'completed')<a href="{{ route('request.create', ['type' => 'home_tuition', 'tutor' => $booking->tutor?->slug]) }}" class="min-h-11 rounded-xl border border-brand-600 px-3 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50">Request another month</a>@endif</div>
+                    <div class="flex items-center gap-3">
+                        <x-status-pill :status="$booking->status" />
+                        @if($booking->status === 'completed' && ! $booking->review)
+                            <a href="{{ route('student.reviews.create', $booking) }}" class="min-h-11 rounded-xl border border-brand-600 px-3 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50">Leave a review</a>
+                        @endif
+                        @if($booking->mode?->value === 'home' && $booking->status === 'completed')
+                            <a href="{{ route('request.create', ['type' => 'home_tuition', 'tutor' => $booking->tutor?->slug]) }}" class="min-h-11 rounded-xl border border-brand-600 px-3 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50">Request another month</a>
+                        @endif
+                    </div>
                 </article>
             @endforeach</div>
             <div class="mt-5">{{ $past->links() }}</div>
