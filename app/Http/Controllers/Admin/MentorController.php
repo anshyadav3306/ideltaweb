@@ -9,6 +9,7 @@ use App\Http\Requests\Admin\MentorDecisionRequest;
 use App\Models\TutorDocument;
 use App\Models\TutorProfile;
 use App\Notifications\PanelNotice;
+use App\Notifications\MentorApprovedNotice;
 use App\Support\AdminActivity;
 use App\Support\AdminDirectory;
 use App\Support\TransactionalNotifier;
@@ -131,12 +132,15 @@ class MentorController extends Controller
             AdminActivity::record('mentor.application_reviewed', $mentor, $data);
 
             if ($mentor->user) {
-                TransactionalNotifier::send($mentor->user, new PanelNotice(
-                    'Mentor application updated',
-                    'Your application status is now '.str($data['decision'])->replace('_', ' ').'.'
-                        .(! empty($data['reason']) ? ' Reason: '.$data['reason'] : ''),
-                    route('tutor.profile'),
-                ));
+                $notice = $data['decision'] === 'approved'
+                    ? new MentorApprovedNotice(route('tutor.dashboard'))
+                    : new PanelNotice(
+                        'Mentor application updated',
+                        'Your application status is now '.str($data['decision'])->replace('_', ' ').'.'
+                            .(! empty($data['reason']) ? ' Reason: '.$data['reason'] : ''),
+                        route('tutor.profile'),
+                    );
+                TransactionalNotifier::send($mentor->user, $notice);
             }
         });
 
