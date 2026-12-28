@@ -41,7 +41,8 @@
     <div x-data="{ sidebarOpen: false }" @keydown.escape.window="sidebarOpen = false" class="min-h-screen lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
         <aside
             :class="sidebarOpen ? 'translate-x-0 visible' : '-translate-x-full invisible lg:visible'"
-            class="motion-sidebar fixed inset-y-0 left-0 z-50 flex w-[17rem] flex-col overflow-y-auto bg-[#2A0F63] px-4 py-6 text-white transition-transform duration-200 ease-out lg:static lg:translate-x-0"
+            id="admin-sidebar"
+            class="motion-sidebar fixed inset-y-0 left-0 z-50 flex w-[17rem] flex-col overflow-y-auto bg-[#2A0F63] px-4 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-white transition-transform duration-200 ease-out lg:sticky lg:top-0 lg:h-screen lg:translate-x-0"
         >
             <div class="mb-8 flex items-center justify-between px-3">
                 <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3">
@@ -65,6 +66,7 @@
                         <div class="space-y-1">
                             @foreach($links as $link)
                                 <a href="{{ route($link['route']) }}"
+                                    @click="sidebarOpen = false"
                                     @if(request()->routeIs($link['active'])) aria-current="page" @endif
                                     @class([
                                         'flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white',

@@ -3,7 +3,7 @@
 @php($role = $user?->role?->value)
 <header class="sticky top-0 z-30 border-b border-line bg-white/95 px-4 py-3 backdrop-blur sm:px-6 lg:px-8">
     <div class="mx-auto flex max-w-screen-2xl items-center justify-between gap-4">
-        @if($admin)<button class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-brand-700 hover:bg-brand-50 lg:hidden" @click="sidebarOpen = true" aria-label="Open admin menu"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>@endif
+        @if($admin)<button type="button" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-brand-700 hover:bg-brand-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 lg:hidden" @click="sidebarOpen = true" :aria-expanded="sidebarOpen" aria-controls="admin-sidebar" aria-label="Open admin menu"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>@endif
         <h1 class="min-w-0 flex-1 truncate text-lg font-bold text-ink sm:text-xl">{{ $title }}</h1>
         <div class="flex items-center gap-2 sm:gap-3">
             <div x-data="{ open: false }" class="relative">
