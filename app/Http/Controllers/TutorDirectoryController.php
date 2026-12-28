@@ -10,6 +10,7 @@ use App\Models\Subject;
 use App\Models\TutorProfile;
 use App\Support\MentorSearchInterpreter;
 use App\Support\TeachingLanguages;
+use App\Support\DirectoryLookups;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -38,7 +39,9 @@ class TutorDirectoryController extends Controller
             ->where('slug', $slug)
             ->where('verification_status', 'approved')
             ->whereHas('user', fn (Builder $user) => $user->where('status', 'active')->whereNotNull('email_verified_at'))
-            ->with(['user', 'localities', 'rates'])
+            ->with(['user', 'localities', 'rates', 'documents' => fn ($documents) => $documents
+                ->whereIn('type', ['identity_document', 'qualification_document'])->where('status', 'approved')
+                ->select(['id', 'tutor_profile_id', 'type'])])
             ->firstOrFail();
 
         $teachingAssignments = DB::table('tutor_subjects')
@@ -88,7 +91,9 @@ class TutorDirectoryController extends Controller
             ->whereHas('user', fn (Builder $user) => $user->where('status', 'active')->whereNotNull('email_verified_at'));
 
         $tutors = (clone $base)
-            ->with(['user', 'subjects', 'localities', 'rates'])
+            ->with(['user', 'subjects', 'localities', 'rates', 'documents' => fn ($documents) => $documents
+                ->whereIn('type', ['identity_document', 'qualification_document'])->where('status', 'approved')
+                ->select(['id', 'tutor_profile_id', 'type'])])
             ->when(! empty($filters['natural']) && empty($interpretation['details']), fn (Builder $query) => $query->whereRaw('1 = 0'))
             ->when($budget, function (Builder $query) use ($budget): void {
                 if ($budget['monthly']) {
@@ -149,11 +154,11 @@ class TutorDirectoryController extends Controller
             ->withQueryString();
 
         // Keep filter choices available even before mentors have joined.
-        $subjects = Subject::query()->orderBy('name')->get(['id', 'name']);
-        $classes = ClassLevel::query()->orderBy('sort')->get(['id', 'name']);
-        $localities = Locality::query()->where('active', true)->orderBy('name')->get(['id', 'name']);
-        $boards = Board::query()->orderBy('name')->get(['id', 'name']);
-        $streams = Stream::query()->orderBy('name')->get(['id', 'name']);
+        $subjects = DirectoryLookups::subjects();
+        $classes = DirectoryLookups::classes();
+        $localities = DirectoryLookups::localities();
+        $boards = DirectoryLookups::boards();
+        $streams = DirectoryLookups::streams();
         $listedLanguages = (clone $base)->whereNotNull('languages')->pluck('languages')
             ->flatMap(fn ($value) => is_array($value) ? $value : (json_decode($value, true) ?? []))
             ->filter()->unique()->values()->all();

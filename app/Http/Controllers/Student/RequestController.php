@@ -15,6 +15,7 @@ use App\Notifications\PanelNotice;
 use App\Support\TransactionalNotifier;
 use App\Support\RequestExpiry;
 use App\Support\SchoolSubjectCatalogue;
+use App\Support\DirectoryLookups;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -43,19 +44,20 @@ class RequestController extends Controller
 
         $subjects = $tutor
             ? $tutor->subjects()->select('subjects.id', 'subjects.name')->distinct()->orderBy('subjects.name')->get()
-            : Subject::query()->orderBy('name')->get();
+            : DirectoryLookups::subjects();
         $classIds = $tutor ? DB::table('tutor_subjects')->where('tutor_profile_id', $tutor->id)->distinct()->pluck('class_level_id') : null;
-        $classesQuery = ClassLevel::query()->orderBy('sort');
-        if ($classIds) $classesQuery->whereIn('id', $classIds);
-        $classes = $classesQuery->get();
-        $localities = Locality::query()->where('active', true)->orderBy('name')->get();
-        $boards = \App\Models\Board::query()->orderBy('name')->get();
-        $streams = \App\Models\Stream::query()->orderBy('name')->get();
+        $classes = DirectoryLookups::classes();
+        if ($classIds) $classes = $classes->whereIn('id', $classIds)->values();
+        $localities = DirectoryLookups::localities();
+        $boards = DirectoryLookups::boards();
+        $streams = DirectoryLookups::streams();
         $subjectOptions = SchoolSubjectCatalogue::options();
         $profile = $request->user()?->studentProfile;
         $requestedMode = $type === 'home_tuition' ? 'home' : 'online';
-        $mentors = TutorProfile::query()->where('verification_status', 'approved')->whereHas('user', fn ($user) => $user->where('status', 'active')->whereNotNull('email_verified_at'))
-            ->whereJsonContains('modes', $requestedMode)->with(['user', 'rates'])->orderBy('id')->get();
+        $mentors = TutorProfile::query()->select(['id', 'user_id', 'fee_per_minute', 'fee_home_monthly'])
+            ->where('verification_status', 'approved')->whereHas('user', fn ($user) => $user->where('status', 'active')->whereNotNull('email_verified_at'))
+            ->whereJsonContains('modes', $requestedMode)
+            ->with(['user:id,name', 'rates:id,tutor_profile_id,duration_minutes,fee_inr'])->orderBy('id')->get();
         $mentorRates = $mentors->mapWithKeys(fn (TutorProfile $mentor) => [
             $mentor->id => $mentor->rates->map(fn ($rate) => ['duration' => $rate->duration_minutes, 'fee' => $rate->fee_inr])->values(),
         ]);

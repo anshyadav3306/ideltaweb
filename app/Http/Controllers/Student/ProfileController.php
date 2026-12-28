@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
+use App\Support\DirectoryLookups;
 
 class ProfileController extends Controller
 {
@@ -40,11 +41,11 @@ class ProfileController extends Controller
             'profile' => $profile->load(['classLevel', 'board', 'stream', 'locality']),
             'activeTab' => $tab,
             'tabs' => $tabs,
-            'classLevels' => \App\Models\ClassLevel::query()->orderBy('sort')->get(),
-            'boards' => \App\Models\Board::query()->orderBy('name')->get(),
-            'streams' => \App\Models\Stream::query()->orderBy('name')->get(),
+            'classLevels' => DirectoryLookups::classes(),
+            'boards' => DirectoryLookups::boards(),
+            'streams' => DirectoryLookups::streams(),
             'subjectOptions' => \App\Support\SchoolSubjectCatalogue::options(),
-            'localities' => \App\Models\Locality::query()->where('active', true)->orderBy('name')->get(),
+            'localities' => DirectoryLookups::localities(),
             'emailEvents' => self::EMAIL_EVENTS,
             'emailPreferences' => $student->notification_preferences['email'] ?? [],
         ]);

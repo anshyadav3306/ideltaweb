@@ -12,6 +12,7 @@ use App\Models\Subject;
 use App\Models\Stream;
 use App\Support\SchoolSubjectCatalogue;
 use App\Support\TeachingLanguages;
+use App\Support\DirectoryLookups;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -68,12 +69,12 @@ class ProfileController extends Controller
             'profile' => $profile,
             'subjectRows' => $subjectRows,
             'selectedClassIds' => collect($subjectRows)->pluck('class_level_id')->filter()->map(fn ($id) => (string) $id)->unique()->values(),
-            'subjects' => Subject::query()->orderBy('name')->get(['id', 'name']),
-            'classLevels' => ClassLevel::query()->orderBy('sort')->get(['id', 'name', 'group']),
-            'boards' => Board::query()->orderBy('name')->get(['id', 'name']),
-            'streams' => Stream::query()->orderBy('name')->get(['id', 'name']),
+            'subjects' => DirectoryLookups::subjects(),
+            'classLevels' => DirectoryLookups::classes(),
+            'boards' => DirectoryLookups::boards(),
+            'streams' => DirectoryLookups::streams(),
             'subjectOptions' => SchoolSubjectCatalogue::options(),
-            'localities' => Locality::query()->where('active', true)->orderBy('name')->get(['id', 'name']),
+            'localities' => DirectoryLookups::localities(),
             'selectedLocalities' => old('locality_ids', $profile->localities->modelKeys()),
             'modes' => old('modes', $profile->modes ?? []),
             'languageOptions' => TeachingLanguages::withExisting($profile->languages ?? []),

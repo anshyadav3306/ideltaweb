@@ -2,9 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Board;
-use App\Models\ClassLevel;
-use App\Models\Stream;
+use App\Support\DirectoryLookups;
 use App\Support\SubjectSearch;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -28,9 +26,9 @@ class SubjectCatalogueController extends Controller
 
         return view('subjects.index', [
             'subjects' => $subjects, 'filters' => $filters,
-            'boards' => Board::query()->orderBy('name')->get(),
-            'classes' => ClassLevel::query()->orderBy('sort')->get(),
-            'streams' => Stream::query()->orderBy('name')->get(),
+            'boards' => DirectoryLookups::boards(),
+            'classes' => DirectoryLookups::classes(),
+            'streams' => DirectoryLookups::streams(),
         ]);
     }
 
