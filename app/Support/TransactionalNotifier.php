@@ -11,10 +11,14 @@ class TransactionalNotifier
 {
     public static function send(User $user, PanelNotice $notice): void
     {
-        Notification::sendNow($user, $notice, ['database']);
+        DB::afterCommit(function () use ($user, $notice): void {
+            defer(function () use ($user, $notice): void {
+                Notification::sendNow($user, $notice, ['database']);
 
-        if (in_array('mail', $notice->via($user), true)) {
-            DB::afterCommit(fn () => Notification::sendNow($user, $notice, ['mail']));
-        }
+                if (in_array('mail', $notice->via($user), true)) {
+                    Notification::sendNow($user, $notice, ['mail']);
+                }
+            });
+        });
     }
 }
