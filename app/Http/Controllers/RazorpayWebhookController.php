@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Payment;
+use App\Models\Booking;
+use App\Models\User;
 use App\Services\RazorpayGateway;
+use App\Notifications\PanelNotice;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -22,7 +25,9 @@ class RazorpayWebhookController extends Controller
         $payload = json_decode($raw, true);
         if (! is_array($payload)) return response()->json(['message' => 'Invalid event payload.'], 400);
 
-        DB::transaction(function () use ($eventId, $payload): void {
+        $confirmedBookingId = null;
+        $tutorUserId = null;
+        DB::transaction(function () use ($eventId, $payload, &$confirmedBookingId, &$tutorUserId): void {
             $inserted = DB::table('payment_webhook_events')->insertOrIgnore([
                 'provider_event_id' => $eventId,
                 'event_type' => (string) ($payload['event'] ?? 'unknown'),
@@ -42,10 +47,30 @@ class RazorpayWebhookController extends Controller
                     'provider_payment_id' => $entity['id'] ?? $payment->provider_payment_id,
                     'paid_at' => $payment->paid_at ?? now(),
                 ])->save();
+                $booking = Booking::query()->whereKey($payment->booking_id)->lockForUpdate()->first();
+                if ($booking?->status === 'awaiting_payment') {
+                    $booking->update(['status' => 'scheduled']);
+                    $booking->statusLogs()->create([
+                        'from_status' => 'awaiting_payment',
+                        'to_status' => 'scheduled',
+                        'note' => 'Payment captured by Razorpay webhook. Session confirmed.',
+                    ]);
+                    $confirmedBookingId = $booking->id;
+                    $tutorUserId = $booking->tutor?->user_id;
+                }
             } elseif (($payload['event'] ?? '') === 'payment.failed' && $payment->status !== 'paid') {
                 $payment->forceFill(['status' => 'failed', 'provider_payment_id' => $entity['id'] ?? null])->save();
             }
         });
+
+        if ($confirmedBookingId && $tutorUserId) {
+            User::query()->find($tutorUserId)?->notify(new PanelNotice(
+                'Session payment received',
+                'The student paid. Your online session is confirmed.',
+                route('tutor.sessions'),
+                'booking_updates',
+            ));
+        }
 
         return response()->json(['ok' => true]);
     }

@@ -46,7 +46,13 @@
                         });
                         form.requestSubmit();
                     },
-                    modal: { ondismiss: function () {} }
+                    modal: {
+                        ondismiss: function () {
+                            const error = document.getElementById('razorpay-error');
+                            error.textContent = 'Checkout closed. No payment was confirmed. You can try again when you are ready.';
+                            error.classList.remove('hidden');
+                        }
+                    }
                 };
                 if (!window.Razorpay) {
                     const error = document.getElementById('razorpay-error');

@@ -14,6 +14,10 @@ class RazorpayGateway
 
     public function createOrder(int $amountMinor, string $receipt, array $notes): array
     {
+        if ($amountMinor < 100) {
+            throw new RuntimeException('Razorpay orders must be at least 100 paise.');
+        }
+
         $response = Http::withBasicAuth(config('razorpay.key_id'), config('razorpay.key_secret'))
             ->acceptJson()->asJson()->timeout(15)
             ->post(rtrim(config('razorpay.base_url'), '/').'/orders', [

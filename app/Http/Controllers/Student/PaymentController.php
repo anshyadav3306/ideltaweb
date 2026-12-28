@@ -123,7 +123,7 @@ class PaymentController extends Controller
             ->where('provider_order_id', $data['razorpay_order_id'])->firstOrFail();
 
         if (! $gateway->verifyCheckoutSignature($payment->provider_order_id, $data['razorpay_payment_id'], $data['razorpay_signature'])) {
-            abort(403, 'Payment verification failed.');
+            abort(400, 'Payment verification failed.');
         }
 
         try {
