@@ -1,9 +1,18 @@
-@props(['booking', 'participant' => 'student'])
+@props(['booking', 'participant' => 'student', 'compact' => false])
 @php
     $viewerId = auth()->id();
     $events = $booking->sessionEvents ?? collect();
     $mentorId = $booking->tutor?->user_id;
     $dates = \App\Support\SessionEvidence::dates($booking);
+    if ($compact) {
+        $dates = array_values(array_filter($dates, function ($date) use ($booking): bool {
+            $start = \App\Support\SessionEvidence::startsAt($booking, $date);
+            $checkInCloses = $start->copy()->addMinutes($booking->mode?->value === 'home' ? 240 : max(90, (int) ($booking->duration_minutes ?? 60) + 30));
+
+            return $checkInCloses->gte(now());
+        }));
+        $dates = array_slice($dates, 0, 1);
+    }
 @endphp
 <section class="mt-4 rounded-xl border border-line bg-[#FBFAFF] p-3 sm:p-4" aria-label="Session attendance and confirmations">
     <h4 class="font-bold text-ink">Session check-in</h4>

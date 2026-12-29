@@ -89,7 +89,7 @@
                 <h2 class="text-lg font-bold text-ink">Upcoming sessions</h2>
                 <a href="{{ route('tutor.sessions') }}" class="text-sm font-semibold text-brand-700 hover:underline">All sessions</a>
             </div>
-            @include('panels.tutor.partials.sessions-list', ['sessions' => $upcomingSessions])
+            @include('panels.tutor.partials.sessions-list', ['sessions' => $upcomingSessions, 'compactCheckIn' => true])
         </section>
     </div>
     <section class="mt-6 rounded-2xl border border-line bg-white p-5">

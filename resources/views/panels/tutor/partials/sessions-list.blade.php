@@ -16,7 +16,7 @@
                 <a href="{{ $item->meeting_link }}" target="_blank" rel="noopener noreferrer" class="ml-2 text-sm font-semibold text-brand-700 underline">Open session link</a>
             @endif
             @if($item->status === 'scheduled' && (! $item->payment || $item->payment->status === 'paid'))
-                <x-session-evidence :booking="$item" participant="tutor" />
+                <x-session-evidence :booking="$item" participant="tutor" :compact="$compactCheckIn ?? false" />
             @endif
             @if($item->status === 'scheduled' && $item->starts_at?->isFuture())
                 <details class="mt-3 rounded-xl border border-line p-3">

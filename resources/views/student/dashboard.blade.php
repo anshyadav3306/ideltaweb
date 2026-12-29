@@ -46,6 +46,9 @@
                     <p class="mt-4 text-sm font-semibold text-brand-800">Next step: pay the session fee to unlock your meeting link.</p>
                     <form method="POST" action="{{ route('student.payments.start', $nextSession) }}" class="mt-3">@csrf<button class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Pay to unlock session</button></form>
                 @endif
+                @if($accepted && $nextSession->status === 'scheduled' && ((float) $nextSession->quoted_fee <= 0 || $nextSession->payment?->status === 'paid'))
+                    <x-session-evidence :booking="$nextSession" participant="student" :compact="true" />
+                @endif
             </article>
         @else
             <x-empty-state title="No upcoming sessions" description="When a mentor confirms a session, its details will appear here." action="Request help" :href="route('request.create', ['type' => 'doubt'])" />

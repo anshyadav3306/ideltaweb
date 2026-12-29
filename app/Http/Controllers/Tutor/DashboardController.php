@@ -47,7 +47,7 @@ class DashboardController extends Controller
             'upcomingCount' => $upcoming ? (clone $upcoming)->count() : 0,
             'completedCount' => $profile?->bookings()->where('status', 'completed')->count() ?? 0,
             'pendingRequests' => $pending ? $pending->with(['student', 'subject', 'classLevel'])->latest()->limit(5)->get() : collect(),
-            'upcomingSessions' => $upcoming ? $upcoming->with(['student', 'enquiry.subject'])->orderBy('starts_at')->limit(5)->get() : collect(),
+            'upcomingSessions' => $upcoming ? $upcoming->with(['student', 'enquiry.subject', 'payment', 'sessionEvents.actor'])->orderBy('starts_at')->limit(5)->get() : collect(),
         ]);
     }
 
