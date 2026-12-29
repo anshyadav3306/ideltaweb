@@ -30,7 +30,10 @@ class MentorSearchInterpreter
             $name = self::normalize($subject->name);
             if (self::contains($normalized, $name)) $matches[] = [$subject, strlen($name)];
         }
-        foreach (['maths' => 'Mathematics', 'math' => 'Mathematics', 'cs' => 'Computer Science'] as $alias => $name) {
+        foreach ([
+            'maths' => 'Mathematics', 'math' => 'Mathematics', 'mth' => 'Mathematics', 'mths' => 'Mathematics',
+            'cs' => 'Computer Science',
+        ] as $alias => $name) {
             if (! self::contains($normalized, $alias)) continue;
             $subject = $subjects->firstWhere('name', $name);
             if ($subject) $matches[] = [$subject, strlen($alias)];

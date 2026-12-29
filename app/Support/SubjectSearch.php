@@ -8,7 +8,7 @@ class SubjectSearch
     {
         $words = preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower(trim($term ?? '')), -1, PREG_SPLIT_NO_EMPTY);
         $aliases = [
-            'maths' => 'math', 'mathematics' => 'math',
+            'maths' => 'math', 'mathematics' => 'math', 'mth' => 'math', 'mths' => 'math',
             'cs' => 'computer science',
         ];
 
