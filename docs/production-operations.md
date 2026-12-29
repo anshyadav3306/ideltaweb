@@ -30,7 +30,7 @@ Laravel's scheduler must run every minute. Add this cron entry on the production
 * * * * * cd /path/to/idelta && php artisan schedule:run >> /dev/null 2>&1
 ```
 
-The scheduler runs `idelta:expire-requests`, which expires overdue requests, records the status transition, and notifies students.
+The scheduler expires overdue requests, clears stale availability, and sends profile completion reminders once a week to active, verified students and mentors who still have missing profile details. Keep the cron entry running for these emails to be sent.
 
 Demo accounts are restricted by `DemoSeeder` to `APP_ENV=local`; never run local seeders in production. `LookupSeeder` contains reference lookups, not demo accounts.
 

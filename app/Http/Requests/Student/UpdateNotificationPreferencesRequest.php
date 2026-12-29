@@ -16,6 +16,7 @@ class UpdateNotificationPreferencesRequest extends FormRequest
             'email_preferences.booking_updates' => ['sometimes', 'boolean'],
             'email_preferences.review_updates' => ['sometimes', 'boolean'],
             'email_preferences.account_updates' => ['sometimes', 'boolean'],
+            'email_preferences.profile_completion' => ['sometimes', 'boolean'],
         ];
     }
 }
