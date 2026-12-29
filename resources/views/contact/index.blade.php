@@ -128,7 +128,7 @@
                     <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 </div>
                 <div class="font-bold text-sm text-[#1B1836] mb-1">Find a Tutor</div>
-                <div class="text-xs text-[#5F5B7A]">Browse our verified tutors</div>
+                <div class="text-xs text-[#5F5B7A]">Browse mentor profiles</div>
             </a>
             <a href="{{ route('live-doubts') }}" class="flex flex-col items-center text-center p-6 bg-white rounded-2xl border border-[#E6E1F2] hover:border-brand-200 hover:shadow-md transition-all group">
                 <div class="w-12 h-12 bg-brand-100 rounded-2xl flex items-center justify-center mb-3 group-hover:bg-brand-200 transition-colors">

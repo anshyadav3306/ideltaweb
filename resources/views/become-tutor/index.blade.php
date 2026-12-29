@@ -46,7 +46,7 @@
             <div data-motion-reveal class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 @foreach([
                     ['title'=>'Flexible Schedule', 'desc'=>'Choose your preferred days and hours'],
-                    ['title'=>'Verified Profile', 'desc'=>'ID and qualifications checked by our team'],
+                    ['title'=>'iDelta Verified badge', 'desc'=>'Earn it after identity and qualification documents are approved'],
                     ['title'=>'Navi Mumbai Reach', 'desc'=>'Home tuition & online requests'],
                     ['title'=>'Free to Apply', 'desc'=>'No fee to apply during onboarding'],
                 ] as $card)

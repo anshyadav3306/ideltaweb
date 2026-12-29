@@ -72,8 +72,8 @@
         {{-- For Tutors --}}
         <div x-show="tab==='tutors'" x-cloak x-transition:enter="motion-transition" x-transition:enter-start="motion-from" x-transition:enter-end="motion-to" x-transition:leave="motion-transition" x-transition:leave-start="motion-to" x-transition:leave-end="motion-from">
             <div class="max-w-2xl mx-auto bg-white rounded-2xl border border-[#E6E1F2] p-8 card-hover">
-                <h2 data-motion-reveal class="text-xl font-extrabold text-[#1B1836] mb-2">Tutor Onboarding</h2>
-                <p class="text-sm text-[#5F5B7A] mb-6">Applying and creating a verified tutor profile is free during onboarding. You choose your own fees for home tuition and doubt sessions.</p>
+                <h2 data-motion-reveal class="text-xl font-extrabold text-[#1B1836] mb-2">Mentor profiles</h2>
+                <p class="text-sm text-[#5F5B7A] mb-6">Applying and creating a mentor profile is free. Approved identity and qualification documents earn the iDelta Verified badge. Mentors choose their fees for home tuition and doubt sessions.</p>
                 <ul class="space-y-3 mb-7 text-sm text-[#1B1836]">
                     <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Free application &amp; verification review</li>
                     <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Set your own subject and session rates</li>
@@ -86,7 +86,7 @@
         {{-- Trust Row --}}
         <div data-motion-reveal class="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-4xl mx-auto text-center">
             @foreach([
-                ['label'=>'Verified Tutors', 'sub'=>'ID & qualifications checked'],
+                ['label'=>'iDelta Verified', 'sub'=>'Badge after document approval'],
                 ['label'=>'Clear Fees', 'sub'=>'See fee before requesting'],
                                 ['label'=>'Local Focus', 'sub'=>'Across Navi Mumbai'],
             ] as $trust)

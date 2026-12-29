@@ -52,7 +52,7 @@
                 </h1>
 
                 <p class="text-base sm:text-lg text-[#5F5B7A] mb-6 sm:mb-8 leading-relaxed max-w-lg">
-                    Request home tuition or online doubt help in Navi Mumbai. Tutor onboarding and profile checks are underway.
+                    Browse mentor profiles, check teaching details and fees, then request home tuition or online academic help in Navi Mumbai.
                 </p>
 
                 <div class="mb-6 max-w-xl">
@@ -61,11 +61,11 @@
 
                 <div class="flex flex-col min-[440px]:flex-row gap-3 sm:gap-4 mb-5">
                     <a href="{{ route('tutors') }}"
-                       class="inline-flex w-full min-[440px]:w-auto justify-center items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold px-6 py-3.5 rounded-xl transition-all shadow-lg shadow-brand-200 hover:shadow-brand-300">
+                       class="inline-flex w-full min-[440px]:w-auto justify-center items-center gap-2 border-2 border-brand-600 text-brand-700 hover:bg-brand-50 font-semibold px-6 py-3.5 rounded-xl transition-all">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
-                        Find a Tutor
+                        Browse mentors
                     </a>
                     <a href="{{ route('request.create', ['type' => 'doubt']) }}"
                        class="inline-flex w-full min-[440px]:w-auto justify-center items-center gap-2 border-2 border-brand-600 text-brand-600 hover:bg-brand-50 font-semibold px-6 py-3.5 rounded-xl transition-all">
@@ -77,7 +77,7 @@
                 </div>
 
                 <p class="text-sm font-medium text-[#5F5B7A]">
-                    Tutor onboarding is underway in Navi Mumbai
+                    Look for the green iDelta Verified badge to find mentors with approved identity and qualification documents.
                 </p>
                 <a href="{{ route('pricing') }}" class="mt-3 inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white px-4 py-2 text-sm font-bold text-brand-700 hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
                     Zero platform fees <span aria-hidden="true">→</span> <span class="sr-only">View pricing details</span>
@@ -115,18 +115,18 @@
                 </div>
 
                 {{-- Floating card: Home Tuition --}}
-                <div class="home-float absolute top-8 left-0 bg-white rounded-2xl shadow-xl shadow-brand-100/60 card-hover border border-brand-50">
+                <div aria-hidden="true" class="home-float absolute top-8 left-0 bg-white rounded-2xl shadow-xl shadow-brand-100/60 border border-[#E6E1F2]">
                     <div class="w-9 h-9 bg-brand-100 rounded-xl flex items-center justify-center">
                         <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                         </svg>
                     </div>
                     <p class="font-bold text-sm text-[#1B1836]">Home Tuition</p>
-                    <p class="text-xs text-[#5F5B7A] mt-0.5">Home request mode</p>
+                    <p class="text-xs text-[#5F5B7A] mt-0.5">Learn in person</p>
                 </div>
 
                 {{-- Floating card: Doubt Help --}}
-                <div class="home-float home-float-delay absolute top-16 right-0 bg-white rounded-2xl shadow-xl shadow-brand-100/60 card-hover border border-brand-50">
+                <div aria-hidden="true" class="home-float home-float-delay absolute top-16 right-0 bg-white rounded-2xl shadow-xl shadow-brand-100/60 border border-[#E6E1F2]">
                     <div class="w-9 h-9 bg-brand-100 rounded-xl flex items-center justify-center">
                         <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
@@ -137,7 +137,7 @@
                 </div>
 
                 {{-- Floating card: All Classes --}}
-                <div class="home-float home-float-slow absolute bottom-24 left-4 bg-white rounded-2xl shadow-xl shadow-brand-100/60 card-hover border border-brand-50">
+                <div aria-hidden="true" class="home-float home-float-slow absolute bottom-24 left-4 bg-white rounded-2xl shadow-xl shadow-brand-100/60 border border-[#E6E1F2]">
                     <div class="w-9 h-9 bg-brand-100 rounded-xl flex items-center justify-center">
                         <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
@@ -148,7 +148,7 @@
                 </div>
 
                 {{-- Floating card: Clear Fees --}}
-                <div class="home-float home-float-last absolute bottom-16 right-4 bg-white rounded-2xl shadow-xl shadow-brand-100/60 card-hover border border-brand-50">
+                <div aria-hidden="true" class="home-float home-float-last absolute bottom-16 right-4 bg-white rounded-2xl shadow-xl shadow-brand-100/60 border border-[#E6E1F2]">
                     <div class="w-9 h-9 bg-brand-100 rounded-xl flex items-center justify-center">
                         <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
@@ -169,7 +169,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         <div data-motion-reveal class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             @foreach([
-                ['icon'=>'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', 'label'=>'Verified Tutors', 'desc'=>'ID and qualifications are checked before profiles are listed'],
+                ['icon'=>'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', 'label'=>'iDelta Verified', 'desc'=>'Badge shown after identity and qualification documents are approved'],
                 ['icon'=>'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z', 'label'=>'Home Tuition Near You', 'desc'=>'Find tutors in your area of Navi Mumbai'],
                 ['icon'=>'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z', 'label'=>'Doubt Help', 'desc'=>'Send your doubt and an approved tutor can reply with a session link'],
                 ['icon'=>'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z', 'label'=>'Clear Fees', 'desc'=>'See the fee before you send a request'],
@@ -198,15 +198,15 @@
         <div data-motion-reveal class="text-center mb-14">
             <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Simple Process</span>
             <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1B1836] mt-2">How iDelta Works</h2>
-            <p class="text-[#5F5B7A] mt-3 max-w-xl mx-auto">Tutor onboarding is underway. Once profiles are available, the request process is simple.</p>
+            <p class="text-[#5F5B7A] mt-3 max-w-xl mx-auto">Browse mentors, check their details and fees, then send a request through iDelta.</p>
         </div>
 
         <div data-motion-reveal class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
             @foreach([
-                ['step'=>'01', 'icon'=>'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', 'title'=>'Search', 'desc'=>'Explore tutor profiles by subject, class, or area when profiles are available.'],
-                ['step'=>'02', 'icon'=>'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z', 'title'=>'Connect', 'desc'=>'Check tutor qualifications and clear fee details before sending a request.'],
-                ['step'=>'03', 'icon'=>'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253', 'title'=>'Learn', 'desc'=>'Agree on home tuition or use the online session link shared by an accepting tutor.'],
-                ['step'=>'04', 'icon'=>'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6', 'title'=>'Grow', 'desc'=>'Build clarity on difficult topics and improve steadily over time.'],
+                ['step'=>'01', 'icon'=>'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z', 'title'=>'Browse', 'desc'=>'Explore mentor profiles by subject, class, teaching mode, and local area.'],
+                ['step'=>'02', 'icon'=>'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z', 'title'=>'Choose', 'desc'=>'Review teaching details, fees, and the iDelta Verified badge, then send a request.'],
+                ['step'=>'03', 'icon'=>'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253', 'title'=>'Confirm', 'desc'=>'Once the mentor accepts, confirm the schedule and pay securely through iDelta when a fee applies.'],
+                ['step'=>'04', 'icon'=>'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6', 'title'=>'Learn', 'desc'=>'Join online or attend home tuition, then confirm the session in your account.'],
             ] as $i => $step)
             <div class="relative text-center">
                 {{-- Arrow between steps (not last) --}}
@@ -254,7 +254,7 @@
                 ['name'=>'Science',          'icon'=>'M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z'],
                 ['name'=>'English',          'icon'=>'M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129'],
                 ['name'=>'Physics',          'icon'=>'M13 10V3L4 14h7v7l9-11h-7z'],
-                ['name'=>'Chemistry',        'icon'=>'M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z'],
+                ['name'=>'Chemistry',        'icon'=>'atom'],
                 ['name'=>'Biology',          'icon'=>'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z'],
                 ['name'=>'Computer Science', 'icon'=>'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z'],
                 ['name'=>'History',          'icon'=>'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'],
@@ -265,11 +265,15 @@
                class="group flex flex-col items-center text-center p-6 bg-white rounded-2xl border border-[#E6E1F2] hover:border-brand-200 hover:shadow-lg hover:shadow-brand-100/50 transition-all duration-200">
                 <div class="w-14 h-14 bg-[#EDE5FF] rounded-2xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-200">
                     <svg class="w-7 h-7 text-[#6425D9]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="{{ $subj['icon'] }}"/>
+                        @if($subj['icon'] === 'atom')
+                            <circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(-30 12 12)"/>
+                        @else
+                            <path stroke-linecap="round" stroke-linejoin="round" d="{{ $subj['icon'] }}"/>
+                        @endif
                     </svg>
                 </div>
                 <div class="font-semibold text-sm text-[#1B1836] group-hover:text-brand-600 transition-colors">{{ $subj['name'] }}</div>
-                <div class="text-xs text-brand-600 mt-1.5 font-medium opacity-0 group-hover:opacity-100 transition-opacity">View Tutors →</div>
+                <div class="mt-1.5 flex items-center gap-1 text-xs font-semibold text-brand-700">View tutors <span aria-hidden="true">→</span></div>
             </a>
             @endforeach
         </div>
@@ -284,14 +288,14 @@
         <div class="text-center mb-14">
             <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Why Choose Us</span>
             <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1B1836] mt-2">Why iDelta?</h2>
-            <p class="text-[#5F5B7A] mt-3 max-w-xl mx-auto">iDelta is preparing local tutor requests and support for students across Navi Mumbai.</p>
+            <p class="text-[#5F5B7A] mt-3 max-w-xl mx-auto">Find mentors for home tuition and online academic help across Navi Mumbai.</p>
         </div>
 
         <div data-motion-reveal class="grid md:grid-cols-3 gap-8">
             @foreach([
-                ['icon'=>'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', 'title'=>'Tutor Checks', 'desc'=>'Tutor profiles are checked for identity and qualifications before they are listed.', 'points'=>['ID and qualifications checked','Area-based matching in Navi Mumbai','Clear fee before requesting']],
+                ['icon'=>'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', 'title'=>'Mentor Review', 'desc'=>'Profiles are reviewed before listing. Approved identity and qualification documents earn the iDelta Verified badge.', 'points'=>['Look for the iDelta Verified badge','Find mentors by subject and area','See fees before requesting']],
                 ['icon'=>'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z', 'title'=>'Doubt Help', 'desc'=>'Send a doubt request. An approved tutor can respond with a session link.', 'points'=>['Share text or question photo','Receive a session link if a tutor accepts','See the fee before confirming']],
-                ['icon'=>'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253', 'title'=>'Home &amp; Online Requests', 'desc'=>'Choose home tuition or online requests for school and college subjects in Navi Mumbai.', 'points'=>['CBSE, ICSE &amp; State Board','Class 1–12 &amp; College','Home or online request mode']],
+                ['icon'=>'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253', 'title'=>'Ways to Learn', 'desc'=>'Choose in-person home tuition or online sessions with mentors across Navi Mumbai.', 'points'=>['CBSE, ICSE &amp; State Board','Class 1–12, college &amp; exams','Learn at home or online']],
             ] as $why)
             <div class="p-8 rounded-2xl border border-[#E6E1F2] hover:border-brand-100 hover:shadow-xl hover:shadow-brand-50/80 transition-all duration-200 card-hover">
                 <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 bg-[#EDE5FF] text-[#6425D9]">
@@ -365,7 +369,7 @@
             Ready to Get<br>Started?
         </h2>
         <p class="text-brand-100 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
-            Tutor onboarding is underway. You can send a home tuition or doubt-help request for team follow-up.
+            Browse mentor profiles, compare their teaching details and fees, and send a request through iDelta.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
             <a href="{{ route('tutors') }}"

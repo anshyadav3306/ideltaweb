@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="iDelta helps students in Navi Mumbai request home tuition and doubt help. Tutor onboarding and profile checks are underway.">
+    <meta name="description" content="Find mentors for home tuition and online academic help in Navi Mumbai. Compare profiles and fees, then send a request through iDelta.">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=1">
     <link rel="shortcut icon" href="{{ asset('favicon.svg') }}?v=1">
     <title>@yield('title', 'iDelta – Learn • Solve • Grow')</title>
@@ -124,11 +124,11 @@
                     Become a Tutor
                 </a>
                 <a href="{{ route('tutors') }}"
-                   class="inline-flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors shadow-sm">
+                   class="inline-flex items-center gap-1.5 border border-brand-600 text-brand-700 hover:bg-brand-50 text-sm font-semibold px-4 py-2 rounded-xl transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                     </svg>
-                    Find a Tutor
+                    Browse mentors
                 </a>
             </div>
 
@@ -169,8 +169,8 @@
                 <a href="{{ route('become-tutor') }}" class="block px-3 py-2.5 text-sm font-semibold text-brand-600 hover:bg-brand-50 rounded-lg transition-colors">
                     Become a Tutor
                 </a>
-                <a href="{{ route('tutors') }}" class="block px-3 py-2.5 text-sm font-semibold bg-brand-600 text-white rounded-xl text-center">
-                    Find a Tutor
+                <a href="{{ route('tutors') }}" class="block px-3 py-2.5 text-sm font-semibold border border-brand-600 text-brand-700 hover:bg-brand-50 rounded-xl text-center">
+                    Browse mentors
                 </a>
             </div>
         </div>
@@ -204,8 +204,8 @@
                         <div class="text-[10px] text-brand-200 tracking-widest uppercase">Learn • Solve • Grow</div>
                     </div>
                 </div>
-                <p class="text-sm text-gray-400 leading-relaxed mb-5">
-                    iDelta is preparing home tuition and doubt-help requests for students in Navi Mumbai while tutor onboarding is underway.
+                <p class="text-sm text-gray-300 leading-relaxed mb-5">
+                    Connecting students across Navi Mumbai with mentors for home tuition and online academic help.
                 </p>
             </div>
 
@@ -235,10 +235,10 @@
             {{-- Col 3: Subjects --}}
             <div>
                 <h3 class="font-bold text-sm uppercase tracking-wider text-gray-300 mb-5">Subjects</h3>
-                <ul class="space-y-3 text-sm">
+                <ul class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
                     @foreach(['Mathematics','Science','Physics','Chemistry','Biology','English','Computer Science','Economics','Accountancy','History'] as $sub)
                     <li>
-                        <a href="{{ route('subjects') }}" class="text-gray-400 hover:text-white transition-colors">{{ $sub }}</a>
+                        <a href="{{ route('subjects') }}" class="text-gray-300 hover:text-white transition-colors">{{ $sub }}</a>
                     </li>
                     @endforeach
                 </ul>
@@ -274,7 +274,7 @@
 
     {{-- Bottom Bar --}}
     <div class="border-t border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-gray-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-gray-300">
             <p>© {{ date('Y') }} iDelta. All rights reserved.</p>
             <div class="flex items-center gap-4">
                 <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>

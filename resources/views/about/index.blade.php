@@ -16,7 +16,7 @@
             Empowering Learners<br>in Navi Mumbai
         </h1>
         <p class="text-brand-100 text-xl max-w-2xl mx-auto leading-relaxed">
-            iDelta is preparing home tuition and doubt-help requests for students in Navi Mumbai while tutor onboarding and profile checks are underway.
+            iDelta helps students across Navi Mumbai find mentors for home tuition and online academic support.
         </p>
     </div>
 </section>
@@ -31,7 +31,7 @@
                     Making Reliable Tutoring Accessible to Every Student
                 </h2>
                 <p class="text-[#5F5B7A] leading-relaxed mb-5">
-                    Tutor profiles are published only after our team checks identity and academic qualifications. Onboarding is underway before public profiles are listed.
+                    Mentor profiles are reviewed before listing. Mentors receive the iDelta Verified badge only after our team approves their identity and qualification documents.
                 </p>
                 <p class="text-[#5F5B7A] leading-relaxed mb-7">
                     Whether you are looking for home tuition in Kharghar, Vashi, Belapur, or Nerul, or sending a doubt request, fees are shown clearly before you send a request.
@@ -47,7 +47,7 @@
             </div>
             <div data-motion-reveal class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 @foreach([
-                    ['icon'=>'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', 'label'=>'Verified Tutors', 'desc'=>'ID and qualifications are checked before profiles are listed'],
+                    ['icon'=>'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', 'label'=>'iDelta Verified', 'desc'=>'Badge after identity and qualification documents are approved'],
                     ['icon'=>'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z', 'label'=>'Home Tuition Near You', 'desc'=>'Find tutors in your area of Navi Mumbai'],
                     ['icon'=>'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z', 'label'=>'Doubt Help', 'desc'=>'Send your doubt and an approved tutor can reply with a session link'],
                     ['icon'=>'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z', 'label'=>'Clear Fees', 'desc'=>'See the fee before you send a request'],
