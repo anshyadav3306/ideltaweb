@@ -58,7 +58,7 @@
             <div>
                 <h2 class="text-lg font-bold text-ink">Live status</h2>
                 <p class="mt-1 flex items-center gap-2 text-sm text-muted">
-                    <span @class(['h-2.5 w-2.5 rounded-full', 'bg-emerald-500' => $isLive, 'bg-slate-300' => ! $isLive]) aria-hidden="true"></span>
+                    <span class="h-2.5 w-2.5 rounded-full" style="background-color: {{ $isLive ? '#10b981' : '#cbd5e1' }}" aria-hidden="true"></span>
                     {{ $isLive ? 'You are live and visible to students' : 'You are offline' }}
                 </p>
             </div>
@@ -66,7 +66,7 @@
                 <form method="POST" action="{{ route('tutor.live-status.update') }}">
                     @csrf
                     <input type="hidden" name="is_live" value="{{ $isLive ? 0 : 1 }}">
-                    <button class="min-h-11 rounded-xl px-4 text-sm font-semibold text-white {{ $isLive ? 'bg-slate-700 hover:bg-slate-800' : 'bg-emerald-600 hover:bg-emerald-700' }}">
+                    <button style="background-color: {{ $isLive ? '#334155' : '#059669' }}; color: #fff; min-height: 44px; padding: 0 16px; border-radius: 12px" class="text-sm font-semibold">
                         {{ $isLive ? 'Go offline' : 'Go live' }}
                     </button>
                 </form>
