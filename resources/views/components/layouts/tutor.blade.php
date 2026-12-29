@@ -5,6 +5,10 @@
         ->where('tutor_profile_id', $mentorProfileId)
         ->whereIn('status', ['created', 'authorized'])
         ->exists();
+    $hasPendingRequest = $mentorProfileId && auth()->user()->tutorProfile->enquiries()
+        ->whereIn('status', ['new', 'awaiting_tutor'])
+        ->where(fn ($active) => $active->whereNull('expires_at')->orWhere('expires_at', '>', now()))
+        ->exists();
 @endphp
 <!doctype html>
 <html lang="en"><head>
@@ -17,7 +21,7 @@
         <a href="{{ route('tutor.dashboard') }}" class="mb-8 flex items-center gap-3 px-3 text-xl font-extrabold text-[#2A0F63]">iDelta <span class="rounded-full bg-brand-100 px-2 py-1 text-xs font-semibold text-brand-800">Mentor</span></a>
         <nav aria-label="Mentor navigation" class="space-y-1">
             <a href="{{ route('tutor.dashboard') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('tutor.dashboard') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Dashboard</a>
-            <a href="{{ route('tutor.requests.index') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('tutor.requests.*') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Requests</a>
+            <a href="{{ route('tutor.requests.index') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('tutor.requests.*') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Requests<x-pending-payment-dot :show="$hasPendingRequest" label="New student request" /></a>
             <a href="{{ route('tutor.sessions') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('tutor.sessions') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Sessions</a>
             <a href="{{ route('tutor.payments.index') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('tutor.payments.*') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Payments<x-pending-payment-dot :show="$hasPendingPayment" /></a>
             <a href="{{ route('tutor.profile') }}" @class(['flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold', request()->routeIs('tutor.profile') ? 'bg-brand-600 text-white' : 'text-ink hover:bg-brand-100'])>Profile</a>
@@ -30,7 +34,7 @@
 </div>
 <nav aria-label="Mentor navigation" class="panel-mobile-nav fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white px-1 py-2 pb-[max(.5rem,env(safe-area-inset-bottom))] lg:hidden">
     <a href="{{ route('tutor.dashboard') }}" @if(request()->routeIs('tutor.dashboard')) aria-current="page" @endif @class(['flex min-h-11 min-w-0 items-center justify-center rounded-xl px-1 text-center font-semibold', request()->routeIs('tutor.dashboard') ? 'bg-brand-50 text-brand-700' : 'text-muted'])>Dashboard</a>
-    <a href="{{ route('tutor.requests.index') }}" @if(request()->routeIs('tutor.requests.*')) aria-current="page" @endif @class(['flex min-h-11 min-w-0 items-center justify-center rounded-xl px-1 text-center font-semibold', request()->routeIs('tutor.requests.*') ? 'bg-brand-50 text-brand-700' : 'text-muted'])>Requests</a>
+    <a href="{{ route('tutor.requests.index') }}" @if(request()->routeIs('tutor.requests.*')) aria-current="page" @endif @class(['flex min-h-11 min-w-0 items-center justify-center rounded-xl px-1 text-center font-semibold', request()->routeIs('tutor.requests.*') ? 'bg-brand-50 text-brand-700' : 'text-muted'])>Requests<x-pending-payment-dot :show="$hasPendingRequest" label="New student request" /></a>
     <a href="{{ route('tutor.sessions') }}" @if(request()->routeIs('tutor.sessions')) aria-current="page" @endif @class(['flex min-h-11 min-w-0 items-center justify-center rounded-xl px-1 text-center font-semibold', request()->routeIs('tutor.sessions') ? 'bg-brand-50 text-brand-700' : 'text-muted'])>Sessions</a>
     <a href="{{ route('tutor.payments.index') }}" @if(request()->routeIs('tutor.payments.*')) aria-current="page" @endif @class(['flex min-h-11 min-w-0 items-center justify-center rounded-xl px-1 text-center font-semibold', request()->routeIs('tutor.payments.*') ? 'bg-brand-50 text-brand-700' : 'text-muted'])>Payments<x-pending-payment-dot :show="$hasPendingPayment" /></a>
     <a href="{{ route('tutor.profile') }}" @if(request()->routeIs('tutor.profile')) aria-current="page" @endif @class(['flex min-h-11 min-w-0 items-center justify-center rounded-xl px-1 text-center font-semibold', request()->routeIs('tutor.profile') ? 'bg-brand-50 text-brand-700' : 'text-muted'])>Profile</a>
