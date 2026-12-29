@@ -82,12 +82,13 @@
                     subjectList: @js($subjects->map(fn ($subject) => ['id' => $subject->id, 'name' => $subject->name])->values()),
                     rows: @js($subjectRows),
                     selectedClasses: @js($selectedClassIds),
+                    nextRowKey: @js(count($subjectRows)),
                     syncClasses() {
                         const selected = new Set(this.selectedClasses.map(String));
                         this.rows = this.rows.filter((row) => !row.class_level_id || selected.has(String(row.class_level_id)));
                         this.selectedClasses.forEach((id) => {
                             if (!this.rows.some((row) => String(row.class_level_id) === String(id))) {
-                                this.rows.push({ subject_id: '', class_level_id: String(id), board_id: '', stream_id: '', key: Date.now() + Number(id) });
+                                this.rows.push({ subject_id: '', class_level_id: String(id), board_id: '', stream_id: '', key: 'class-' + (++this.nextRowKey) });
                             }
                         });
                     },
@@ -148,7 +149,7 @@
                 @foreach($errors->getMessages() as $errorKey => $messages)
                     @if($errorKey === 'subjects' || str_starts_with($errorKey, 'subjects.'))<p role="alert" class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{{ implode(' ', $messages) }}</p>@endif
                 @endforeach
-                <button type="button" @click="rows.push({ subject_id: '', class_level_id: selectedClasses[0] || '', board_id: '', stream_id: '', key: Date.now() })" :disabled="rows.length >= 20" class="min-h-11 rounded-xl border border-brand-600 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50">Add a subject</button>
+                <button type="button" @click="rows.push({ subject_id: '', class_level_id: selectedClasses[0] || '', board_id: '', stream_id: '', key: 'subject-' + (++nextRowKey) })" :disabled="rows.length >= 20" class="min-h-11 rounded-xl border border-brand-600 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-50">Add a subject</button>
             </div>
         </section>
 

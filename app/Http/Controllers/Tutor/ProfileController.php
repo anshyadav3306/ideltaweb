@@ -54,12 +54,18 @@ class ProfileController extends Controller
 
         $profile->load(['subjects', 'rates', 'localities', 'documents']);
         $storedAvailability = DB::table('tutor_availability')->where('tutor_profile_id', $profile->id)->get()->keyBy('weekday');
-        $subjectRows = old('subjects', $profile->subjects->map(fn ($subject) => [
+        $subjectRows = old('subjects', $profile->subjects->map(fn ($subject, $index) => [
+            'key' => 'saved-'.$index,
             'subject_id' => $subject->id,
             'class_level_id' => $subject->pivot->class_level_id,
             'board_id' => $subject->pivot->board_id,
             'stream_id' => $subject->pivot->stream_id,
         ])->values()->all());
+
+        $subjectRows = collect($subjectRows)->map(fn ($row, $index) => is_array($row)
+            ? [...$row, 'key' => $row['key'] ?? 'old-'.$index]
+            : ['key' => 'old-'.$index, 'subject_id' => '', 'class_level_id' => '', 'board_id' => '', 'stream_id' => ''])
+            ->values()->all();
 
         if (empty($subjectRows)) {
             $subjectRows = [['subject_id' => '', 'class_level_id' => '', 'board_id' => '', 'stream_id' => '']];

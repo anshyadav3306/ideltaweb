@@ -3,10 +3,8 @@
 namespace App\Support;
 
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use LogicException;
-use Throwable;
 
 class SchoolSubjectCatalogue
 {
@@ -77,7 +75,6 @@ class SchoolSubjectCatalogue
             foreach (array_chunk($rows, 300) as $chunk) DB::table('subject_class')->insert($chunk);
         });
 
-        Cache::forget('school-subject-catalogue.options');
     }
 
     private static function key($subject, $class, $board, $stream): string
@@ -87,16 +84,10 @@ class SchoolSubjectCatalogue
 
     public static function options()
     {
-        $load = fn () => DB::table('subject_class')
+        return DB::table('subject_class')
             ->join('class_levels', 'class_levels.id', '=', 'subject_class.class_level_id')
             ->where(fn ($query) => $query->whereNotNull('subject_class.board_id')->orWhere('class_levels.group', '!=', 'school'))
             ->distinct()->get(['subject_class.subject_id', 'subject_class.class_level_id', 'subject_class.board_id', 'subject_class.stream_id']);
-
-        try {
-            return Cache::remember('school-subject-catalogue.options', now()->addHours(6), $load);
-        } catch (Throwable) {
-            return $load();
-        }
     }
 
     public static function offers($subject, $class, $board, $stream): bool
