@@ -21,6 +21,7 @@ class MentorSearchInterpreter
     public static function interpret(string $text): array
     {
         $normalized = self::normalize($text);
+        $corrected = self::normalize(SubjectSearch::correctedTerm($normalized));
         $filters = [];
         $details = [];
 
@@ -28,7 +29,7 @@ class MentorSearchInterpreter
         $matches = [];
         foreach ($subjects as $subject) {
             $name = self::normalize($subject->name);
-            if (self::contains($normalized, $name)) $matches[] = [$subject, strlen($name)];
+            if (self::contains($corrected, $name)) $matches[] = [$subject, strlen($name)];
         }
         foreach ([
             'maths' => 'Mathematics', 'math' => 'Mathematics', 'mth' => 'Mathematics', 'mths' => 'Mathematics',

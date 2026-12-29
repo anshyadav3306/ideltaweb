@@ -109,7 +109,7 @@ class TutorDirectoryController extends Controller
                 $query->where(function (Builder $search) use ($term): void {
                     $search->where('headline', 'like', "%{$term}%")
                         ->orWhere('qualification', 'like', "%{$term}%")
-                        ->orWhereHas('subjects', fn (Builder $subjects) => $subjects->where('name', 'like', "%{$term}%"))
+                        ->orWhereHas('subjects', fn (Builder $subjects) => SubjectSearch::apply($subjects, $term))
                         ->orWhereHas('localities', fn (Builder $areas) => $areas->where('name', 'like', "%{$term}%"));
                 });
             })
