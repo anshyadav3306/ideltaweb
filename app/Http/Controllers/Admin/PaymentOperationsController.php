@@ -8,6 +8,7 @@ use App\Models\Payment;
 use App\Models\RefundRequest;
 use App\Notifications\PanelNotice;
 use App\Support\TransactionalNotifier;
+use App\Support\SessionEvidence;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -33,12 +34,15 @@ class PaymentOperationsController extends Controller
         ]);
 
         DB::transaction(function () use ($request, $payment, $data): void {
-            $locked = Payment::query()->whereKey($payment->id)->lockForUpdate()->with('refundRequest')->firstOrFail();
+            $locked = Payment::query()->whereKey($payment->id)->lockForUpdate()->with(['refundRequest', 'booking.tutor'])->firstOrFail();
             if ($locked->status !== 'paid' || $locked->payout()->exists()) {
                 throw ValidationException::withMessages(['payout' => 'This payment is not available for a new payout record.']);
             }
             if ($locked->refundRequest && in_array($locked->refundRequest->status, ['pending', 'approved', 'refunded'], true)) {
                 throw ValidationException::withMessages(['payout' => 'Resolve the refund request before recording a mentor payout.']);
+            }
+            if (! $locked->booking || ! SessionEvidence::payoutReady($locked->booking)) {
+                throw ValidationException::withMessages(['payout' => 'A mentor payout can be recorded only after the session is mutually confirmed or resolved by an admin.']);
             }
             $amountMinor = (int) round((float) $data['amount_rupees'] * 100);
             if ($amountMinor > $locked->amount_minor) {

@@ -141,7 +141,7 @@ class DirectoryController extends Controller
 
     public function session(Booking $booking): View
     {
-        $booking->load(['student', 'tutor.user', 'enquiry.subject', 'statusLogs.actor', 'review']);
+        $booking->load(['student', 'tutor.user', 'enquiry.subject', 'statusLogs.actor', 'sessionEvents.actor', 'review', 'payment']);
 
         return view('panels.admin.session', compact('booking'));
     }

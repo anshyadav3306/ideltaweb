@@ -11,3 +11,4 @@ Artisan::command('inspire', function () {
 Schedule::command('idelta:expire-requests')->everyMinute()->timezone('Asia/Kolkata')->withoutOverlapping();
 Schedule::command('idelta:clear-available-today')->dailyAt('00:00')->timezone('Asia/Kolkata')->withoutOverlapping();
 Schedule::command('idelta:send-profile-reminders')->dailyAt('10:00')->timezone('Asia/Kolkata')->withoutOverlapping();
+Schedule::command('idelta:auto-confirm-sessions')->everyMinute()->timezone('Asia/Kolkata')->withoutOverlapping();

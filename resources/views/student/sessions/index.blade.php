@@ -76,6 +76,9 @@
                     @elseif(!$accepted)
                         <p class="mt-3 text-sm text-muted">The mentor’s confirmation is pending.</p>
                     @endif
+                    @if($booking->status === 'scheduled' && (! $paymentRequired || $paid))
+                        <x-session-evidence :booking="$booking" participant="student" />
+                    @endif
                 </article>
             @endforeach</div>
             <div class="mt-5">{{ $upcoming->links() }}</div>
@@ -85,7 +88,8 @@
             <x-empty-state title="No past sessions" description="Completed or cancelled sessions will appear here." />
         @else
             <div class="space-y-3">@foreach($past as $booking)
-                <article class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-white p-4 sm:p-5">
+                <article class="rounded-2xl border border-line bg-white p-4 sm:p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
                     <div><h3 class="font-bold text-ink">{{ $booking->tutor?->user?->name ?? 'Mentor' }}</h3><p class="mt-1 text-sm text-muted">{{ $booking->starts_at?->format('D, j M Y · g:i A') ?? $booking->updated_at?->format('j M Y') }} · {{ $booking->mode?->value === 'home' ? 'Home' : 'Online' }}</p>@if($booking->mode?->value === 'home' && $booking->recurring_weekdays)<p class="mt-1 text-sm text-muted">Weekly: {{ implode(', ', $booking->recurring_weekdays) }}</p>@endif</div>
                     <div class="flex items-center gap-3">
                         <x-status-pill :status="$booking->status" />
@@ -96,6 +100,7 @@
                             <a href="{{ route('request.create', ['type' => 'home_tuition', 'tutor' => $booking->tutor?->slug]) }}" class="min-h-11 rounded-xl border border-brand-600 px-3 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-50">Request another month</a>
                         @endif
                     </div>
+                    @if($booking->status === 'scheduled' && (! $booking->payment || $booking->payment->status === 'paid'))<x-session-evidence :booking="$booking" participant="student" />@endif
                 </article>
             @endforeach</div>
             <div class="mt-5">{{ $past->links() }}</div>

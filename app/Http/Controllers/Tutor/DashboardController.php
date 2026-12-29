@@ -56,7 +56,7 @@ class DashboardController extends Controller
         $profile = $request->user()->tutorProfile;
         $view = $request->query('view', 'upcoming');
         $view = in_array($view, ['upcoming', 'past'], true) ? $view : 'upcoming';
-        $query = $profile?->bookings()->with(['student', 'enquiry.subject', 'subject', 'classLevel'])->orderByDesc('starts_at');
+        $query = $profile?->bookings()->with(['student', 'enquiry.subject', 'subject', 'classLevel', 'payment', 'sessionEvents.actor'])->orderByDesc('starts_at');
         if ($query && $view === 'upcoming') {
             $query->where(fn ($items) => $items->where(fn ($future) => $future->whereIn('status', ['scheduled', 'awaiting_payment'])->where(fn ($date) => $date->where('starts_at', '>=', now())->orWhere('schedule_ends_at', '>=', now())))->orWhere(fn ($invited) => $invited->where('status', 'invited')->where('starts_at', '>', now())));
         } elseif ($query) {

@@ -11,6 +11,7 @@ use App\Http\Controllers\Student\ReviewController;
 use App\Http\Controllers\Student\RequestController;
 use App\Http\Controllers\Student\PaymentController;
 use App\Http\Controllers\Student\SessionInvitationController;
+use App\Http\Controllers\SessionEvidenceController;
 
 Route::get('/dashboard', DashboardController::class)->name('dashboard');
 Route::get('/sessions', [SessionsController::class, 'index'])->name('sessions.index');
@@ -25,6 +26,9 @@ Route::get('/requests/{enquiry}', [EnquiryController::class, 'show'])->name('req
 Route::post('/requests/{enquiry}/cancel', [EnquiryController::class, 'cancel'])->name('requests.cancel');
 Route::get('/sessions/{booking}/review', [ReviewController::class, 'create'])->name('reviews.create');
 Route::post('/sessions/{booking}/review', [ReviewController::class, 'store'])->name('reviews.store');
+Route::post('/sessions/{booking}/check-in', [SessionEvidenceController::class, 'checkIn'])->name('sessions.check-in');
+Route::post('/sessions/{booking}/confirm-completion', [SessionEvidenceController::class, 'confirmCompletion'])->name('sessions.confirm-completion');
+Route::post('/sessions/{booking}/report-issue', [SessionEvidenceController::class, 'reportIssue'])->name('sessions.report-issue');
 Route::get('/mentors', [MentorsController::class, 'index'])->name('mentors.index');
 Route::get('/bookmarks', [BookmarksController::class, 'index'])->name('bookmarks.index');
 Route::post('/bookmarks/{tutor}', [BookmarksController::class, 'store'])->name('bookmarks.store');

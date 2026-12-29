@@ -15,12 +15,10 @@
             @if($item->meeting_link && parse_url($item->meeting_link, PHP_URL_SCHEME) === 'https')
                 <a href="{{ $item->meeting_link }}" target="_blank" rel="noopener noreferrer" class="ml-2 text-sm font-semibold text-brand-700 underline">Open session link</a>
             @endif
-            @if($item->status === 'scheduled' && (($item->schedule_ends_at && $item->schedule_ends_at->isPast()) || (! $item->schedule_ends_at && $item->starts_at?->isPast())))
-                <form method="POST" action="{{ route('tutor.sessions.complete', $item) }}" class="mt-3">
-                    @csrf
-                    <button class="min-h-11 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Mark session complete</button>
-                </form>
-            @elseif($item->status === 'scheduled' && $item->starts_at?->isFuture())
+            @if($item->status === 'scheduled' && (! $item->payment || $item->payment->status === 'paid'))
+                <x-session-evidence :booking="$item" participant="tutor" />
+            @endif
+            @if($item->status === 'scheduled' && $item->starts_at?->isFuture())
                 <details class="mt-3 rounded-xl border border-line p-3">
                     <summary class="cursor-pointer text-sm font-semibold text-brand-700">Change session time or link</summary>
                     <form method="POST" action="{{ route('tutor.sessions.reschedule', $item) }}" class="mt-3 space-y-3">

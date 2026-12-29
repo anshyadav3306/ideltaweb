@@ -11,6 +11,7 @@ use App\Http\Controllers\Tutor\SessionController;
 use App\Http\Controllers\Tutor\AccountController;
 use App\Http\Controllers\Tutor\PaymentsController;
 use App\Http\Controllers\Tutor\SessionInvitationController;
+use App\Http\Controllers\SessionEvidenceController;
 
 Route::get('/dashboard', DashboardController::class)->name('dashboard');
 Route::get('/requests', [EnquiryController::class, 'index'])->name('requests.index');
@@ -29,7 +30,9 @@ Route::get('/sessions', [DashboardController::class, 'sessions'])->name('session
 Route::get('/sessions/create', [SessionInvitationController::class, 'create'])->name('sessions.create');
 Route::post('/sessions/invitations', [SessionInvitationController::class, 'store'])->name('sessions.invitations.store');
 Route::get('/payments', [PaymentsController::class, 'index'])->name('payments.index');
-Route::post('/sessions/{booking}/complete', [SessionController::class, 'complete'])->name('sessions.complete');
+Route::post('/sessions/{booking}/check-in', [SessionEvidenceController::class, 'checkIn'])->name('sessions.check-in');
+Route::post('/sessions/{booking}/confirm-completion', [SessionEvidenceController::class, 'confirmCompletion'])->name('sessions.confirm-completion');
+Route::post('/sessions/{booking}/report-issue', [SessionEvidenceController::class, 'reportIssue'])->name('sessions.report-issue');
 Route::post('/sessions/{booking}/cancel', [SessionController::class, 'cancel'])->name('sessions.cancel');
 Route::post('/sessions/{booking}/reschedule', [SessionController::class, 'reschedule'])->name('sessions.reschedule');
 Route::get('/profile', [ProfileController::class, 'edit'])->name('profile');

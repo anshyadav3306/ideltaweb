@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Booking extends Model
 {
@@ -24,4 +25,5 @@ class Booking extends Model
     public function review(): HasOne { return $this->hasOne(Review::class); }
     public function payment(): HasOne { return $this->hasOne(Payment::class); }
     public function statusLogs(): MorphMany { return $this->morphMany(StatusLog::class, 'loggable')->orderBy('created_at'); }
+    public function sessionEvents(): HasMany { return $this->hasMany(SessionEvent::class)->orderBy('created_at'); }
 }

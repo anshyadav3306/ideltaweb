@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\AccountController;
 use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\RequestAssignmentController;
 use App\Http\Controllers\Admin\PaymentOperationsController;
+use App\Http\Controllers\Admin\SessionIssueController;
 
 Route::get('/', DashboardController::class)->name('dashboard');
 
@@ -27,6 +28,8 @@ Route::get('/requests/{enquiry}', [DirectoryController::class, 'showRequest'])->
 Route::post('/requests/{enquiry}/assign', [RequestAssignmentController::class, 'store'])->name('requests.assign');
 Route::get('/sessions', [DirectoryController::class, 'sessions'])->name('sessions');
 Route::get('/sessions/{booking}', [DirectoryController::class, 'session'])->name('sessions.show');
+Route::get('/session-issues', [SessionIssueController::class, 'index'])->name('session-issues');
+Route::post('/sessions/{booking}/resolve-issue', [SessionIssueController::class, 'resolve'])->name('sessions.resolve-issue');
 Route::get('/payments', [PaymentOperationsController::class, 'index'])->name('payments');
 Route::post('/payments/{payment}/payout', [PaymentOperationsController::class, 'recordPayout'])->name('payments.payout');
 Route::get('/refunds', [PaymentOperationsController::class, 'refunds'])->name('refunds');
