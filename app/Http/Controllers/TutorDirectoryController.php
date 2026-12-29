@@ -149,6 +149,7 @@ class TutorDirectoryController extends Controller
                     });
                 });
             })
+            ->orderByDesc('is_live')
             ->orderBy('id')
             ->paginate(12)
             ->withQueryString();
