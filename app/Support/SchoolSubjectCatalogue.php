@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use LogicException;
+use Throwable;
 
 class SchoolSubjectCatalogue
 {
@@ -86,10 +87,16 @@ class SchoolSubjectCatalogue
 
     public static function options()
     {
-        return Cache::remember('school-subject-catalogue.options', now()->addHours(6), fn () => DB::table('subject_class')
+        $load = fn () => DB::table('subject_class')
             ->join('class_levels', 'class_levels.id', '=', 'subject_class.class_level_id')
             ->where(fn ($query) => $query->whereNotNull('subject_class.board_id')->orWhere('class_levels.group', '!=', 'school'))
-            ->distinct()->get(['subject_class.subject_id', 'subject_class.class_level_id', 'subject_class.board_id', 'subject_class.stream_id']));
+            ->distinct()->get(['subject_class.subject_id', 'subject_class.class_level_id', 'subject_class.board_id', 'subject_class.stream_id']);
+
+        try {
+            return Cache::remember('school-subject-catalogue.options', now()->addHours(6), $load);
+        } catch (Throwable) {
+            return $load();
+        }
     }
 
     public static function offers($subject, $class, $board, $stream): bool

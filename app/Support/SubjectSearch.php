@@ -4,6 +4,7 @@ namespace App\Support;
 
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Throwable;
 
 class SubjectSearch
 {
@@ -29,12 +30,13 @@ class SubjectSearch
     private static function correctedWords(?string $term): array
     {
         $words = preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower(trim($term ?? '')), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        if (! $words) return [];
         $aliases = [
             'maths' => 'math', 'mathematics' => 'math', 'mth' => 'math', 'mths' => 'math',
             'cs' => 'computer science',
         ];
 
-        $dictionary = Cache::remember('subject-search.dictionary', now()->addHours(6), function (): array {
+        $loadDictionary = function (): array {
             $unique = [];
             foreach (DB::table('subjects')->pluck('name') as $name) {
                 foreach (preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($name), -1, PREG_SPLIT_NO_EMPTY) ?: [] as $part) {
@@ -42,7 +44,12 @@ class SubjectSearch
                 }
             }
             return array_keys($unique);
-        });
+        };
+        try {
+            $dictionary = Cache::remember('subject-search.dictionary', now()->addHours(6), $loadDictionary);
+        } catch (Throwable) {
+            $dictionary = $loadDictionary();
+        }
 
         return collect($words)->flatMap(function (string $word) use ($aliases, $dictionary): array {
             $word = $aliases[$word] ?? self::closestWord($word, $dictionary);
