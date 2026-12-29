@@ -26,4 +26,19 @@ class Booking extends Model
     public function payment(): HasOne { return $this->hasOne(Payment::class); }
     public function statusLogs(): MorphMany { return $this->morphMany(StatusLog::class, 'loggable')->orderBy('created_at'); }
     public function sessionEvents(): HasMany { return $this->hasMany(SessionEvent::class)->orderBy('created_at'); }
+
+    public function studentMeetingLink(): ?string
+    {
+        if ($this->mode?->value !== 'online' || ! in_array($this->status, ['scheduled', 'completed'], true)) {
+            return null;
+        }
+
+        if ((float) $this->quoted_fee > 0 && $this->payment?->status !== 'paid') {
+            return null;
+        }
+
+        $link = (string) $this->meeting_link;
+
+        return parse_url($link, PHP_URL_SCHEME) === 'https' ? $link : null;
+    }
 }

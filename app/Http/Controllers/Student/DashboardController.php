@@ -13,7 +13,7 @@ class DashboardController extends Controller
         $student = $request->user();
         $upcoming = $student->bookings()
             ->where('status', 'scheduled')->whereNotNull('starts_at')->where('starts_at', '>=', now())
-            ->with(['tutor.user', 'enquiry'])->orderBy('starts_at')->first();
+            ->with(['tutor.user', 'enquiry', 'payment'])->orderBy('starts_at')->first();
 
         return view('student.dashboard', [
             'upcomingCount' => $student->bookings()->where('status', 'scheduled')->whereNotNull('starts_at')->where('starts_at', '>=', now())->count(),

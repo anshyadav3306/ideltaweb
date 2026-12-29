@@ -53,7 +53,7 @@
                 @php($accepted = in_array($booking->status, ['scheduled', 'awaiting_payment'], true) && (! $booking->enquiry || in_array($booking->enquiry->status, ['accepted', 'scheduled'], true)))
                 @php($paymentRequired = in_array($booking->mode?->value, ['home', 'online'], true) && $booking->quoted_fee > 0)
                 @php($paid = $booking->payment?->status === 'paid')
-                @php($link = $accepted && (! $paymentRequired || $paid) && parse_url((string) $booking->meeting_link, PHP_URL_SCHEME) === 'https' ? $booking->meeting_link : null)
+                @php($link = $accepted ? $booking->studentMeetingLink() : null)
                 <article class="rounded-2xl border border-line bg-white p-4 sm:p-5">
                     <div class="flex flex-wrap justify-between gap-3"><div><h3 class="font-bold text-ink">{{ $booking->tutor?->user?->name ?? 'Mentor' }}</h3><p class="mt-1 text-sm text-muted">{{ $booking->subject?->name ?? $booking->enquiry?->subject?->name ?? 'Session' }}{{ $booking->classLevel?->name ? ' · '.$booking->classLevel->name : '' }}</p><p class="mt-1 text-sm text-muted">{{ $booking->starts_at?->format('D, j M Y · g:i A') ?? 'Schedule to be confirmed' }} · {{ $booking->mode?->value === 'home' ? 'Home' : 'Online' }}</p></div><x-status-pill :status="$booking->status" /></div>
                     @if($booking->mode?->value === 'home' && $booking->recurring_weekdays)<p class="mt-2 text-sm font-semibold text-brand-800">Weekly: {{ implode(', ', $booking->recurring_weekdays) }}</p><p class="text-xs text-muted">Monthly fee covers this schedule through {{ $booking->schedule_ends_at?->format('j M Y') }}. Request another month to renew.</p>@endif

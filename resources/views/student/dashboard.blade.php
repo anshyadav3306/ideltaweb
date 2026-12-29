@@ -28,7 +28,7 @@
         <h2 class="mb-4 text-lg font-bold text-ink">Next session</h2>
         @if($nextSession)
             @php($accepted = in_array($nextSession->enquiry?->status, ['accepted', 'scheduled'], true))
-            @php($nextLink = $accepted && parse_url((string) $nextSession->meeting_link, PHP_URL_SCHEME) === 'https' ? $nextSession->meeting_link : null)
+            @php($nextLink = $accepted ? $nextSession->studentMeetingLink() : null)
             <article class="rounded-2xl border border-line bg-white p-5 sm:p-6">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div>
@@ -38,7 +38,14 @@
                     </div>
                     <x-status-pill status="scheduled" />
                 </div>
-                @if($nextLink)<a href="{{ $nextLink }}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Open session link</a>@elseif(!$accepted)<p class="mt-4 text-sm text-muted">Session details will appear after the mentor accepts.</p>@endif
+                @if($nextLink)
+                    <a href="{{ $nextLink }}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Open session link</a>
+                @elseif(!$accepted)
+                    <p class="mt-4 text-sm text-muted">Session details will appear after the mentor accepts.</p>
+                @elseif((float) $nextSession->quoted_fee > 0 && $nextSession->payment?->status !== 'paid')
+                    <p class="mt-4 text-sm font-semibold text-brand-800">Pay the session fee to unlock the meeting link.</p>
+                    <form method="POST" action="{{ route('student.payments.start', $nextSession) }}" class="mt-3">@csrf<button class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Pay through iDelta</button></form>
+                @endif
             </article>
         @else
             <x-empty-state title="No upcoming sessions" description="When a mentor confirms a session, its details will appear here." action="Request help" :href="route('request.create', ['type' => 'doubt'])" />

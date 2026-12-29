@@ -14,10 +14,9 @@ class EnquiryController extends Controller
     public function show(Enquiry $enquiry): View
     {
         $this->authorize('view', $enquiry);
-        $enquiry->load(['tutor.user', 'subject', 'classLevel', 'board', 'stream', 'locality', 'statusLogs.actor', 'booking']);
+        $enquiry->load(['tutor.user', 'subject', 'classLevel', 'board', 'stream', 'locality', 'statusLogs.actor', 'booking.payment']);
         $contactVisible = in_array($enquiry->status, ['accepted', 'scheduled'], true);
-        $meetingLink = $contactVisible ? $enquiry->booking?->meeting_link : null;
-        $meetingScheme = $meetingLink ? parse_url($meetingLink, PHP_URL_SCHEME) : null;
+        $meetingLink = $contactVisible ? $enquiry->booking?->studentMeetingLink() : null;
 
         return view('student.requests.show', [
             'enquiry' => $enquiry,
@@ -27,7 +26,7 @@ class EnquiryController extends Controller
                 'email' => $enquiry->tutor?->user?->email,
                 'phone' => $enquiry->tutor?->user?->phone,
             ] : null,
-            'meetingLink' => $meetingScheme === 'https' ? $meetingLink : null,
+            'meetingLink' => $meetingLink,
         ]);
     }
 
