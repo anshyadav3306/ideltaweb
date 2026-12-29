@@ -1,6 +1,6 @@
 @php
     $guideTopics = [
-        ['keywords' => ['demo', 'session'], 'answer' => 'Create or sign in to your student account first. Then choose a mentor and select Book Session. If the mentor is live, select Start Session.', 'url' => route('register'), 'label' => 'Create student account'],
+        ['keywords' => ['demo', 'session'], 'answer' => 'Create or sign in to your student account first. Choose Book Session to request a time, or Start Session for the soonest possible time with a live mentor. The mentor must accept and share a meeting link.', 'url' => route('register'), 'label' => 'Create student account'],
         ['keywords' => ['price', 'cost', 'fee', 'payment'], 'answer' => 'Mentors set their tuition fees. Online rates appear per minute where listed. See the pricing page for payment details.', 'url' => route('pricing'), 'label' => 'View pricing'],
         ['keywords' => ['subject', 'class', 'board'], 'answer' => 'Browse the subject catalogue to explore subjects by class and board.', 'url' => route('subjects'), 'label' => 'Browse subjects'],
         ['keywords' => ['become', 'join', 'apply', 'mentor account'], 'answer' => 'To join as a mentor, register a mentor account and complete your profile for review.', 'url' => route('register.mentor'), 'label' => 'Register as a mentor'],

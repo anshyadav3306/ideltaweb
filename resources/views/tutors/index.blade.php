@@ -102,7 +102,7 @@
                             <p class="mt-2 text-sm leading-6 text-muted">{{ \Illuminate\Support\Str::limit($tutor->about ?: $tutor->headline, 180) }}</p>
                         @endif
                     </div>
-                    <div class="flex w-full flex-wrap items-center gap-3 border-t border-line pt-3 sm:w-36 sm:shrink-0 sm:flex-col sm:items-end sm:justify-center sm:border-0 sm:pt-0">
+                    <div class="flex w-full flex-wrap items-center gap-3 border-t border-line pt-3 sm:w-44 sm:shrink-0 sm:flex-col sm:items-end sm:justify-center sm:border-0 sm:pt-0">
                         @if($minuteRate !== null && in_array('online', $tutor->modes ?? [], true))
                             <div class="sm:text-right">
                                 @if($tutor->fee_per_minute === null)<span class="block text-xs text-muted">From</span>@endif
@@ -115,7 +115,12 @@
                             <span class="text-xs text-muted">Fee not listed</span>
                         @endif
                         @if(in_array('online', $tutor->modes ?? [], true))
-                            <a href="{{ route('mentors.book-session', $tutor->slug) }}" class="inline-flex min-h-10 items-center justify-center rounded-full bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">{{ $tutor->is_live ? 'Start Session' : 'Book Session' }}</a>
+                            @if($tutor->is_live)
+                                <a href="{{ route('mentors.start-session', $tutor->slug) }}" class="inline-flex min-h-10 w-full items-center justify-center rounded-full bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">Start Session</a>
+                                <a href="{{ route('mentors.book-session', $tutor->slug) }}" class="inline-flex min-h-10 w-full items-center justify-center rounded-full border border-brand-600 px-4 text-sm font-semibold text-brand-700 hover:bg-brand-50">Book Session</a>
+                            @else
+                                <a href="{{ route('mentors.book-session', $tutor->slug) }}" class="inline-flex min-h-10 items-center justify-center rounded-full bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">Book Session</a>
+                            @endif
                         @else
                             <a href="{{ route('request.create', ['type' => 'home_tuition', 'tutor' => $tutor->slug]) }}" class="inline-flex min-h-10 items-center rounded-full border border-brand-600 px-4 text-sm font-semibold text-brand-700">Request tuition</a>
                         @endif

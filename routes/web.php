@@ -15,6 +15,7 @@ Route::get('/avatars/{user}', [AvatarController::class, 'show'])->name('avatars.
 Route::get('/find-tutors', [TutorDirectoryController::class, 'index']);
 Route::get('/mentors/{slug}', [TutorDirectoryController::class, 'show'])->name('mentors.show');
 Route::get('/mentors/{slug}/book-session', [TutorDirectoryController::class, 'bookSession'])->middleware('auth')->name('mentors.book-session');
+Route::get('/mentors/{slug}/start-session', [TutorDirectoryController::class, 'startSession'])->middleware('auth')->name('mentors.start-session');
 Route::view('/live-doubts', 'live-doubts.index')->name('live-doubts');
 Route::get('/subjects', [\App\Http\Controllers\SubjectCatalogueController::class, 'index'])->name('subjects');
 Route::get('/subjects/suggestions', [\App\Http\Controllers\SubjectCatalogueController::class, 'suggestions'])->name('subjects.suggestions');

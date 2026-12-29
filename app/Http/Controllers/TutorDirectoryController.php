@@ -33,6 +33,24 @@ class TutorDirectoryController extends Controller
         return redirect()->route('request.create', ['type' => 'demo', 'tutor' => $mentor->slug]);
     }
 
+    public function startSession(string $slug)
+    {
+        $mentor = TutorProfile::query()->where('slug', $slug)->where('verification_status', 'approved')
+            ->where('is_live', true)->whereJsonContains('modes', 'online')
+            ->whereHas('user', fn (Builder $user) => $user->where('status', 'active')->whereNotNull('email_verified_at'))
+            ->first();
+
+        if (! $mentor) {
+            return redirect()->route('mentors.show', $slug)->with('status', 'This mentor is not live right now. You can still book a session.');
+        }
+
+        if (auth()->user()?->role?->value !== 'student') {
+            return redirect()->route('home')->with('status', 'Start a session using a student account.');
+        }
+
+        return redirect()->route('request.create', ['type' => 'demo', 'tutor' => $mentor->slug, 'start_now' => 1]);
+    }
+
     public function show(string $slug): View
     {
         $tutor = TutorProfile::query()

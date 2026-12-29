@@ -63,7 +63,11 @@
                     <div><label for="locality_id" class="mb-1.5 block text-sm font-semibold text-ink">Your area in Navi Mumbai</label><select id="locality_id" name="locality_id" required class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm"><option value="">Choose an area</option>@foreach($localities as $locality)<option value="{{ $locality->id }}" @selected((string) old('locality_id', $draft['locality_id'] ?? '') === (string) $locality->id)>{{ $locality->name }}</option>@endforeach</select>@error('locality_id')<p role="alert" class="mt-1 text-sm font-medium text-brand-800">{{ $message }}</p>@enderror</div>
                     <p class="rounded-xl bg-brand-50 p-3 text-sm text-muted">Request type: Home tuition. Fees are listed by the mentor or shared before you confirm.</p>
                 @elseif($type === 'demo')
-                    <p class="rounded-xl bg-brand-50 p-3 text-sm text-muted">Request an online session. Your mentor will confirm the time and share the meeting link if they accept.</p>
+                    @if($startNow)
+                        <p class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900">You’re asking to start as soon as possible. The mentor must accept and share the meeting link before the session can begin.</p>
+                    @else
+                        <p class="rounded-xl bg-brand-50 p-3 text-sm text-muted">Request an online session. Your mentor will confirm the time and share the meeting link if they accept.</p>
+                    @endif
                 @elseif($type === 'doubt')
                     <p class="rounded-xl bg-brand-50 p-3 text-sm text-muted">Request type: Doubt help. A mentor will review your question and follow up with next steps.</p>
                 @endif
@@ -93,13 +97,13 @@
                     </div>
                 @endif
 
-                @php($selectedWeekdays = old('preferred_weekdays', $draft['preferred_weekdays'] ?? []))
+                @php($selectedWeekdays = old('preferred_weekdays', $draft['preferred_weekdays'] ?? ($startNow ? [now('Asia/Kolkata')->format('l')] : [])))
                 <div class="grid gap-4 sm:grid-cols-2">
                     <fieldset><legend class="mb-1.5 block text-sm font-semibold text-ink">Days you can attend each week</legend><div class="grid grid-cols-2 gap-2 sm:grid-cols-2">@foreach(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as $weekday)<label class="flex min-h-11 items-center gap-2 rounded-xl border border-line px-3 text-sm text-ink"><input type="checkbox" name="preferred_weekdays[]" value="{{ $weekday }}" @checked(in_array($weekday, $selectedWeekdays ?? [], true)) class="size-4 rounded border-line text-brand-600 focus:ring-brand-600">{{ $weekday }}</label>@endforeach</div>@error('preferred_weekdays')<p role="alert" class="mt-1 text-sm font-medium text-brand-800">{{ $message }}</p>@enderror</fieldset>
-                    <div><label for="preferred_time" class="mb-1.5 block text-sm font-semibold text-ink">Preferred time</label><input id="preferred_time" name="preferred_time" type="time" value="{{ old('preferred_time', $draft['preferred_time'] ?? '') }}" required class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">@error('preferred_time')<p role="alert" class="mt-1 text-sm font-medium text-brand-800">{{ $message }}</p>@enderror</div>
+                    <div><label for="preferred_time" class="mb-1.5 block text-sm font-semibold text-ink">Preferred time</label><input id="preferred_time" name="preferred_time" type="time" value="{{ old('preferred_time', $draft['preferred_time'] ?? ($startNow ? now('Asia/Kolkata')->format('H:i') : '')) }}" required class="min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm">@error('preferred_time')<p role="alert" class="mt-1 text-sm font-medium text-brand-800">{{ $message }}</p>@enderror</div>
                 </div>
 
-                <div><label for="message" class="mb-1.5 block text-sm font-semibold text-ink">{{ $type === 'doubt' ? 'Your doubt or topic' : 'What help do you need?' }}</label><textarea id="message" name="message" rows="5" required maxlength="5000" class="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100" placeholder="Describe what you need help with.">{{ old('message', $draft['message'] ?? '') }}</textarea>@error('message')<p role="alert" class="mt-1 text-sm font-medium text-brand-800">{{ $message }}</p>@enderror</div>
+                <div><label for="message" class="mb-1.5 block text-sm font-semibold text-ink">{{ $type === 'doubt' ? 'Your doubt or topic' : 'What help do you need?' }}</label><textarea id="message" name="message" rows="5" required maxlength="5000" class="w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100" placeholder="Describe what you need help with.">{{ old('message', $draft['message'] ?? ($startNow ? 'I would like to start a session as soon as possible if you are available.' : '')) }}</textarea>@error('message')<p role="alert" class="mt-1 text-sm font-medium text-brand-800">{{ $message }}</p>@enderror</div>
 
                 @if($type === 'doubt')
                     <div><label for="image" class="mb-1.5 block text-sm font-semibold text-ink">Optional image of your doubt</label><input id="image" name="image" type="file" accept="image/jpeg,image/png" class="block min-h-11 w-full rounded-xl border border-line bg-white p-2 text-sm"><p class="mt-1 text-xs text-muted">JPG or PNG, up to 4 MB. @if(!empty($draft['image_path'])) An image from your saved request is already attached. @endif</p>@error('image')<p role="alert" class="mt-1 text-sm font-medium text-brand-800">{{ $message }}</p>@enderror</div>

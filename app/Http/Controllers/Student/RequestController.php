@@ -41,6 +41,7 @@ class RequestController extends Controller
             $tutor = TutorProfile::query()->whereKey($draft['tutor_profile_id'])
                 ->where('verification_status', 'approved')->whereHas('user', fn ($user) => $user->where('status', 'active')->whereNotNull('email_verified_at'))->with(['user', 'rates'])->first();
         }
+        $startNow = $request->boolean('start_now') && $type === 'demo' && (bool) $tutor?->is_live;
 
         $subjects = $tutor
             ? $tutor->subjects()->select('subjects.id', 'subjects.name')->distinct()->orderBy('subjects.name')->get()
@@ -65,7 +66,7 @@ class RequestController extends Controller
         $mentorOptions = DB::table('tutor_subjects')->whereIn('tutor_profile_id', $mentorIds)
             ->get(['tutor_profile_id', 'subject_id', 'class_level_id', 'board_id', 'stream_id'])->groupBy('tutor_profile_id');
 
-        return view('student.requests.create', compact('draft', 'type', 'tutor', 'subjects', 'classes', 'boards', 'streams', 'subjectOptions', 'profile', 'localities', 'mentors', 'mentorRates', 'mentorOptions', 'submissionToken'));
+        return view('student.requests.create', compact('draft', 'type', 'tutor', 'subjects', 'classes', 'boards', 'streams', 'subjectOptions', 'profile', 'localities', 'mentors', 'mentorRates', 'mentorOptions', 'submissionToken', 'startNow'));
     }
 
     public function store(StoreStudentEnquiryRequest $request): RedirectResponse
