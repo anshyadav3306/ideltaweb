@@ -1,6 +1,6 @@
 @php
     $guideTopics = [
-        ['keywords' => ['demo'], 'answer' => 'Create or sign in to your student account first. Then choose a mentor and select Book Demo.', 'url' => route('register'), 'label' => 'Create student account'],
+        ['keywords' => ['demo', 'session'], 'answer' => 'Create or sign in to your student account first. Then choose a mentor and select Book Session. If the mentor is live, select Start Session.', 'url' => route('register'), 'label' => 'Create student account'],
         ['keywords' => ['price', 'cost', 'fee', 'payment'], 'answer' => 'Mentors set their tuition fees. Online rates appear per minute where listed. See the pricing page for payment details.', 'url' => route('pricing'), 'label' => 'View pricing'],
         ['keywords' => ['subject', 'class', 'board'], 'answer' => 'Browse the subject catalogue to explore subjects by class and board.', 'url' => route('subjects'), 'label' => 'Browse subjects'],
         ['keywords' => ['become', 'join', 'apply', 'mentor account'], 'answer' => 'To join as a mentor, register a mentor account and complete your profile for review.', 'url' => route('register.mentor'), 'label' => 'Register as a mentor'],
@@ -65,7 +65,7 @@
                 <p class="font-bold text-ink">Hi, I’m Delta Dost!</p>
                 <p class="mt-1 text-sm text-muted">Choose a question or type your own.</p>
             <div class="mt-3 flex flex-wrap gap-2">
-                <template x-for="suggestion in ['How do I find a mentor?', 'What subjects are available?', 'How much does it cost?', 'How do I book a demo?', 'How do I become a mentor?', 'How do I contact support?']" :key="suggestion">
+                <template x-for="suggestion in ['How do I find a mentor?', 'What subjects are available?', 'How much does it cost?', 'How do I book a session?', 'How do I become a mentor?', 'How do I contact support?']" :key="suggestion">
                     <button type="button" @click="ask(suggestion)" class="rounded-full border border-line px-3 py-2 text-left text-xs font-semibold text-brand-700 hover:bg-brand-50" x-text="suggestion"></button>
                 </template>
             </div>

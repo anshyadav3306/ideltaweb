@@ -19,7 +19,7 @@ use Illuminate\View\View;
 
 class TutorDirectoryController extends Controller
 {
-    public function bookDemo(string $slug)
+    public function bookSession(string $slug)
     {
         $mentor = TutorProfile::query()->where('slug', $slug)->where('verification_status', 'approved')
             ->whereJsonContains('modes', 'online')
@@ -27,7 +27,7 @@ class TutorDirectoryController extends Controller
             ->firstOrFail();
 
         if (auth()->user()?->role?->value !== 'student') {
-            return redirect()->route('home')->with('status', 'Book a demo using a student account.');
+            return redirect()->route('home')->with('status', 'Book a session using a student account.');
         }
 
         return redirect()->route('request.create', ['type' => 'demo', 'tutor' => $mentor->slug]);

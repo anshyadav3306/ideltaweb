@@ -6,7 +6,7 @@
     <div class="mx-auto max-w-5xl px-4 sm:px-6">
         <nav aria-label="Breadcrumb" class="mb-4 text-sm text-muted"><a href="{{ route('home') }}" class="hover:underline">Home</a> / Find a mentor</nav>
         <h1 class="text-3xl font-extrabold text-ink sm:text-4xl">Find a Mentor</h1>
-        <p class="mt-2 text-muted">Explore approved mentors and request an online demo.</p>
+        <p class="mt-2 text-muted">Explore approved mentors and book online sessions.</p>
         <div class="mt-5 max-w-3xl"><x-mentor-search :value="$filters['natural'] ?? ''" /></div>
         <p class="mt-2 text-xs text-muted">Search by subject, board, class, area or budget. A budget without a time period uses online session fees.</p>
         @if(!empty($filters['natural']))
@@ -115,7 +115,7 @@
                             <span class="text-xs text-muted">Fee not listed</span>
                         @endif
                         @if(in_array('online', $tutor->modes ?? [], true))
-                            <a href="{{ route('mentors.book-demo', $tutor->slug) }}" class="inline-flex min-h-10 items-center justify-center rounded-full bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">Book Demo</a>
+                            <a href="{{ route('mentors.book-session', $tutor->slug) }}" class="inline-flex min-h-10 items-center justify-center rounded-full bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">{{ $tutor->is_live ? 'Start Session' : 'Book Session' }}</a>
                         @else
                             <a href="{{ route('request.create', ['type' => 'home_tuition', 'tutor' => $tutor->slug]) }}" class="inline-flex min-h-10 items-center rounded-full border border-brand-600 px-4 text-sm font-semibold text-brand-700">Request tuition</a>
                         @endif
