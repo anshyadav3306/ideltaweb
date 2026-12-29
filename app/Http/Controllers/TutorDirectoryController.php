@@ -41,7 +41,7 @@ class TutorDirectoryController extends Controller
             ->whereHas('user', fn (Builder $user) => $user->where('status', 'active')->whereNotNull('email_verified_at'))
             ->with(['user', 'localities', 'rates', 'documents' => fn ($documents) => $documents
                 ->whereIn('type', ['identity_document', 'qualification_document'])->where('status', 'approved')
-                ->select(['id', 'tutor_profile_id', 'type'])])
+                ->select(['id', 'tutor_profile_id', 'type', 'status'])])
             ->firstOrFail();
 
         $teachingAssignments = DB::table('tutor_subjects')
@@ -93,7 +93,7 @@ class TutorDirectoryController extends Controller
         $tutors = (clone $base)
             ->with(['user', 'subjects', 'localities', 'rates', 'documents' => fn ($documents) => $documents
                 ->whereIn('type', ['identity_document', 'qualification_document'])->where('status', 'approved')
-                ->select(['id', 'tutor_profile_id', 'type'])])
+                ->select(['id', 'tutor_profile_id', 'type', 'status'])])
             ->when(! empty($filters['natural']) && empty($interpretation['details']), fn (Builder $query) => $query->whereRaw('1 = 0'))
             ->when($budget, function (Builder $query) use ($budget): void {
                 if ($budget['monthly']) {
