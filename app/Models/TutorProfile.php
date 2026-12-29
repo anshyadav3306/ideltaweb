@@ -11,12 +11,12 @@ class TutorProfile extends Model
 {
     protected $fillable = [
         'user_id', 'slug', 'headline', 'about', 'experience_years', 'qualification',
-        'fee_home_monthly', 'fee_per_minute', 'languages', 'modes', 'verification_status',
+        'fee_home_monthly', 'fee_per_minute', 'languages', 'modes', 'verification_status', 'is_live',
     ];
 
     protected function casts(): array
     {
-        return ['available_today' => 'boolean', 'available_until' => 'datetime', 'modes' => 'array', 'languages' => 'array', 'fee_per_minute' => 'decimal:2'];
+        return ['available_today' => 'boolean', 'available_until' => 'datetime', 'is_live' => 'boolean', 'modes' => 'array', 'languages' => 'array', 'fee_per_minute' => 'decimal:2'];
     }
 
     public function listedMinuteRate(): ?float

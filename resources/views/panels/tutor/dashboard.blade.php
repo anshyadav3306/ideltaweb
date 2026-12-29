@@ -53,6 +53,29 @@
         </div>
     </section>
 
+    <section class="mt-4 rounded-2xl border border-line bg-white p-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <h2 class="text-lg font-bold text-ink">Live status</h2>
+                <p class="mt-1 flex items-center gap-2 text-sm text-muted">
+                    <span @class(['h-2.5 w-2.5 rounded-full', 'bg-emerald-500' => $isLive, 'bg-slate-300' => ! $isLive]) aria-hidden="true"></span>
+                    {{ $isLive ? 'You are live and visible to students' : 'You are offline' }}
+                </p>
+            </div>
+            @if($isApproved)
+                <form method="POST" action="{{ route('tutor.live-status.update') }}">
+                    @csrf
+                    <input type="hidden" name="is_live" value="{{ $isLive ? 0 : 1 }}">
+                    <button class="min-h-11 rounded-xl px-4 text-sm font-semibold text-white {{ $isLive ? 'bg-slate-700 hover:bg-slate-800' : 'bg-emerald-600 hover:bg-emerald-700' }}">
+                        {{ $isLive ? 'Go offline' : 'Go live' }}
+                    </button>
+                </form>
+            @else
+                <p class="text-sm text-muted">You can go live after your profile is approved.</p>
+            @endif
+        </div>
+    </section>
+
     <div class="mt-6 grid gap-6 xl:grid-cols-2">
         <section class="min-w-0 rounded-2xl border border-line bg-white p-5">
             <div class="mb-4 flex flex-wrap items-center justify-between gap-2">

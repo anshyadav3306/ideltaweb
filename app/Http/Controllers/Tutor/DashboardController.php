@@ -40,6 +40,7 @@ class DashboardController extends Controller
             'isApproved' => $isApproved,
             'documentsVerified' => $documentsVerified,
             'isAvailableToday' => $isAvailableToday,
+            'isLive' => (bool) $profile?->is_live,
             'profileStatus' => $profileStatus,
             'profileGuidance' => $profileGuidance,
             'pendingCount' => $pending ? (clone $pending)->count() : 0,
