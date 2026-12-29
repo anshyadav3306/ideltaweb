@@ -60,11 +60,12 @@
                     @if($paymentRequired)
                         <p class="mt-3 text-sm font-semibold text-ink">{{ $booking->mode?->value === 'home' ? 'Monthly home tuition fee' : 'Session fee' }}: ₹{{ number_format($booking->quoted_fee) }}</p>
                         @if($paid)
-                            <p class="mt-1 text-sm font-semibold text-green-700">Payment confirmed via Razorpay</p>
+                            <p class="mt-1 text-sm font-semibold text-green-700">Step 1 complete: payment confirmed.</p>
+                            @if($booking->mode?->value === 'online')<p class="mt-1 text-sm text-muted">Next: open the session link, then check in when you join.</p>@else<p class="mt-1 text-sm text-muted">Next: attend your lesson, then check in here.</p>@endif
                         @else
                             <form method="POST" action="{{ route('student.payments.start', $booking) }}" class="mt-3">
                                 @csrf
-                                <button class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Pay through iDelta · Recommended</button>
+                                <button class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Step 1: Pay to unlock session</button>
                             </form>
                             <p class="mt-2 text-xs text-muted">Secure checkout is handled by Razorpay. The session payment will be recorded on your booking.</p>
                         @endif
@@ -72,7 +73,7 @@
                     @if($link)
                         <a href="{{ $link }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Open session link</a>
                     @elseif($booking->status === 'awaiting_payment')
-                        <p class="mt-3 text-sm text-muted">Pay to confirm the session and unlock the meeting link.</p>
+                        <p class="mt-3 text-sm text-muted">Next step: pay the fee to confirm the session and unlock the meeting link.</p>
                     @elseif(!$accepted)
                         <p class="mt-3 text-sm text-muted">The mentor’s confirmation is pending.</p>
                     @endif

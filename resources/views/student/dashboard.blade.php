@@ -43,8 +43,8 @@
                 @elseif(!$accepted)
                     <p class="mt-4 text-sm text-muted">Session details will appear after the mentor accepts.</p>
                 @elseif((float) $nextSession->quoted_fee > 0 && $nextSession->payment?->status !== 'paid')
-                    <p class="mt-4 text-sm font-semibold text-brand-800">Pay the session fee to unlock the meeting link.</p>
-                    <form method="POST" action="{{ route('student.payments.start', $nextSession) }}" class="mt-3">@csrf<button class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Pay through iDelta</button></form>
+                    <p class="mt-4 text-sm font-semibold text-brand-800">Next step: pay the session fee to unlock your meeting link.</p>
+                    <form method="POST" action="{{ route('student.payments.start', $nextSession) }}" class="mt-3">@csrf<button class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Pay to unlock session</button></form>
                 @endif
             </article>
         @else

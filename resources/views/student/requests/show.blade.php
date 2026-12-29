@@ -29,8 +29,8 @@
                     @if($mentorContact['phone'])<p class="mt-1 text-sm text-ink">Phone: <a class="font-semibold text-brand-600 underline" href="tel:{{ $mentorContact['phone'] }}">{{ $mentorContact['phone'] }}</a></p>@endif
                     @if($meetingLink)<a href="{{ $meetingLink }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Open session link</a>@endif
                     @if($enquiry->booking && (float) $enquiry->booking->quoted_fee > 0 && $enquiry->booking->payment?->status !== 'paid')
-                        <p class="mt-3 text-sm text-muted">Pay the session fee to unlock the meeting link.</p>
-                        <form method="POST" action="{{ route('student.payments.start', $enquiry->booking) }}" class="mt-3">@csrf<button class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Pay through iDelta</button></form>
+                        <p class="mt-3 text-sm text-muted">Next step: pay the session fee to unlock your meeting link.</p>
+                        <form method="POST" action="{{ route('student.payments.start', $enquiry->booking) }}" class="mt-3">@csrf<button class="inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700">Pay to unlock session</button></form>
                     @endif
                 </section>
             @else
