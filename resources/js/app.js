@@ -11,6 +11,39 @@ Alpine.data('supportWidget', supportWidget);
 Alpine.start();
 initActionFeedback();
 
+function initPasswordVisibility() {
+    document.querySelectorAll('input[type="password"]').forEach((input, index) => {
+        if (input.dataset.visibilityControl === 'ready') return;
+        input.dataset.visibilityControl = 'ready';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'relative';
+        input.parentNode.insertBefore(wrapper, input);
+        wrapper.append(input);
+        input.style.paddingRight = '4.5rem';
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'absolute inset-y-0 right-0 flex min-h-11 items-center rounded-r-xl px-3 text-sm font-semibold text-brand-700 hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600';
+        button.textContent = 'Show';
+        button.setAttribute('aria-label', 'Show password');
+        button.setAttribute('aria-pressed', 'false');
+        if (!input.id) input.id = `password-field-${index + 1}`;
+        button.setAttribute('aria-controls', input.id);
+        button.addEventListener('click', () => {
+            const visible = input.type === 'password';
+            input.type = visible ? 'text' : 'password';
+            button.textContent = visible ? 'Hide' : 'Show';
+            button.setAttribute('aria-label', `${visible ? 'Hide' : 'Show'} password`);
+            button.setAttribute('aria-pressed', String(visible));
+        });
+        wrapper.append(button);
+    });
+}
+
+initPasswordVisibility();
+document.addEventListener('livewire:navigated', initPasswordVisibility);
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let motionObserver;
 const visibleScenes = new Set();
