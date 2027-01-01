@@ -4,10 +4,16 @@
 
         <section class="mt-4 rounded-2xl border border-line bg-white p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <h2 class="text-2xl font-extrabold text-ink">{{ $mentor->user?->name ?? 'Mentor' }}</h2>
+                <div class="flex min-w-0 items-center gap-4">
+                    @if($mentor->user)
+                        <x-avatar :name="$mentor->user->name" :photo="$mentor->user->avatar_path" :user-id="$mentor->user->id" size="h-16 w-16" />
+                    @endif
+                    <div><h2 class="text-2xl font-extrabold text-ink">{{ $mentor->user?->name ?? 'Mentor' }}</h2>
+                        <p class="mt-1 break-all text-sm text-muted">{{ $mentor->user?->email }}</p>
+                    </div>
+                </div>
                 <x-status-pill :status="$mentor->verification_status" />
             </div>
-            <p class="mt-2 break-all text-sm text-muted">{{ $mentor->user?->email }}</p>
             <p class="mt-1 text-sm text-muted">Phone: <span class="font-semibold text-ink">{{ $mentor->user?->phone ?: 'Not provided' }}</span></p>
             <p class="mt-1 text-sm text-muted">Email {{ $mentor->user?->hasVerifiedEmail() ? 'verified' : 'not verified' }}</p>
             @if($mentor->headline)

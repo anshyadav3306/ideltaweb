@@ -44,9 +44,14 @@
             @forelse($records as $record)
                 <a href="{{ $record['url'] }}"
                     class="flex flex-wrap items-center justify-between gap-3 border-t border-line px-3 py-4 {{ in_array($record['status'] ?? '', ['new', 'pending', 'awaiting_tutor'], true) ? 'rounded-xl bg-brand-50' : '' }}">
-                    <span class="min-w-0">
-                        <span class="block break-words font-semibold text-ink">{{ $record['title'] }}</span>
-                        <span class="mt-1 block break-all text-sm text-muted">{{ $record['subtitle'] }}</span>
+                    <span class="flex min-w-0 items-center gap-3">
+                        @if(!empty($record['user_id']))
+                            <x-avatar :name="$record['title']" :photo="$record['photo'] ?? null" :user-id="$record['user_id']" size="h-12 w-12" />
+                        @endif
+                        <span class="min-w-0">
+                            <span class="block break-words font-semibold text-ink">{{ $record['title'] }}</span>
+                            <span class="mt-1 block break-all text-sm text-muted">{{ $record['subtitle'] }}</span>
+                        </span>
                     </span>
                     @if($record['status'])
                         <x-status-pill :status="$record['status']" />

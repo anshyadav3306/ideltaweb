@@ -42,6 +42,8 @@ class MentorController extends Controller
             fn ($mentor) => [
                 'title' => $mentor->user?->name ?? 'Mentor',
                 'subtitle' => $mentor->user?->email ?? '',
+                'photo' => $mentor->user?->avatar_path,
+                'user_id' => $mentor->user?->id,
                 'status' => $mentor->verification_status,
                 'url' => route('admin.mentors.show', $mentor),
             ],
