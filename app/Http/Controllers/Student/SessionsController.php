@@ -12,7 +12,8 @@ class SessionsController extends Controller
     {
         $student = $request->user();
         $tab = $request->string('tab')->toString();
-        $tab = in_array($tab, ['requests', 'upcoming', 'past'], true) ? $tab : 'requests';
+        // Open on the active session list so payment and check-in are the first next steps.
+        $tab = in_array($tab, ['requests', 'upcoming', 'past'], true) ? $tab : 'upcoming';
         $requests = $student->enquiries()->with(['tutor.user', 'subject', 'classLevel']);
 
         if ($request->filled('status') && in_array($request->input('status'), ['new', 'awaiting_tutor', 'accepted', 'scheduled', 'completed', 'declined', 'expired', 'cancelled'], true)) {
