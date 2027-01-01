@@ -85,9 +85,9 @@
                         </div>
                         <div class="overflow-hidden rounded-xl border border-line bg-[#F6F2FF]">
                             @if($extension === 'pdf')
-                                <iframe src="{{ route('admin.documents.show', $document) }}" title="{{ str($document->type)->replace('_', ' ')->title() }} PDF preview" class="h-[min(70vh,48rem)] w-full bg-white"></iframe>
+                                <iframe src="{{ route('admin.documents.show', $document) }}" title="{{ str($document->type)->replace('_', ' ')->title() }} PDF preview" loading="lazy" class="h-[min(70vh,48rem)] w-full bg-white"></iframe>
                             @elseif(in_array($extension, ['jpg', 'jpeg', 'png'], true))
-                                <img src="{{ route('admin.documents.show', $document) }}" alt="Uploaded {{ str($document->type)->replace('_', ' ') }} document" class="mx-auto max-h-[70vh] max-w-full object-contain">
+                                <img src="{{ route('admin.documents.show', $document) }}" alt="Uploaded {{ str($document->type)->replace('_', ' ') }} document" loading="lazy" decoding="async" class="mx-auto max-h-[70vh] max-w-full object-contain">
                             @else
                                 <p class="p-4 text-sm text-muted">This file type cannot be previewed.</p>
                             @endif

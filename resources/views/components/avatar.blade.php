@@ -2,7 +2,7 @@
 @php($initials = collect(preg_split('/\s+/', trim($name)))->filter()->take(2)->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))->join(''))
 <span {{ $attributes->class([$size, 'relative inline-flex shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-800']) }} style="{{ $live ? 'box-shadow: 0 0 0 2px #16a34a, 0 0 0 4px #fff' : '' }}">
     @if($photo)
-        <img src="{{ str_starts_with($photo, 'http') ? $photo : ($userId ? route('avatars.show', ['user' => $userId, 'v' => substr(sha1($photo), 0, 12)]) : \Illuminate\Support\Facades\Storage::disk('public')->url($photo)) }}" alt="{{ $name }}" class="h-full w-full rounded-full object-cover">
+        <img src="{{ str_starts_with($photo, 'http') ? $photo : ($userId ? route('avatars.show', ['user' => $userId, 'v' => substr(sha1($photo), 0, 12)]) : \Illuminate\Support\Facades\Storage::disk('public')->url($photo)) }}" alt="{{ $name }}" loading="lazy" decoding="async" class="h-full w-full rounded-full object-cover">
     @else
         <span aria-label="{{ $name }}">{{ $initials }}</span>
     @endif
